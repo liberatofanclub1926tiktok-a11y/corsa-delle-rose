@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-LA CORSA DELLE ROSE   /   4.0 · Napoli Arcade
+LA CORSA DELLE ROSE   /   6.1 · Napoli Arcade
 Uso locale
 Apri il file nel browser. Il profilo locale resta separato da quello online.
 Per conservare i dati locali usa lo stesso browser e la stessa origine.
@@ -14,11 +14,11 @@ Uso come Telegram Mini App
 3. Dalla cartella del file esegui
    node -e "eval(require('fs').readFileSync(process.argv[1],'utf8').split('/*'+'SERVER'+'*/')[1])" Rose.html
 4. Inoltra con un proxy HTTPS sia / sia /rose-api verso 127.0.0.1 sulla porta 8787
-   o quella scelta con PORT. Avvia un solo processo, dato che le corse attive sono in memoria.
+   o quella scelta con PORT. Avvia un solo processo. Sessioni e ricevute vengono conservate in SQLite.
 5. Registra l'indirizzo HTTPS in BotFather. Per la classifica di gruppo apri il gioco
    dal link diretto nella chat. Verifica gli inviti con due utenti prima del lancio.
 6. Il server conserva ID Telegram, nome, progressi, punteggi, percorsi e l'identificativo
-   del contesto di gruppo quando presente. La foto viene visualizzata nel browser.
+   del contesto di gruppo quando presente. I risultati in attesa restano sul dispositivo fino alla conferma. La foto viene visualizzata nel browser.
    Definisci informativa, conservazione, backup e limiti di traffico prima della pubblicazione.
    La verifica ricostruisce le azioni. Non rileva tutti i tipi di automazione.
 -->
@@ -418,8 +418,8 @@ aside *{flex-shrink:0}aside article{overflow-wrap:anywhere}article>div,article>s
 .tabs button{font-size:13px;flex:1;padding:2px;min-width:0}
 #toast,#wait{background:#211638f5;border:1px solid #91668f;position:absolute;z-index:20;bottom:6%;left:5%;right:5%;text-align:center;padding:15px;border-radius:20px;pointer-events:none;color:#ffdc91}
 #intro{position:absolute;inset:0;z-index:25;background:radial-gradient(circle,#4d2046,#150f29 65%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:30px;letter-spacing:3px;font-size:12px;animation:intro 1.3s both;pointer-events:none}
-.bloom{height:36px;width:36px;background:#ff4d73;box-shadow:-16px 8px #bc2150,16px 8px #e63261,0 20px #991f4a,0 -10px #ff9aab;transform:rotate(45deg);animation:open .95s both}
-.bloom:after{content:'';position:absolute;inset:6px;border:6px solid #8e183f;border-right-color:#ffbbab}
+
+
 @keyframes open{from{transform:scale(.06) rotate(-60deg)}to{transform:scale(1) rotate(45deg)}}
 @keyframes intro{0%,55%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}}
@@ -489,7 +489,32 @@ aside .primary{font-size:clamp(17px,4.7cqw,23px)}
 aside>button[data-do="back"]{background:#352753;box-shadow:0 4px 12px #100a27}
 aside{scroll-padding-bottom:72px}
 @container(max-width:355px){.shelf button{font-size:10px}.products button{font-size:13px}.wallet small{font-size:11px}.row button{padding:0 1px}}
-.wallet .returnShop{margin:0 3px 0 0;padding:0;width:38px;border-radius:12px}.returnShop svg{color:#fff}</style><!--Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
+.wallet .returnShop{margin:0 3px 0 0;padding:0;width:38px;border-radius:12px}.returnShop svg{color:#fff}#flow{position:absolute;top:max(9.2%,58px);left:5%;right:5%;text-align:center;pointer-events:none;color:#ffdf92;font-size:clamp(11px,3.2cqw,15px);text-shadow:0 2px 3px #160e2f}
+#tier{letter-spacing:.04em}
+#tier:after{content:'';display:block;width:100%;height:4px;margin:4px 0;background:linear-gradient(90deg,#ffcc68 var(--charge),#130c2f78 var(--charge));border-radius:8px}
+#race{font-size:.96em;color:#d9ceff;line-height:1.15}
+#status{top:max(18%,124px);font-size:clamp(12px,3.4cqw,15px)}
+#finishArt{position:static;width:100%;height:clamp(58px,9cqh,88px);object-fit:contain}
+.league{background:linear-gradient(130deg,#593451,#34255d);border-color:#f4c27e77;text-align:left}
+.league>div{flex:1}
+.ensemble{padding:10px 16px;border:1px solid var(--item);border-radius:18px;background:linear-gradient(120deg,#ffffff0a,#170f29)}
+.ensemble button{margin:8px auto 0;width:100%}
+.dailyshop{display:grid;grid-template-columns:1.15fr 1fr;gap:8px}
+.dailyshop button{font-size:14px;padding:4px;gap:5px}
+.dailyshop button:first-child{background:linear-gradient(130deg,#ac365f,#63304e)}
+#category{font:inherit;font-size:13px;border:1px solid #64577b;background:#241b3e;color:#ffe8ce;padding:9px 5px;border-radius:10px;min-width:0;flex:1}
+.products .object{position:static;width:54px;height:64px;fill:none;color:var(--item);filter:drop-shadow(0 0 8px var(--item))}
+.products button{min-width:0;padding:9px 5px;font-size:13px}
+.products small s{color:#b4a4b9}
+.pages button{margin:0;width:60px;font-size:24px}
+.portrait{padding:4px;border:3px double var(--frame);box-shadow:0 0 12px var(--frame);border-radius:18px;display:grid;place-items:center}
+#pad button:last-child{background:linear-gradient(150deg,#42204d,#2e2043)}
+@container(max-height:570px){#flow{top:54px;font-size:10px}#tier:after{margin:1px 0;height:2px}#status{top:86px;font-size:11px}#msg{padding:4px 9px}#race{font-size:10px}}
+@container(max-width:350px){.dailyshop button{font-size:12px}.products button{font-size:12px}.dailyshop svg{width:16px}}
+.prizes,.nightShop{padding:10px 12px;border:1px solid #ffc47548;background:linear-gradient(115deg,#54304888,#352148aa);border-radius:14px;color:#ffda8b;font-size:13px}
+.prizes small,.nightShop small{display:block;color:#ecdffa;line-height:1.55;font-size:11px}
+.nightShop{display:flex;align-items:center;text-align:left;gap:10px}.nightShop img{image-rendering:pixelated}.nightShop button{margin-left:auto;width:auto;min-width:94px;padding:8px;color:#ffe08b}.nightShop small{max-width:100px}
+</style><!--Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -585,7 +610,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
   </head>
   <body>
-    <main><div id="intro"><div class="bloom"></div><b>FAN CLUB LIBERATO</b></div><div id="wait" hidden>Caricamento…</div><div id="toast" role="status" hidden></div>
+    <main><div id="intro"><b>FAN CLUB LIBERATO</b></div><div id="wait" hidden>Caricamento…</div><div id="toast" role="status" hidden></div>
       <canvas id="c" width="480" height="800" aria-label="La corsa delle rose"></canvas>
       <header></header>
       <nav aria-label="La corsa delle rose"></nav>
@@ -594,7 +619,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div><i id="bar"></i></div>
         <b id="msg"></b>
       </div>
-      <div id="counter" hidden></div><div id="extraHud"></div><div id="pad" hidden></div>
+      <div id="flow" hidden><div id="tier"></div><div id="race"></div></div><div id="counter" hidden></div><div id="extraHud"></div><div id="pad" hidden></div>
       <section id="sheet" hidden>
         <aside role="dialog" aria-modal="true" aria-labelledby="title"></aside>
       </section>
@@ -623,21 +648,527 @@ const save = (k, v) => {
 record = load("rose-record", 0);
 lv = load("rose-missioni", lv);
 /*CORE*/
-let maggio=false;
-const MAY_CHANCE = 0.15;
-function planNight(duel=false){
- const roll=seeded(-9);
- s.nightTick=!daily&&!duel&&roll()<MAY_CHANCE ? 480+Math.floor(roll()*601) : -1;
+let maggio = false;
+const relics = ["Leggenda", "Vetro di mare", "Vento viola", "Fuoco blu", "Crepuscolo", "Corallo", "Sale"];
+function loseFlow() {
+  if (!s.flow) return;
+  if (s.charm) {
+    s.charm = false;
+    say("Flow salvato");
+    return;
+  }
+  s.flow = 0;
+  s.triple = 0;
+  s.previous = -1;
 }
-function awardMay(p,run,points,date){
- const normalRecord=p.record;
- reward(p,run,baseScore(),date,false);
- p.record=normalRecord;
- const ed=p.night??={best:0,roses:0,runs:0};
- ed.best=Math.max(ed.best,points);
- ed.roses+=run.rose-run.beforeRoses;
- ed.runs++;
- if(ed.roses>=9)p.mayHood=true;
+function specialStep(dt, move) {
+  s.roll -= dt;
+  s.glide -= dt;
+  s.triple -= dt;
+  s.flash -= dt;
+  if (s.holdSlide && s.slide > 0 && s.t - s.downAt < 1.28) s.slide = Math.max(s.slide, 0.08);
+  if (s.y < G) s.apex = Math.min(s.apex, s.y);
+  const elapsed = s.t - s.eventStart;
+  if (s.event === 15 && elapsed < 14 && s.tick % 53 === 0) {
+    const r = seeded(-81000 - s.tick);
+    s.things.push({
+      type: "rosa",
+      rain: true,
+      star: true,
+      x: 260 + r() * 180,
+      y: G - 280,
+      w: 0,
+      vy: 165 + r() * 64,
+    });
+  }
+  if (s.event === 16 && elapsed <= 13 && !s.raceDone) {
+    s.lead += move - s.speed * 1.065 * dt;
+    if (elapsed >= 12) {
+      s.raceDone = true;
+      const won = s.lead > 0;
+      say(won ? "Duello vinto +" + addPoints(250) : "Duello concluso");
+      if (won) s.loot += 12;
+    }
+  }
+  if (s.event === 13 && elapsed < 15 && s.tick % 240 === 0) s.flash = 0.19;
+  if (
+    s.flow > 0 &&
+    s.things.some(
+      (v) =>
+        !v.judged &&
+        ["spine", "trave", "corvo", "buca", "ghost", "special", "lava"].includes(v.type) &&
+        v.x > PX &&
+        v.x - PX < s.speed * 0.27,
+    ) &&
+    s.t - s.lastMove > 0.33
+  )
+    s.lateUntil = s.t + 0.09;
+  if (s.dist >= 1000 && !s.alt) {
+    s.alt = true;
+    s.sceneAt = s.t;
+    s.transition = 1;
+    say("Oltre Napoli · 1 km");
+  }
+  if (s.dist >= 2000 && !s.endless) {
+    s.endless = true;
+    s.sceneAt = s.t;
+    s.transition = 1;
+    say("Corsa infinita");
+  }
+  if (s.dist >= s.bossEnd && s.bossEnd > 0) {
+    s.bossEnd = 0;
+    s.bosses++;
+    say("Guardiano superato +" + addPoints(250));
+    s.loot += 8;
+  }
+  for (const o of s.things) {
+    if (o.gone) continue;
+    if ((o.kind === "scooter" || o.kind === "bin") && o.x < 500) {
+      const prev = s.things.find(
+        (v) =>
+          v !== o &&
+          v.x < o.x &&
+          v.x + v.w > PX - 14 &&
+          ["buca", "trave", "corvo", "ghost", "spine", "lava", "special"].includes(v.type) &&
+          o.x - v.x - v.w < s.speed * 0.72,
+      );
+      if (!prev) o.x -= move * 0.14;
+    }
+    if (o.kind === "cat") o.y = o.base - 36 * Math.abs(Math.sin((o.x - PX) / 67));
+    if (o.kind === "train") o.x -= move * 0.045;
+    if (
+      !s.tunnel &&
+      o.kind === "cat" &&
+      Math.abs(o.x - PX) < 21 &&
+      s.y > o.y - 18 &&
+      s.y < o.y + 32 &&
+      !o.touched
+    ) {
+      o.touched = true;
+      s.vy = -570;
+      s.jumps = 1;
+      say("Balzo felino +" + addPoints(30));
+    }
+    if (o.type === "gate" && o.x < PX + 15 && !o.used) {
+      o.used = true;
+      if (s.y < G - 32) {
+        s.portal = s.t + 6;
+        s.safe = 6;
+        say("Strada segreta");
+        for (let i = 0; i < 30; i++)
+          s.things.push({
+            type: "rosa",
+            x: PX + 75 + i * s.speed * 0.165,
+            y: G - 25 - 94 * Math.max(0, Math.sin(i * 0.68)),
+            w: 0,
+            rare: true,
+            portal: true,
+          });
+      }
+    }
+    if (!s.rematch && o.type === "merchant" && o.x < PX + 30 && !o.used) {
+      o.used = true;
+      s.offer = o.offer;
+      say("Mercante · Torna a fine corsa");
+    }
+    if (!s.rematch && o.type === "cache" && Math.abs(o.x - PX) < 29 && Math.abs(o.y - s.y + 23) < 41) {
+      o.gone = true;
+      s.chests++;
+      s.loot += o.prize;
+      s.shards[o.piece]++;
+      say("Forziere · +" + o.prize + " rose e un frammento");
+      burst(PX, s.y - 22, "#ffcb59", 14);
+    }
+    if (o.type === "charm" && Math.abs(o.x - PX) < 30 && Math.abs(o.y - s.y + 22) < 38) {
+      s.charm = true;
+      o.gone = true;
+      say("Protezione Flow");
+    }
+    if (o.type === "rosa" && !o.hot && s.flow >= 20 && o.y < G - 93 && !o.black) o.hot = true;
+    if (
+      !s.tunnel &&
+      s.event === 12 &&
+      elapsed < 14 &&
+      o.type === "rosa" &&
+      o.y < G - 80 &&
+      Math.abs(o.x - PX) < 24
+    ) {
+      o.pulled = true;
+      o.x = PX;
+      o.y = s.y - 22;
+    }
+  }
+}
+function guardWave(a, speed, meters) {
+  const n = s.nextBoss / 500,
+    first = Math.max(a, a + (s.nextBoss - meters) * 35);
+  const count = 4 + Math.min(4, n),
+    gap = speed * Math.max(0.84, 1.08 - n * 0.025);
+  const marker = { type: "guardian", x: first, w: gap * count, y: G, n };
+  s.things.push(marker);
+  for (let j = 0; j < count; j++) {
+    const high = (j + n) % 3 === 1;
+    const x = first + j * gap;
+    s.things.push({
+      type: high ? "trave" : "spine",
+      kind: high ? "bolt" : "flame",
+      x,
+      y: high ? G - 30 : G,
+      w: 40,
+      base: high ? G - 30 : G,
+      district: 0,
+      boss: true,
+    });
+    s.things.push({ type: "rosa", x: x + 16, y: G - (high ? 13 : 105), w: 0, rare: true });
+  }
+  s.bossAt = s.nextBoss;
+  s.bossEnd = (s.generated - PX + first - a + gap * count) / 35;
+  s.nextBoss += 500;
+  return first - a + gap * count;
+}
+function enrich(index, a, z, len, pressure, meters) {
+  const roll = seeded(50000 + s.n),
+    age = s.t - s.eventStart;
+  const contents = s.things.slice(index);
+  for (const o of contents) {
+    if (o.boss || o.kind) continue;
+    if (o.type === "spine" && o.w <= 60 && !contents.some((v) => v.type === "fork")) {
+      if (s.event === 8 && age < 18) o.kind = "wave";
+      else if (meters > 80 && roll() < 0.32 + pressure * 0.54)
+        o.kind = [0, 4].includes(z) && roll() < 0.5 ? "wave" : roll() < 0.5 ? "scooter" : "bin";
+    }
+    if (o.type === "trave" && (roll() < 0.55 || (s.event === 13 && age < 15))) o.kind = "laundry";
+    if (o.type === "balcony" && meters > 150 && roll() < 0.55) {
+      o.type = "crumble";
+      o.fragile = true;
+    }
+    if (o.type === "fork") {
+      o.scaffold = meters > 110;
+      if (o.scaffold) {
+        const ledge = {
+          type: "lift",
+          base: G - 135,
+          y: G - 135,
+          w: 86,
+          x: a + 410,
+          lane: 1.75,
+          fall: 0,
+          ladder: true,
+        };
+        s.things.push(ledge, { type: "rosa", x: a + 446, y: G - 160, w: 0, perch: ledge, rare: true });
+      }
+      s.things.push({ type: "decor", kind: "cat", x: a + 345, y: G - 190, base: G - 190, w: 24 });
+    }
+  }
+  if (s.slow || daily || s.extreme) return;
+  if (s.n % 6 === 3)
+    s.things.push({
+      type: "cache",
+      x: a + len + 82,
+      y: G - (roll() < 0.55 ? 39 : 122),
+      w: 27,
+      piece: Math.floor(roll() * 3),
+      prize: 4 + Math.floor(roll() * 12),
+    });
+  if (s.n % 10 === 4 && roll() < 0.52) s.things.push({ type: "charm", x: a + len + 54, y: G - 57, w: 20 });
+  if (!s.visitor && meters > 90 && roll() < 0.063) {
+    s.visitor = true;
+    s.things.push({ type: "merchant", x: a + len + 124, y: G, w: 42, offer: 4 + Math.floor(roll() * 3) });
+  }
+}
+function saveExtras(p) {
+  p.fragments ??= [0, 0, 0];
+  p.relics ??= [];
+  p.chests = (p.chests || 0) + s.chests;
+  p.bosses = (p.bosses || 0) + s.bosses;
+  p.rewards += s.loot;
+  for (let j = 0; j < 3; j++) {
+    p.fragments[j] += s.shards[j];
+    if (p.fragments[j] >= 8 && !p.relics.includes(j + 1)) p.relics.push(j + 1);
+  }
+  if (s.bestFlow >= 100 && !p.relics.includes(0)) p.relics.push(0);
+  p.offer = s.offer;
+}
+function relicBuy(p, key) {
+  const id = Number(key.slice(5));
+  if (!Number.isInteger(id) || !relics[id]) return false;
+  p.relics ??= [];
+  if (!p.relics.includes(id)) {
+    if (id < 4 || p.offer !== id || wallet(p) < 95) return false;
+    p.spent += 95;
+    p.relics.push(id);
+    p.offer = -1;
+  }
+  p.coat = p.coat === 100 + id ? -1 : 100 + id;
+  return true;
+}
+
+const eventList = [
+  ["9 MAGGIO", 15, "Notte rossa e punteggio doppio.", "#ff527b"],
+  ["Tempesta di rose", 8, "Una pioggia di rose da raccogliere.", "#ff91db"],
+  ["Luna blu", 5, "La gravità diminuisce e i salti si allungano.", "#76caff"],
+  ["Eclissi", 4, "Le rose brillano nel buio e volano verso di te.", "#e0aaff"],
+  ["Città fantasma", 3, "Schiaccia gli spettri per ottenere 50 punti.", "#8ffaff"],
+  ["Vesuvio", 3, "Salta i massi vulcanici in arrivo.", "#ff9566"],
+  ["Rosa nera", 1, "Raccoglila per sbloccare la felpa Ossidiana.", "#bb9eff"],
+  ["Blackout", 3, "Segui il fascio di luce.", "#b9bdff"],
+  ["Mare fuori", 3, "Salta le onde del golfo.", "#5adfff"],
+  ["Ora d’oro", 3, "Le rose valgono il triplo per 12 secondi.", "#ffd167"],
+  ["Tempo sospeso", 2, "Il mondo rallenta per 10 secondi.", "#91eedc"],
+  ["La processione", 2, "Rimbalza da uno spettro all’altro.", "#a0ffef"],
+  ["Doppio riflesso", 2, "L’ombra raccoglie le rose in alto.", "#e8beff"],
+  ["Il diluvio", 3, "Attento ai fulmini e ai panni stesi.", "#80cfff"],
+  ["La porta rossa", 2, "Salta dentro la porta.", "#ff5b73"],
+  ["Stelle cadenti", 2, "Raccogli le stelle prima che svaniscano.", "#ffe398"],
+  ["Senza nome", 1, "Supera lo sconosciuto usando lo scatto.", "#e7e2ff"],
+];
+const gates = [0, 5, 10, 15, 20, 30, 40, 50, 100],
+  flowNames = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const flowLevel = () => gates.filter((n) => s.flow >= n).length - 1;
+const flowFactor = () => (s.triple > 0 ? 3 : [1, 1, 1.25, 1.5, 1.5, 2, 2, 2, 2][flowLevel()]);
+const multiplier = () => flowFactor() * s.lane;
+function addPoints(n) {
+  const before = Math.floor(s.bonus);
+  s.bonus += n * multiplier();
+  return (Math.floor(s.bonus) - before) * (maggio ? 2 : 1);
+}
+function planNight(duel = false) {
+  const roll = seeded(-9);
+  let chance = roll() * 100;
+  s.weather = Math.floor(seeded(-78)() * 4);
+  s.palette = Math.floor(seeded(-12)() * 4);
+  if (daily || duel || s.extreme) return;
+  for (let i = 0; i < eventList.length; i++) {
+    chance -= eventList[i][1];
+    if (chance < 0) {
+      s.hidden = i;
+      s.nightTick = 480 + Math.floor(roll() * 601);
+      break;
+    }
+  }
+}
+function activate() {
+  s.event = s.hidden;
+  s.eventStart = s.t;
+  s.beforePoints = baseScore();
+  s.beforeRoses = s.rose;
+  maggio = s.event === 0;
+  if (s.event === 6) s.things.push({ type: "rosa", black: true, x: 470, y: G - 61, w: 0 });
+  if (s.event === 3) s.magnet = 13;
+  if (s.event === 4 || s.event === 5) s.hazardNext = true;
+  if ([8, 11, 13, 14].includes(s.event)) s.setPiece = s.event;
+  say(eventList[s.event][0]);
+  burst(PX, s.y - 28, eventList[s.event][3], 16);
+}
+function command(key) {
+  if (key === 1) jump();
+  else if (key === 0) duck();
+  else if (key === 2 && s.cool <= 0) {
+    s.motion = 2;
+    if (s.jumps) {
+      s.vy = Math.min(s.vy, 0);
+      s.glide = 0.14;
+    }
+    s.dash = 0.23;
+    s.cool = 3.5;
+    s.safe = Math.max(s.safe, 0.32);
+    s.lastMove = s.t;
+    burst(PX, s.y - 19, "#95fff4", 10);
+  } else if (key === 4) s.holdSlide = false;
+  else if (key === 3 && s.holding && s.vy < 0) {
+    s.vy *= 0.84 + 0.16 * Math.min(1, (s.t - s.pressed) / 0.23);
+    s.holding = false;
+  }
+}
+function perfect(o, ok) {
+  if (o.judged || s.rush > 0) return;
+  o.judged = true;
+  if (!ok) {
+    loseFlow();
+    return;
+  }
+  const prev = flowLevel();
+  s.flow++;
+  s.perfect++;
+  s.bestFlow = Math.max(s.bestFlow, s.flow);
+  s.cool = Math.max(0, s.cool - 0.48);
+  if (s.flow === 25 && !s.earned) {
+    s.extraLife = true;
+    s.earned = true;
+  }
+  if (s.flow % 50 === 0) s.triple = 12;
+  const varied = s.previous !== -1 && s.motion !== s.previous;
+  s.previous = s.motion;
+  const bonus = addPoints(15 + (varied ? 10 : 0) + (o.close ? 12 : 0) + (s.flow % 5 === 0 ? 25 : 0));
+  say(
+    (s.flow === 100
+      ? "Leggenda"
+      : s.flow === 25 && s.extraLife
+        ? "Seconda vita"
+        : o.close
+          ? "Per un soffio"
+          : flowLevel() > prev
+            ? "Flow " + flowNames[flowLevel()]
+            : "Perfetto") +
+      " +" +
+      bonus,
+  );
+}
+function fork(a, z) {
+  s.things.push({ type: "fork", x: a, y: G, w: 920, district: z });
+  for (let j = 0; j < 4; j++) {
+    const start = a + j * 226;
+    for (const lane of [1.5, 2]) {
+      const y = G - (lane === 2 ? 174 : 86),
+        w = lane === 2 ? 148 : 193;
+      const kind = lane === 2 ? ["roof", "crumble", "lift", "roof"][j] : j === 2 ? "lift" : "balcony";
+      const platform = { type: kind, x: start, y, base: y, w, lane, segment: j, fall: 0 };
+      s.things.push(platform);
+      for (let k = 0; k < (lane === 2 ? 4 : 3); k++)
+        s.things.push({
+          type: "rosa",
+          x: start + 24 + k * 32,
+          y: y - 25,
+          w: 0,
+          perch: platform,
+          rare: lane === 2 && k === 2,
+        });
+    }
+  }
+  s.things.push({ type: "wall", x: a + 188, y: G - 143, w: 12 });
+  for (let k = 0; k < 8; k++) s.things.push({ type: "rosa", x: a + 130 + 88 * k, y: G - 21, w: 0 });
+  for (const dx of [285, 681]) s.things.push({ type: "spine", x: a + dx, y: G, w: 45, district: z });
+}
+function trackStep(move, dt) {
+  specialStep(dt, move);
+  s.dash -= dt;
+  s.cool -= dt;
+  s.pick -= dt;
+  s.rebound -= dt;
+  if (s.event === 1 && s.t - s.eventStart < 10 && s.tick % 15 === 0) {
+    const r = seeded(-90000 - s.tick);
+    s.things.push({
+      type: "rosa",
+      rain: true,
+      x: 230 + r() * 220,
+      y: G - 265 - r() * 80,
+      w: 0,
+      vy: 130 + 85 * r(),
+    });
+  }
+  if (s.event === 3 && s.t - s.eventStart < 13) s.magnet = Math.max(s.magnet, 0.2);
+  for (const o of s.things) {
+    if (o.rain) {
+      o.y += o.vy * dt;
+      if (o.y > G) o.gone = true;
+    }
+    if (o.type === "lift") o.y = o.base + Math.sin(s.t * 3) * 18;
+    if (o.type === "crumble" && o.fall) {
+      o.fall += dt;
+      if (o.fall > 0.32) o.y += dt * 500;
+      if (o.y > G) o.gone = true;
+    }
+    if (o.perch && !o.pulled) {
+      o.y = o.perch.y - 25;
+      if (o.perch.gone) o.gone = true;
+    }
+    if (
+      !s.tunnel &&
+      o.type === "wall" &&
+      !o.used &&
+      Math.abs(o.x - PX) < 14 &&
+      s.y < G - 32 &&
+      s.y > G - 148 &&
+      s.jumps > 0
+    ) {
+      o.used = true;
+      s.vy = -820;
+      s.rebound = 0.28;
+      s.jumps = 1;
+      s.slide = 0;
+      say("Rimbalzo");
+      burst(PX, s.y - 15, "#afecff", 9);
+    }
+    if (o.type === "fork" && !o.entered && o.x < PX + 12 && o.x > PX - 40 && s.slide > 0 && s.y === G) {
+      o.entered = true;
+      s.tunnel = o;
+      s.things.push({
+        type: "deck",
+        kind: "train",
+        underground: true,
+        x: o.x + 148,
+        y: G - 76,
+        base: G - 76,
+        w: 250,
+        lane: 1.5,
+        fall: 0,
+      });
+      s.things.push({
+        type: "deck",
+        kind: "train",
+        underground: true,
+        x: o.x + 523,
+        y: G - 76,
+        base: G - 76,
+        w: 244,
+        lane: 1.5,
+        fall: 0,
+      });
+      for (let j = 0; j < 8; j++)
+        s.things.push({
+          type: "rosa",
+          underground: true,
+          x: o.x + 190 + 76 * j,
+          y: G - 106,
+          w: 0,
+          rare: true,
+        });
+      for (let k = 0; k < 11; k++)
+        s.things.push({
+          type: "rosa",
+          underground: true,
+          x: o.x + 86 + 69 * k,
+          y: G - 28 - Math.round(86 * Math.sin((k * Math.PI) / 5) ** 2),
+          w: 0,
+          rare: k === 5,
+        });
+      say("Passaggio segreto");
+      s.safe = 1;
+    }
+  }
+  if (s.tunnel && s.tunnel.x + s.tunnel.w < PX) {
+    s.tunnel = null;
+    s.safe = 0.45;
+    say("Ritorno in strada");
+  }
+  if (s.tick % 8 === 0)
+    s.trace += String.fromCharCode(
+      2000 + Math.round(s.y) + (s.slide > 0 ? 1000 : s.jumps ? 2000 : 0),
+      6000 + (Math.round(s.dist) % 40000),
+    );
+}
+function completeRun(p, points, date) {
+  if (s.rematch) {
+    p.rematchBest = Math.max(p.rematchBest || 0, points);
+    return;
+  }
+  if (!daily && !s.extreme) p.replay = { seed: course, levels: lv.slice(), points };
+
+  if (s.extreme) {
+    p.extremeBest = Math.max(p.extremeBest || 0, points);
+    const old = p.record;
+    reward(p, s, points, date, false);
+    p.record = old;
+  } else if (maggio) awardMay(p, s, points, date);
+  else reward(p, s, points, date, daily);
+}
+function awardMay(p, run, points, date) {
+  reward(p, run, points, date, false);
+  const ed = (p.night ??= { best: 0, roses: 0, runs: 0 });
+  ed.best = Math.max(ed.best, points);
+  ed.roses += run.rose - run.beforeRoses;
+  ed.runs++;
+  if (ed.roses >= 9) p.mayHood = true;
 }
 const ZONE = [
   "Lungomare",
@@ -656,17 +1187,85 @@ const catalogue = [
   ["Felpa mare", 90, "Rara", "#18bcd7"],
   ["Felpa corallo", 160, "Epica", "#ff784e"],
   ["Felpa aurora", 300, "Leggendaria", "#74f5ba"],
- ["Vesuvio",140,"Epica","#ff5360"],["Limone",75,"Rara","#f4e760"],["Mezzanotte",210,"Leggendaria","#908dff"],
- ["Stelle",55,"Rara","#ffe69c"],["Onda",85,"Epica","#4ce5cb"],["Orbite",150,"Leggendaria","#fc8cfc"],
+  ["Vesuvio", 140, "Epica", "#ff5360"],
+  ["Limone", 75, "Rara", "#f4e760"],
+  ["Mezzanotte", 210, "Leggendaria", "#908dff"],
+  ["Stelle", 55, "Rara", "#ffe69c"],
+  ["Onda", 85, "Epica", "#4ce5cb"],
+  ["Orbite", 150, "Leggendaria", "#fc8cfc"],
 ];
-const isTrail=i=>i<3||i>=9;
-const slot=i=>!isTrail(i)&&i>=6?i+1:i;
-function giftFor(p,date){
- const yesterday=new Date(date+'T12:00Z');yesterday.setUTCDate(yesterday.getUTCDate()-1);
- const days=p.bonusDay===date?p.streak||1:p.bonusDay===yesterday.toISOString().slice(0,10)?(p.streak||1)+1:1;
- return {days,amount:12+Math.min(days-1,6)*2}
+const collections = [
+  ["Tramonto", "#ff885f", "#aa315d", "#ffdc90"],
+  ["Partenope", "#40ccff", "#2f4daa", "#b6f5ff"],
+  ["Mandarino", "#ffb627", "#bd4834", "#fff4a3"],
+  ["Smeraldo", "#45e6a3", "#107078", "#ceffbe"],
+  ["Stardust", "#cc96ff", "#64459c", "#fcd6ff"],
+  ["Ghiaccio", "#c8ebf9", "#5679af", "#ffffff"],
+];
+const kinds = ["coat", "shoes", "landing", "jumpFX", "frame", "victory", "defeat"];
+const labels = {
+  coat: "Felpe",
+  trail: "Scie",
+  shoes: "Scarpe",
+  landing: "Atterraggio",
+  jumpFX: "Doppio salto",
+  frame: "Cornici",
+  victory: "Vittoria",
+  defeat: "Sconfitta",
+};
+const styles = ["Felpa", "Sneaker", "Impatto", "Slancio", "Cornice", "Trionfo", "Finale"];
+const themes = ["Comune", "Non comune", "Rara", "Epica", "Leggendaria", "Esclusiva"];
+const colors = ["#c8d3e2", "#8de4aa", "#78cafa", "#d79bff", "#ffce72", "#ff7588"];
+collections.forEach(([name, color], set) =>
+  kinds.forEach((kind, n) => {
+    const tier = (set + n) % 6;
+    catalogue.push([
+      styles[n] + " " + name,
+      [40, 55, 80, 105, 145, 185][tier],
+      themes[tier],
+      color,
+      kind,
+      set,
+    ]);
+  }),
+);
+const isTrail = (i) => i < 3 || (i >= 9 && i < 12);
+const category = (i) => catalogue[i]?.[4] || (isTrail(i) ? "trail" : "coat");
+const slot = (i) => (i >= 12 ? i : !isTrail(i) && i >= 6 ? i + 1 : i);
+const garment = (i) => (i >= 12 ? 12 + catalogue[i][5] : i + 2);
+function rotation(date) {
+  const start = (Math.floor(Date.parse(date + "T12:00Z") / 86400000) * 5) % catalogue.length;
+  return [start, (start + 17) % catalogue.length, (start + 34) % catalogue.length];
 }
-const errands=[['Completa 3 corse','runs',3,10],['Raccogli 20 rose','flowers',20,15],['Percorri 150 m','meters',150,15]];
+function price(i, date) {
+  return Math.ceil(catalogue[i][1] * (rotation(date).includes(i) ? 0.8 : 1));
+}
+const finishedSet = (p, n) => kinds.every((_, j) => p.owned.includes(12 + n * 7 + j));
+const divisions = [
+  ["Bronzo", 0],
+  ["Argento", 300],
+  ["Oro", 800],
+  ["Platino", 1600],
+  ["Diamante", 3200],
+  ["Leggenda", 6000],
+];
+const division = (points) => divisions.filter(([, v]) => points >= v).at(-1);
+function giftFor(p, date) {
+  const yesterday = new Date(date + "T12:00Z");
+  yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+  const days =
+    p.bonusDay === date
+      ? p.streak || 1
+      : p.bonusDay === yesterday.toISOString().slice(0, 10)
+        ? (p.streak || 1) + 1
+        : 1;
+  return { days, amount: 12 + Math.min(days - 1, 6) * 2 };
+}
+const errands = [
+  ["Completa 3 corse", "runs", 3, 10],
+  ["Raccogli 20 rose", "flowers", 20, 15],
+  ["Percorri 150 m", "meters", 150, 15],
+];
 const weekGoals = [
   ["Corri per 500 m", "meters", 500, 30],
   ["Raccogli 80 rose", "flowers", 80, 35],
@@ -710,8 +1309,16 @@ function fresh() {
   };
 }
 function rotate(p, date) {
-  if(p.tasks?.date!==date)p.tasks={date,runs:0,flowers:0,meters:0};
- if (p.week !== monday(date)) {
+  if (p.night?.best) {
+    if (p.night.best > p.record) {
+      p.record = p.night.best;
+      delete p.trace;
+      delete p.traceScore;
+    }
+    p.league = Math.max(p.league || 0, p.night.best);
+  }
+  if (p.tasks?.date !== date) p.tasks = { date, runs: 0, flowers: 0, meters: 0 };
+  if (p.week !== monday(date)) {
     p.week = monday(date);
     p.weekly = { meters: 0, flowers: 0, perfect: 0 };
   }
@@ -725,32 +1332,50 @@ const trophies = [
   ["Inarrestabile", "combo", 15, "Raggiungi una combo di 15"],
   ["Grand Tour", "far", 630, "Raggiungi l’ottavo scenario"],
   ["Occhio di falco", "secret", 1, "Trova una rosa d’oro"],
- ["Maratoneta","meters",5000,"Percorri 5 km in totale"],["Fuoco vivo","rush",25,"Attiva 25 corse magiche"],
- ["Oltre le nuvole","far",1000,"Corri per 1 km senza cadere"],["Veterano","runs",100,"Concludi 100 corse"],
+  ["Maratoneta", "meters", 5000, "Percorri 5 km in totale"],
+  ["Fuoco vivo", "rush", 25, "Attiva 25 corse magiche"],
+  ["Oltre le nuvole", "far", 1000, "Corri per 1 km senza cadere"],
+  ["Veterano", "runs", 100, "Concludi 100 corse"],
 ];
 function reward(p, s, points, date, isDaily) {
-  rotate(p, date);
+  const later = p.tasks?.date > date,
+    laterWeek = p.week > monday(date);
+  if (!later) rotate(p, date);
+  saveExtras(p);
+  p.highFlow = Math.max(p.highFlow || 0, s.bestFlow);
+  if (s.event >= 0) {
+    p.events ??= [];
+    if (!p.events.includes(s.event)) p.events.push(s.event);
+  }
+  if (s.black) p.obsidian = true;
+  if (!s.extreme && points > p.record) {
+    p.trace = s.trace;
+    p.traceScore = points;
+  }
+  if (!s.extreme && !isDaily) p.league = Math.max(p.league || 0, points);
   const m = Math.floor(s.dist),
     xp = m + 3 * s.rose + 10 * s.perfect + 50 * s.done.length;
-  p.rewards+=5*(Math.floor((p.xp+xp)/300)-Math.floor(p.xp/300));
- for(const [,key,target,bonus] of errands){
- const value=key==='runs'?1:key==='meters'?m:s.rose;
- if(p.tasks[key]<target&&p.tasks[key]+value>=target)p.rewards+=bonus;
- p.tasks[key]+=value
- }
- p.xp+=xp;
+  p.rewards += 5 * (Math.floor((p.xp + xp) / 300) - Math.floor(p.xp / 300));
+  if (!later)
+    for (const [, key, target, bonus] of errands) {
+      const value = key === "runs" ? 1 : key === "meters" ? m : s.rose;
+      if (p.tasks[key] < target && p.tasks[key] + value >= target) p.rewards += bonus;
+      p.tasks[key] += value;
+    }
+  p.xp += xp;
   p.runs++;
   p.time += Math.floor(s.t);
   p.far = Math.max(p.far, m);
   p.combo = Math.max(p.combo, s.best);
   p.record = Math.max(p.record, points);
   for (const i of s.done) p.lv[i]++;
-  if (isDaily && p.daily.d !== date) p.daily = { d: date, s: points };
+  if (isDaily && (!p.daily.d || p.daily.d < date)) p.daily = { d: date, s: points };
   p.ghost += s.ghost;
   p.rush += s.frenzies;
   p.secret += s.secret;
   for (const [key, n] of Object.entries({ meters: m, flowers: s.rose, perfect: s.perfect })) {
     p[key] += n;
+    if (laterWeek) continue;
     const [, , target, prize] = weekGoals.find((v) => v[1] === key);
     if (p.weekly[key] < target && p.weekly[key] + n >= target) p.rewards += prize;
     p.weekly[key] += n;
@@ -761,14 +1386,30 @@ function reward(p, s, points, date, isDaily) {
       p.rewards += 10;
     }
   });
-  p.history.unshift([date,points,m,s.rose,xp,s.best,s.perfect,Math.floor(s.t),s.zone%8]);
+  p.history.unshift([date, points, m, s.rose, xp, s.best, s.perfect, Math.floor(s.t), s.zone % 8]);
   p.history.length = Math.min(8, p.history.length);
 }
 function purchase(p, key, date) {
- if(key==='hood'&&p.mayHood){p.coat=p.coat===6?-1:6;return true}
+  if (/^relic[0-6]$/.test(key)) return relicBuy(p, key);
+  if (key === "obsidian" && p.obsidian) {
+    p.coat = p.coat === 10 ? -1 : 10;
+    return true;
+  }
+  if (key.startsWith("set") && /^set[0-5]$/.test(key) && finishedSet(p, +key[3])) {
+    const n = +key[3];
+    p.crown = p.crown === n ? -1 : n;
+    return true;
+  }
+  if (key === "hood" && p.mayHood) {
+    p.coat = p.coat === 6 ? -1 : 6;
+    return true;
+  }
   rotate(p, date);
   if (key === "gift" && p.bonusDay !== date) {
-    const g=giftFor(p,date);p.streak=g.days;p.rewards+=g.amount;p.bonusDay=date;
+    const g = giftFor(p, date);
+    p.streak = g.days;
+    p.rewards += g.amount;
+    p.bonusDay = date;
     return true;
   }
   const i = Number(key.slice(1));
@@ -780,12 +1421,13 @@ function purchase(p, key, date) {
   }
   if (key[0] !== "b" || !catalogue[i]) return false;
   if (!p.owned.includes(i)) {
-    if (wallet(p) < catalogue[i][1]) return false;
-    p.spent += catalogue[i][1];
+    const cost = price(i, date);
+    if (wallet(p) < cost) return false;
+    p.spent += cost;
     p.owned.push(i);
   }
-  const field=isTrail(i)?"trail":"coat";
- p[field]=p[field]===slot(i)?-1:slot(i);
+  const field = category(i);
+  p[field] = p[field] === slot(i) ? -1 : slot(i);
   return true;
 }
 const M = [
@@ -801,8 +1443,59 @@ const SK = [
   ["Re delle rose", 500, "#f4f0ff", "#d81e4c"],
 ];
 function reset() {
-  maggio=false;
-  s = {cause:"",doubleTime:0,wings:false,comboGrace:false,offset:0,slow:false,nightTick:-1,beforePoints:0,beforeRoses:0,
+  maggio = false;
+  s = {
+    cause: "",
+    doubleTime: 0,
+    wings: false,
+    comboGrace: false,
+    offset: 0,
+    slow: false,
+    flow: 0,
+    nextBoss: 500,
+    bossEnd: 0,
+    bosses: 0,
+    apex: G,
+    roll: 0,
+    glide: 0,
+    previous: -1,
+    motion: -1,
+    triple: 0,
+    holdSlide: false,
+    downAt: -9,
+    lastDrop: -9,
+    chain: 0,
+    lead: 0,
+    flash: 0,
+    portal: 0,
+    loot: 0,
+    shards: [0, 0, 0],
+    chests: 0,
+    offer: -1,
+    lateUntil: 0,
+    sceneAt: -5,
+    bestFlow: 0,
+    weighted: 0,
+    lane: 1,
+    deck: null,
+    dash: 0,
+    boost: 1,
+    cool: 0,
+    rebound: 0,
+    holding: false,
+    pressed: 0,
+    pick: 0,
+    trace: "",
+    event: -1,
+    hidden: -1,
+    eventStart: 0,
+    weather: 0,
+    palette: 0,
+    extreme: false,
+    tunnel: null,
+    nightTick: -1,
+    beforePoints: 0,
+    beforeRoses: 0,
     generated: 560,
     tick: 0,
     best: 0,
@@ -858,19 +1551,84 @@ function seeded(n) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+// Shared by the live simulation and the server replay. Use course distance
+// for obstacle placement so power-ups cannot change a seeded route.
+function intensity(m) {
+  return s.slow ? 0 : m / (m + 460);
+}
+function pace(m) {
+  if (s.slow) return 215;
+  return s.extreme ? 365 + 255 * intensity(m) : 245 + 340 * intensity(m);
+}
+function districtAt(m) {
+  const i = Math.floor(m / 90);
+  return s.offset + (m < 2000 ? i : i * 8 + Math.floor(seeded(81800 + i)() * 8));
+}
 function spawn() {
-  const R = seeded(s.n),
-    d = s.n * 12;
+  const R = seeded(s.n);
+  const meters = Math.max(0, (s.generated - PX) / 35);
+  const pressure = intensity(meters);
+  const speed = pace(meters);
+  const variety = Math.min(1, meters / 145);
   s.n++;
-  const district=(s.offset+Math.floor((s.generated-PX)/35/90))%8;
+  const district = districtAt(meters) % 8;
+  const index = s.things.length;
   const a = s.next,
-    r = R() * (d < 60 ? 0.34 : d < 120 ? 0.68 : 1),
+    r = R() * (0.34 + 0.66 * variety * variety * (3 - 2 * variety)),
     add = (type, dx, y, w = 0) => s.things.push({ type, x: a + dx, y, w, district, base: y });
   const row = (n, dx, y) => {
     for (let i = 0; i < n; i++) add("rosa", dx + i * 34, y);
   };
   let len = 40;
-  if (s.n > 5 && s.n % 5 === 1) {
+  if (meters >= s.nextBoss - 14) {
+    len = guardWave(a, speed, meters);
+  } else if (s.setPiece) {
+    const event = s.setPiece;
+    s.setPiece = 0;
+    if (event === 14) {
+      add("gate", 0, G - 55, 62);
+      row(4, -6, G - 92);
+      len = 120;
+    } else {
+      const count = event === 11 ? 7 : 4;
+      for (let j = 0; j < count; j++) {
+        let dx = j * (event === 11 ? speed * 0.4 : speed * 0.99);
+        const high = event === 13 && j % 2;
+        add(
+          event === 11 ? "ghost" : high ? "trave" : "spine",
+          dx,
+          event === 11 ? G - 22 : high ? G - 30 : G,
+          38,
+        );
+        s.things.at(-1).kind = event === 11 ? "specter" : event === 8 ? "wave" : high ? "laundry" : "boltLow";
+        row(2, dx, G - (high ? 14 : 107));
+        len = dx + 46;
+      }
+    }
+  } else if (
+    s.hazardNext ||
+    (s.event === 5 && s.n % 3 === 0 && s.t - s.eventStart < 22) ||
+    (s.event === 4 && s.n % 3 === 0 && s.t - s.eventStart < 22)
+  ) {
+    s.hazardNext = false;
+    len = 42;
+    add(s.event === 5 ? "lava" : "ghost", 0, s.event === 5 ? G : G - 22, 36);
+    row(3, -16, G - 115);
+  } else if (s.n % 9 === 5 && meters + 42 < s.nextBoss) {
+    fork(a, district);
+    len = 950;
+  } else if (
+    s.n % 9 === 8 ||
+    (meters > 2000 && s.n % 9 === 1) ||
+    (s.n % 9 === 3 && seeded(20000 + s.n)() < pressure * pressure)
+  ) {
+    const gap = Math.max(210, speed * (0.93 - 0.21 * pressure));
+    add("spine", 0, G, 45);
+    row(3, -17, G - 104);
+    add("trave", gap, G - 30, 46);
+    row(3, gap - 16, G - 14);
+    len = gap + 46;
+  } else if (s.n > 5 && s.n % 5 === 1) {
     len = 44;
     add("special", 0, G, 44);
     row(3, -15, G - 110);
@@ -879,7 +1637,7 @@ function spawn() {
     add("spine", 0, G, len);
     row(3, -20, G - 105);
   } else if (r < 0.34) {
-    len = 70 + R() * 45;
+    len = 70 + R() * 45 + 60 * pressure;
     add("buca", 0, G, len);
     row(2, len / 2 - 17, G - 95);
   } else if (r < 0.52) {
@@ -897,10 +1655,15 @@ function spawn() {
     row(6, 45, G - 128);
     if (R() < 0.5) add("rosa", 240, G - 161);
   }
+  enrich(index, a, district, len, pressure, meters);
   if (s.n % 11 === 0) s.things.push({ type: "rosa", x: a + 35, y: G - 182, gold: true, w: 0 });
-  if(s.n%4===0||R()<.13)add(["scudo","magnete","wings","double","grace"][Math.floor(R()*5)],len+88,G-46);
- if(s.n%7===0)for(let k=0;k<4;k++)add("rosa",len+126+k*33,G-58-Math.sin(k*Math.PI/3)*40);
-  s.next = a + len + Math.max(284, Math.min(435, 255 + (s.generated / 35) * 0.46) * 0.98) + R() * 65;
+  if (s.n % 4 === 0 || R() < 0.13)
+    add(["scudo", "magnete", "wings", "double", "grace"][Math.floor(R() * 5)], len + 88, G - 46);
+  if (s.n % 7 === 0)
+    for (let k = 0; k < 4; k++) add("rosa", len + 126 + k * 33, G - 58 - Math.sin((k * Math.PI) / 3) * 40);
+  const interval = (s.extreme ? 1.02 : 1.16) - (s.extreme ? 0.28 : 0.38) * pressure;
+  const recovery = Math.max(265, speed * interval);
+  s.next = a + len + recovery + R() * (65 - 32 * pressure);
   s.generated += s.next - a;
 }
 function jump() {
@@ -915,10 +1678,33 @@ function jump() {
     state = "play";
     return;
   }
+  if (s.y > G && s.y < G + 72 && s.vy > 0 && s.jumps === 0) {
+    s.y = G;
+    s.air = 0;
+    say("Per un soffio!");
+    s.bonus += 10;
+  }
+  const edge =
+    !s.jumps &&
+    s.air < 0.09 &&
+    ((s.deck && Math.abs(s.deck.x + s.deck.w - PX) < 20) ||
+      s.things.some((o) => o.type === "buca" && Math.abs(o.x - PX) < 16));
+  const charged = s.slide > 0 && s.y === G;
   if (s.jumps === 0 && s.air > 0.12) s.jumps = 1;
   if (s.jumps >= 2) s.buf = 0.12;
   if (s.jumps < 2) {
-    s.vy = s.jumps ? -680 : -800;
+    s.holding = true;
+    s.pressed = s.t;
+    s.deck = null;
+    s.motion = 1;
+    s.holdSlide = false;
+    s.roll = 0;
+    s.vy = s.jumps ? -710 : edge ? -930 : charged ? -902 : -840;
+    if (edge) {
+      say("Stacco perfetto +" + addPoints(12));
+      burst(PX, s.y, "#fce291", 9);
+    }
+    if (charged) s.glide = 0.21;
     s.jumps++;
     s.lastMove = s.t;
     if (s.jumps === 2) s.leap = 0.28;
@@ -930,36 +1716,41 @@ function jump() {
 function duck() {
   if (state !== "play" || paused) return jump();
   s.lastMove = s.t;
-  s.slide = 0.65;
+  s.motion = 0;
+  s.downAt = s.t;
+  s.holdSlide = true;
+  if (s.y < G) s.lastDrop = s.t;
+  s.slide = s.weather === 1 || s.zone % 8 === 7 || activeEvent(13, 15) ? 0.84 : 0.65;
   burst(PX - 9, s.y - 4, "#ffe7c0", 7);
   audio();
   tone(240, 0.15, "sawtooth", 80, 0.04);
   if (s.y < G) s.vy = Math.max(s.vy, 950);
 }
-const baseScore=()=>Math.floor(s.dist)+s.bonus;
-const score=()=>maggio?2*baseScore()-s.beforePoints:baseScore();
+const activeEvent = (id, duration) => s.event === id && s.t - s.eventStart < duration;
+const baseScore = () => Math.floor(s.weighted) + Math.floor(s.bonus);
+const score = () => (maggio ? 2 * baseScore() - s.beforePoints : baseScore());
 function update(dt) {
   s.tick++;
-  if(s.tick===s.nightTick){
-    s.beforePoints=baseScore();s.beforeRoses=s.rose;
-    maggio=true;
-    say("9 MAGGIO · Punti doppi da ora");
-    burst(PX,s.y-28,"#ff2354",16);
-  }
+  s.transition = Math.max(0, (s.transition || 0) - dt * 1.35);
+  if (s.tick === s.nightTick) activate();
   s.t += dt;
   s.landed -= dt;
   s.leap -= dt;
-  const district=s.offset+Math.floor(s.dist/90);
+  const district = districtAt(s.dist);
   if (s.zone !== district) {
     s.zone = district;
+    s.transition = 1;
     say(ZONE[district % 8]);
   }
   s.ct -= dt;
-  s.doubleTime-=dt;
- if(s.ct<=0&&s.combo){
- if(s.comboGrace){s.ct=3.2;s.comboGrace=false;say("Combo salvata")}
- else s.combo=0
- }
+  s.doubleTime -= dt;
+  if (s.ct <= 0 && s.combo) {
+    if (s.comboGrace) {
+      s.ct = 3.2;
+      s.comboGrace = false;
+      say("Combo salvata");
+    } else s.combo = 0;
+  }
   s.bt -= dt;
   if (s.bt <= 0) {
     s.bt += s.rush > 0 ? 0.11 : 0.17;
@@ -967,8 +1758,14 @@ function update(dt) {
     tone(n, 0.14, "triangle", n, 0.07);
     if (s.beat % 2) tone(70, 0.08, "sine", 40, 0.12);
   }
-  s.speed=s.slow?215:Math.min(245+s.dist*.46,435);
-  const move = s.speed * (s.rush > 0 ? 1.5 : 1) * dt;
+  s.speed = pace(s.dist);
+  const boost = s.dash > 0 ? 1.85 : s.rush > 0 ? 1.5 : 1;
+  s.boost += (boost - s.boost) * Math.min(1, dt * (s.dash > 0 ? 42 : 16));
+  const slowTime = activeEvent(10, 10)
+    ? 1 - 0.24 * Math.min(1, (s.t - s.eventStart) * 3, (10 - s.t + s.eventStart) * 3)
+    : 1;
+  const move = s.speed * s.boost * dt * slowTime * (s.glide > 0 ? 1.19 : 1);
+  s.weighted += (move / 35) * multiplier();
   s.dist += move / 35;
   s.safe -= dt;
   s.slide -= dt;
@@ -979,8 +1776,16 @@ function update(dt) {
     if (o.type === "corvo") o.y = o.base + Math.sin(s.t * 5) * 7;
     if (o.type === "trave" && [2, 5, 6].includes(o.district)) o.y = o.base + 4 * Math.sin(s.t * 4);
   }
+  trackStep(move, dt);
   const pit = s.things.some((o) => o.type === "buca" && PX > o.x && PX < o.x + o.w);
-  if(pit&&s.wings&&s.y>=G&&s.vy>=0&&s.rush<=0){s.wings=false;s.y=G;s.vy=-810;s.jumps=1;s.safe=.65;say("Ali · Salvataggio")}
+  if (pit && s.wings && s.y >= G && s.vy >= 0 && s.rush <= 0) {
+    s.wings = false;
+    s.y = G;
+    s.vy = -810;
+    s.jumps = 1;
+    s.safe = 0.65;
+    say("Ali · Salvataggio");
+  }
   if (s.rush > 0) {
     s.rush -= dt;
     if (s.rush <= 0) {
@@ -991,12 +1796,26 @@ function update(dt) {
       }
     }
   }
+  if (s.deck && s.deck.x <= PX + 11 && s.deck.x + s.deck.w >= PX - 11 && s.deck.fall < 0.32 && s.vy >= 0)
+    s.y = s.deck.y;
   const prev = s.y;
-  s.vy += (s.vy > 0 ? 3200 : 2600) * dt;
-  s.y += s.vy * dt;
+  const flightDt = dt * (s.vy > 0 ? slowTime : Math.sqrt(slowTime));
+  s.vy += (s.vy > 0 ? 3200 : 2600) * flightDt * (activeEvent(2, 15) ? 0.79 : 1);
+  s.y += s.vy * flightDt;
   s.air += dt;
   s.buf -= dt;
-  const land = (h) => {
+  const land = (h, o = null) => {
+    if (s.air > 0.12 && h - s.apex > 155) s.roll = 0.32;
+    if (s.air > 0.11 && s.t - s.lastDrop < 0.105 && s.t - s.lastDrop > 0.006) {
+      s.lastDrop = -9;
+      s.glide = 0.16;
+      say("Atterraggio perfetto +" + addPoints(20));
+    }
+    s.apex = h;
+    s.chain = 0;
+    s.deck = o;
+    s.lane = o?.lane || 1;
+    s.holding = false;
     if (s.air > 0.09) {
       s.landed = 0.125;
       burst(PX, h - 2, "#ffdea3", 6);
@@ -1010,12 +1829,37 @@ function update(dt) {
       jump();
     }
   };
-  if (prev <= G && s.y >= G && (!pit || s.rush > 0)) land(G);
+  if (prev <= G && s.y >= G && (!pit || s.rush > 0 || s.dash > 0)) land(G);
   const tall = s.slide > 0 ? 20 : 46;
   for (const o of s.things) {
     const hit = PX + 11 > o.x && PX - 11 < o.x + o.w;
+    if (o.gone) continue;
+    if ((s.tunnel && !(o.underground || o.rain || o.black)) || (!s.tunnel && o.underground)) continue;
+    if (
+      o.lane &&
+      hit &&
+      o.fall < 0.32 &&
+      s.vy >= 0 &&
+      prev <= o.y + 1 &&
+      s.y >= o.y &&
+      (!s.tunnel || o.underground)
+    ) {
+      if (s.lane !== o.lane)
+        say(
+          o.ladder
+            ? "Impalcatura ×1,75"
+            : o.underground
+              ? "Vagoni ×1,5"
+              : o.lane === 2
+                ? "Tetti ×2"
+                : "Balconi ×1,5",
+        );
+      land(o.y, o);
+      if (o.type === "crumble" && !o.fall) o.fall = 0.001;
+    }
     if (o.type === "ponte" && hit && s.vy > 0 && prev <= o.y && s.y >= o.y) land(o.y);
     let bad = false;
+    if (o.type === "lava") bad = hit && s.y > G - 31;
     if (o.type === "special") bad = hit && s.y > o.y - 32 && s.y - tall < o.y;
     if (o.type === "spine") bad = hit && s.y > o.y - 20;
     if (o.type === "trave") {
@@ -1031,56 +1875,93 @@ function update(dt) {
         o.gone = 1;
         s.ghost++;
         tone(500, 0.18, "square", 120, 0.08);
-        s.bonus += 20;
+        const points = addPoints((s.event === 4 ? 50 : 20) * Math.min(6, ++s.chain));
         s.vy = -560;
         s.jumps = 1;
         burst(o.x + 15, o.y, "#b9f4ff", 16);
-        say(maggio?"+40":"+20");
+        say((s.chain > 1 ? "Rimbalzo ×" + Math.min(6, s.chain) + " " : "") + "+" + points);
       } else bad = true;
     }
-    if (!bad && hit && !o.checked && ["special", "spine", "trave", "corvo", "ghost"].includes(o.type)) {
-      o.checked = true;
-      if (!o.gone && s.t - s.lastMove < 0.155 && s.rush <= 0 && s.safe <= 0) {
-        s.perfect++;
-        s.bonus += 15;
-        say(maggio?"Perfetto! +30":"Perfetto! +15");
+    if (o.type === "spine" && s.lane > 1) continue;
+    if (["special", "spine", "lava", "trave", "corvo", "ghost", "buca"].includes(o.type)) {
+      if (!o.checked && hit) {
+        o.checked = true;
+        o.timed = s.t - s.lastMove <= 0.33 && s.t - s.lastMove >= 0 && s.lastMove > 0;
       }
+      if (
+        hit &&
+        !bad &&
+        ["spine", "special", "lava"].includes(o.type) &&
+        Math.abs(s.y - o.y + (o.type === "spine" ? 20 : 32)) < 7
+      )
+        o.close = true;
+      if (hit && !bad && s.flow && s.t - s.lastMove > 0.24) s.lateUntil = s.t + 0.22;
+      if (bad && s.rush <= 0 && s.safe <= 0 && !o.judged) {
+        loseFlow();
+        o.judged = true;
+      }
+      if (o.checked && !o.judged && (o.gone || o.x + o.w < PX - 11))
+        perfect(o, !s.tunnel && (o.timed || o.gone) && s.y <= G);
     }
     if (bad && s.rush <= 0 && s.safe <= 0) {
-      if (s.shield) {
+      if (!s.shield && s.extraLife) {
+        s.extraLife = false;
+        s.safe = 1.5;
+        say("Seconda vita");
+      } else if (s.shield) {
         s.shield = false;
         s.safe = 1;
         s.shake = 0.2;
         say("Scudo consumato");
-      } else {s.cause=o.type;return die()}
+      } else {
+        s.cause = o.type;
+        return die();
+      }
     }
     if (o.type === "rosa" && s.magnet > 0 && Math.hypot(o.x - PX, o.y - s.y + 22) < 150) {
+      o.pulled = true;
       o.x += (PX - o.x) * 0.2;
       o.y += (s.y - 22 - o.y) * 0.2;
     }
-    if (["rosa","scudo","magnete","double","grace","wings"].includes(o.type) && Math.hypot(o.x - PX, o.y - (s.y - tall / 2)) < 32) {
+    if (
+      ["rosa", "scudo", "magnete", "double", "grace", "wings"].includes(o.type) &&
+      Math.hypot(o.x - PX, o.y - (s.y - tall / 2)) < 32
+    ) {
       o.gone = 1;
       burst(o.x, o.y, o.type === "rosa" ? "#ff4d72" : "#7fe0ff", 7);
-      if(o.type==="double"){s.doubleTime=6;say("Valore rose ×2 · 6 s")}
-      else if(o.type==="wings"){s.wings=true;say("Ali · Una buca protetta")}
-      else if(o.type==="grace"){s.comboGrace=true;say("Riserva combo")}
-      else if (o.type === "scudo") {
+      if (o.type === "double") {
+        s.doubleTime = 6;
+        say("Valore rose ×2 · 6 s");
+      } else if (o.type === "wings") {
+        s.wings = true;
+        say("Ali · Una buca protetta");
+      } else if (o.type === "grace") {
+        s.comboGrace = true;
+        say("Riserva combo");
+      } else if (o.type === "scudo") {
         s.shield = true;
         say("Scudo!");
       } else if (o.type === "magnete") {
         s.magnet = 7;
         say("Calamita!");
       } else {
-        s.rose++;
+        const value = activeEvent(9, 12) ? 3 : o.star ? 3 : o.hot ? 2 : 1;
+        s.rose += value;
+        if (o.star) addPoints(35);
+        s.pick = 0.22;
+        if (o.black) {
+          s.black = true;
+          say("Ossidiana sbloccata!");
+        }
+        if (o.rare) addPoints(10);
         s.combo++;
         s.best = Math.max(s.best, s.combo);
         if (o.gold) {
           s.secret++;
-          s.bonus += 50;
-          say(maggio?"Rosa d’oro +100":"Rosa d’oro +50");
+          say("Rosa d’oro +" + addPoints(50));
         }
         s.ct = 3.2;
-        s.bonus += (s.doubleTime>0?10:5) * Math.min(1 + Math.floor(s.combo / 5), 5);
+        addPoints(value * (s.doubleTime > 0 ? 10 : 5) * Math.min(1 + Math.floor(s.combo / 5), 5));
         tone(700 + Math.min(s.combo, 20) * 40, 0.09, "square", 1400, 0.035);
         if (s.rush <= 0 && ++s.charge === 10) {
           s.charge = 0;
@@ -1094,14 +1975,30 @@ function update(dt) {
   M.forEach((m, i) => {
     if (!s.done.includes(i) && s[m[2]] >= goal(i)) {
       s.done.push(i);
-      s.bonus += 100;
-      say(maggio?"Missione compiuta +200":"Missione compiuta +100");
+      say("Missione compiuta +" + addPoints(100));
     }
   });
+  if (s.deck && s.deck.fall >= 0.32) {
+    s.deck = null;
+    s.lane = 1;
+  }
   s.next -= move;
   while (s.next < 700) spawn();
   s.things = s.things.filter((o) => !o.gone && o.x + Math.max(o.w, 20) > -20);
-  if(s.y>620){s.cause="buca";die()}
+  if (s.y > 620) {
+    if (s.extraLife) {
+      s.extraLife = false;
+      s.safe = 1.5;
+      s.y = G;
+      s.vy = -840;
+      s.jumps = 1;
+      loseFlow();
+      say("Seconda vita");
+      return;
+    }
+    s.cause = "buca";
+    die();
+  }
 }
 
 /*CORE*/
@@ -1117,7 +2014,7 @@ function tone(f, d = 0.1, type = "square", to = f, vol = 0.06, wait = 0) {
   o.type = type;
   o.frequency.setValueAtTime(f, t);
   o.frequency.exponentialRampToValueAtTime(to, t + d);
-  g.gain.setValueAtTime(vol*options.volume/100,t);
+  g.gain.setValueAtTime((vol * options.volume) / 100, t);
   g.gain.exponentialRampToValueAtTime(0.001, t + d);
   o.connect(g).connect(ac.destination);
   o.start(t);
@@ -1258,15 +2155,20 @@ function item(o) {
   }
   if (o.type === "rosa") {
     x.imageSmoothingEnabled = false;
-    x.drawImage(maggio?crimson:ROSE, Math.round(a - 17), Math.round(b - 12), 34, 40);
+    x.drawImage(maggio ? crimson : ROSE, Math.round(a - 17), Math.round(b - 12), 34, 40);
   }
-  if(["wings","grace","double"].includes(o.type)){
- const tint={wings:"#9ef7ff",grace:"#d59eff",double:"#ffd566"}[o.type];
- glow(tint,15);circle(a,b,17,tint);glow("#000",0);circle(a,b,14,"#211838");
- if(o.type==="wings")for(let j of [-1,1])for(let i=0;i<3;i++)box(a+j*(4+i*3)-2,b-2-i*3,5,10-i*2,tint);
- else text(o.type==="double"?"×2":"+ ",a+(o.type==="grace"?3:0),b+6,16)
- }
- if (o.type === "scudo" || o.type === "magnete") {
+  if (["wings", "grace", "double"].includes(o.type)) {
+    const tint = { wings: "#9ef7ff", grace: "#d59eff", double: "#ffd566" }[o.type];
+    glow(tint, 15);
+    circle(a, b, 17, tint);
+    glow("#000", 0);
+    circle(a, b, 14, "#211838");
+    if (o.type === "wings")
+      for (let j of [-1, 1])
+        for (let i = 0; i < 3; i++) box(a + j * (4 + i * 3) - 2, b - 2 - i * 3, 5, 10 - i * 2, tint);
+    else text(o.type === "double" ? "×2" : "+ ", a + (o.type === "grace" ? 3 : 0), b + 6, 16);
+  }
+  if (o.type === "scudo" || o.type === "magnete") {
     glow("#7fe0ff", 18);
     circle(a, b, 15, "#2a8fd0");
     glow("#000", 0);
@@ -1448,9 +2350,23 @@ const JK = [
   ["#ffd166", "#e09a2b", "#fff6c9"],
   ["#18bcd7", "#2765a5", "#94ffff"],
   ["#ff784e", "#ae2e3c", "#ffd395"],
-  ["#74f5ba", "#288978", "#d1ffea"],["#241629","#110d1f","#ff3458"],
- ["#c93543","#562131","#ffae54"],["#ffe456","#b77427","#fffac3"],["#34315f","#16152e","#9594ff"],
+  ["#74f5ba", "#288978", "#d1ffea"],
+  ["#241629", "#110d1f", "#ff3458"],
+  ["#c93543", "#562131", "#ffae54"],
+  ["#ffe456", "#b77427", "#fffac3"],
+  ["#34315f", "#16152e", "#9594ff"],
 ];
+for (const [, color, shadow, shine] of collections) JK.push([color, shadow, shine]);
+JK.push(["#160e29", "#09091a", "#a46aff"]);
+JK.push(
+  ["#ffec9d", "#e26721", "#fff8e0"],
+  ["#7bf8e0", "#246d86", "#cefff4"],
+  ["#b19bfc", "#48276f", "#fbdcff"],
+  ["#2875fd", "#18276e", "#62fbff"],
+  ["#f5678b", "#512556", "#ffbd88"],
+  ["#ff6144", "#83134d", "#ffd887"],
+  ["#eaf6ff", "#558eb9", "#ffffff"],
+);
 const cache = {};
 function sprite(n, j) {
   const key = n + j;
@@ -1470,17 +2386,28 @@ function sprite(n, j) {
         d.fillRect(i * 2 + 2 - 2 * out, y * 2 + 2 - 2 * out, 2 + 4 * out, 2 + 4 * out);
       }),
     );
-  if(j===8&&n!=="slide"){
- const m=Math.round(cv.width/2)+(n==='front'?0:2),v=Math.floor(cv.height*.52);
- d.fillStyle='#ff1641';d.fillRect(m-4,v,8,2);d.fillRect(m-2,v-2,4,6);d.fillStyle='#ffbdac';d.fillRect(m-2,v,2,2);
- }
- return (cache[key] = cv);
+  if (j === 8 && n !== "slide") {
+    const m = Math.round(cv.width / 2) + (n === "front" ? 0 : 2),
+      v = Math.floor(cv.height * 0.52);
+    d.fillStyle = "#ff1641";
+    d.fillRect(m - 4, v, 8, 2);
+    d.fillRect(m - 2, v - 2, 4, 6);
+    d.fillStyle = "#ffbdac";
+    d.fillRect(m - 2, v, 2, 2);
+  }
+  return (cache[key] = cv);
 }
 function hero(front) {
-  if (!reduce&&s.safe > 0 && Math.floor(s.t * 14) % 2) return;
+  if (!reduce && s.safe > 0 && Math.floor(s.t * 14) % 2) return;
   if (s.rush > 0) for (let i = 1; i < 5; i++) box(PX - 12 - i * 20, s.y - 28 + i * 3, 16, 5, "#ffd16688");
-  const n = front ? "front" : s.slide > 0 ? "slide" : s.jumps ? "jump" : "run" + (Math.floor(s.t * 14) % 4),
-    im = sprite(n, maggio?8:s.rush>0?4:outfit());
+  const n = front
+      ? "front"
+      : s.slide > 0
+        ? "slide"
+        : s.jumps
+          ? "jump"
+          : "run" + (Math.floor(s.t * (14 + flowLevel() * 0.75)) % 4),
+    im = sprite(n, maggio ? 8 : s.flow >= 40 ? 24 : s.flow >= 30 ? 17 : s.rush > 0 ? 4 : outfit());
   const W = Math.round(im.width * 1.2),
     H = Math.round(im.height * 1.2),
     a = Math.round(PX - W / 2),
@@ -1489,7 +2416,21 @@ function hero(front) {
   x.shadowColor = "#fff35c";
   x.shadowBlur = s.rush > 0 ? 18 : 6;
   x.drawImage(im, a, b, W, H);
-  x.drawImage(im, a, b, W, H);
+  x.shadowBlur = 0;
+  if (n !== "slide")
+    dress(
+      x,
+      a,
+      b,
+      W,
+      H,
+      maggio ? 8 : s.flow >= 40 ? 24 : s.flow >= 30 ? 17 : s.rush > 0 ? 4 : outfit(),
+      reduce ? 0 : s.t,
+      apparelColor("shoes"),
+      !reduce,
+    );
+  if (profile.crown >= 0)
+    glints(x, "jumpFX", PX, b + 14, reduce ? 0 : s.t, collections[profile.crown][1], profile.crown);
   x.shadowBlur = 0;
   if (outfit() === 3 && n !== "slide") {
     const m = PX + (front ? 0 : 7);
@@ -1569,7 +2510,16 @@ function landscape(mode) {
   grad(
     0,
     sea,
-    (mode===9?["#060718","#0f1030","#281449","#70163f"]:skies[mode]) ||
+    (mode >= 0 && mode !== 9 && mode !== 3 && s.palette > 0
+      ? [
+          null,
+          ["#1e163b", "#584187", "#e46777", "#ffc377"],
+          ["#142443", "#3f688c", "#e88483", "#f7dfb4"],
+          ["#211438", "#793762", "#f46553", "#fbc873"],
+        ][s.palette]
+      : mode === 9
+        ? ["#060718", "#0f1030", "#281449", "#70163f"]
+        : skies[mode]) ||
       (mode === 3
         ? ["#100f33", "#281e57", "#473788", "#8f63ac"]
         : ["#191638", "#342567", "#744798", "#ce6998", "#ff997d", "#ffd28b"]),
@@ -1585,7 +2535,7 @@ function landscape(mode) {
   }
   const rad = Math.round(Math.min(21, Y * 0.085));
   for (let j = 4; j > 0; j--) disk(179, sun, rad + j * 4, "#ffbd6918");
-  disk(179, sun, rad, mode===9?"#ffd6c6":mode === 3 ? "#e1eaff" : "#fff4b0");
+  disk(179, sun, rad, mode === 9 ? "#ffd6c6" : mode === 3 ? "#e1eaff" : "#fff4b0");
   for (let i = 0; i < 18; i++) {
     let a = rand(300) - 32,
       b = sun + rand(46) - 32;
@@ -1706,11 +2656,6 @@ function landscape(mode) {
         b = Y - rand(24 - Math.floor(a * 0.29));
       if (i % 2) a = w - a;
       disk(a, b, rand(4) + 2, ["#161332", "#28204a", "#185053", "#307263"][rand(4)]);
-      if (i % 6 === 0) {
-        disk(a, b, 3, "#881844");
-        disk(a, b - 1, 2, "#ff3467");
-        rect(a - 1, b - 2, 2, 1, "#ffa69a");
-      }
     }
   }
   rect(0, Y, w, h - Y, "#17122d");
@@ -1785,6 +2730,9 @@ function homeScene(t) {
   x.fill();
   const bob = reduce ? 0 : Math.round(Math.sin(t * 3) * 2);
   x.drawImage(im, 240 - w / 2, foot - h + 5 + bob, w, h - bob);
+  dress(x, 240 - w / 2, foot - h + 5 + bob, w, h - bob, outfit(), t * 0.22, apparelColor("shoes"), !reduce);
+  if (profile.crown >= 0)
+    glints(x, "jumpFX", 240, foot - h + 21, t, collections[profile.crown][1], profile.crown);
   if (outfit() === 3)
     poly(
       "#ffd166",
@@ -1804,21 +2752,12 @@ function homeScene(t) {
       foot - h + 8,
     );
   if (wide) x.restore();
-  for (let i = 0; i < 19; i++) {
-    let a = ((i * 179 + t * 14) % 520) - 20,
-      b = (i * 83 + t * 25) % foot;
-    x.save();
-    x.translate(a, b);
-    x.rotate(t * 2 + i);
-    box(-3, -2, 7, 4, "#ff5c86");
-    box(-3, -3, 4, 2, "#ffa3b2");
-    x.restore();
-  }
 }
 const icons = {
- settings:"M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
- train:"M4 21V4m1 1q4-3 8 0t8 0v9q-4 3-8 0t-8 0",
- heart:"M12 21 3 12C-2 4 8 1 12 7c4-6 14-3 9 5z",
+  settings:
+    "M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
+  train: "M4 21V4m1 1q4-3 8 0t8 0v9q-4 3-8 0t-8 0",
+  heart: "M12 21 3 12C-2 4 8 1 12 7c4-6 14-3 9 5z",
   profile: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0z",
   shop: "M4 8h16l1 13H3zM8 11V6a4 4 0 1 1 8 0v5",
   gift: "M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8C1 8 6 -4 12 8C23 8 18 -4 12 8",
@@ -1850,7 +2789,7 @@ const line = (k, a, b) => "<article>" + icon(k) + "<div>" + a + "<small>" + b + 
 let tg;
 function buzz(kind = "light") {
   try {
-    if(options.haptic&&tg?.isVersionAtLeast("6.1")) tg.HapticFeedback.impactOccurred(kind);
+    if (options.haptic && tg?.isVersionAtLeast("6.1")) tg.HapticFeedback.impactOccurred(kind);
   } catch {}
 }
 function telegram() {
@@ -1889,7 +2828,9 @@ function telegram() {
 function syncBack() {
   if (tg?.isVersionAtLeast("6.1")) tg.BackButton[state === "start" && !view ? "hide" : "show"]();
 }
-function begin(isDaily) {countdown=0;remainder=0;
+function begin(isDaily) {
+  countdown = 0;
+  remainder = 0;
   day = dateKey();
   daily = isDaily;
   reset();
@@ -1899,7 +2840,10 @@ function begin(isDaily) {countdown=0;remainder=0;
   audio();
   renderUI();
 }
-function home() {maggio=false;training=false;countdown=0;
+function home() {
+  maggio = false;
+  training = false;
+  countdown = 0;
   ticket = null;
   reset();
   paused = false;
@@ -1914,28 +2858,31 @@ function pauseGame() {
   }
 }
 function resume() {
-  countdown=options.countdown?2:0;paused=false;
+  countdown = options.countdown ? 2 : 0;
+  paused = false;
   last = performance.now();
   renderUI();
 }
 function back() {
   if (busy) return;
   if (view) {
-    view=parents.pop()||"";
+    view = parents.pop() || "";
     renderUI();
   } else if (state === "play") paused ? resume() : pauseGame();
   else if (state === "over") home();
 }
 pad.innerHTML = button("slide", "Scivola", "slide") + button("jump", "Salta", "jump");
 function renderUI() {
- if(!view)parents=[];
- main.classList.toggle("contrast",options.contrast);
- main.classList.toggle("low",reduce);
- pad.style.flexDirection=options.swap?"row-reverse":"row";
- pad.classList.toggle("large",options.large);
- $('#counter').hidden=!countdown||paused;
+  if (!view) parents = [];
+  $("#flow").hidden = state !== "play" || paused;
+  main.classList.toggle("contrast", options.contrast);
+  main.classList.toggle("low", reduce);
+  pad.style.flexDirection = options.swap ? "row-reverse" : "row";
+  pad.classList.toggle("large", options.large);
+  $("#counter").hidden = !countdown || paused;
 
-  main.classList.toggle("may",maggio||view==="mayRank");main.classList.toggle("running", state === "play");
+  main.classList.toggle("may", maggio || view === "mayRank");
+  main.classList.toggle("running", state === "play");
   const active = state === "play",
     overlay = !!view || paused || state === "over";
   head.inert = nav.inert = pad.inert = overlay;
@@ -1943,7 +2890,7 @@ function renderUI() {
   sheet.hidden = !overlay;
   pad.hidden = statusBox.hidden = $("#extraHud").hidden = !active || paused;
   head.innerHTML =
-    (active ? "" : '<img id="brand" alt="Fan Club Liberato" src="' + LOGO.src + '">') +
+    (active ? "" : '<button data-do="help" aria-label="Guida">' + icon("help") + "</button>") +
     '<div class="pill" aria-label="' +
     (active ? "Punteggio" : "Record") +
     '">' +
@@ -1951,7 +2898,7 @@ function renderUI() {
     '<b id="pts">' +
     (active ? score() : record) +
     '</b></div><div class="pill">' +
-    (maggio?bloomIcon:rose) +
+    (active ? (maggio ? bloomIcon : rose) : '<span style="font-size:11px;color:#ffadc6">Rose</span>') +
     '<b id="count">' +
     (active ? s.rose : balance()) +
     "</b></div>" +
@@ -1960,20 +2907,22 @@ function renderUI() {
     ' audio" data-do="sound">' +
     icon(mute ? "mute" : "sound") +
     "</button>" +
-    (active ? '<button aria-label="Pausa" data-do="pause">'+icon("pause")+"</button>" : '<button aria-label="Impostazioni" data-do="settings">'+icon('settings')+'</button>');
-  if(!active){const brand=$('#brand');brand.outerHTML='<button data-do="help" aria-label="Guida" style="border:none;background:none;width:auto">'+brand.outerHTML+'</button>'}
+    (active
+      ? '<button aria-label="Pausa" data-do="pause">' + icon("pause") + "</button>"
+      : '<button aria-label="Impostazioni" data-do="settings">' + icon("settings") + "</button>");
   const today = profile.daily,
     played = today.d === dateKey();
 
   nav.innerHTML =
     '<div class="line">' +
     button("start", "GIOCA", "play", "primary") +
-    button("train","Allenati","train","practice")+'</div>'+
+    button("train", "Modalità", "train", "practice") +
+    "</div>" +
     '<div class="line">' +
-    button("daily", played?"Oggi · "+today.s+" pt":"Sfida del giorno", "daily") +
+    button("daily", played ? "Oggi · " + today.s + " pt" : "Sfida del giorno", "daily") +
     button(
       "gift",
-      profile.bonusDay === dateKey() ? "Ritirato" : "+"+giftFor(profile,dateKey()).amount+" rose",
+      profile.bonusDay === dateKey() ? "Ritirato" : "+" + giftFor(profile, dateKey()).amount + " rose",
       "gift",
       profile.bonusDay === dateKey() ? "claimed" : "",
     ) +
@@ -1981,16 +2930,20 @@ function renderUI() {
     '<div class="row">' +
     button("profile", "Profilo", "profile") +
     button("missions", "Missioni", "missions") +
-    button("shop","Shop","shop")+button("heroes", "Eroi", "heroes") +
+    button("shop", "Shop", "shop") +
+    button("heroes", "Eroi", "heroes") +
     button("rank", "Classifica", "trophy") +
     "</div>";
   let title = "",
     html = "",
     close = button("back", "Indietro", "back");
 
-  if(extraViews[view]){[title,html]=extraViews[view]()}
- else if(view==="mayRank"){title=online?"Classifica 9 maggio":"9 MAGGIO";html=mayTable()}
- else if (view === "profile") {
+  if (extraViews[view]) {
+    [title, html] = extraViews[view]();
+  } else if (view === "mayRank") {
+    title = online ? "Classifica 9 maggio" : "9 MAGGIO";
+    html = mayTable();
+  } else if (view === "profile") {
     title = "Profilo";
     html = profileHTML();
   } else if (view === "shop") {
@@ -2026,10 +2979,14 @@ function renderUI() {
     html =
       line(
         "jump",
-        (options.swap?"Sinistra":"Destra")+" · Salta",
+        (options.swap ? "Sinistra" : "Destra") + " · Salta",
         "Tocca di nuovo in aria per il doppio salto. Supera spine e buche, atterra sui fantasmi.",
       ) +
-      line("slide", (options.swap?"Destra":"Sinistra")+" · Scivola", "Passa sotto le travi e gli uccelli. In aria, scendi subito.") +
+      line(
+        "slide",
+        (options.swap ? "Destra" : "Sinistra") + " · Scivola",
+        "Tieni premuto per scivolare più a lungo. Salta in scivolata per andare più lontano. In aria, scendi subito.",
+      ) +
       line(
         "star",
         "10 rose · Corsa magica",
@@ -2040,8 +2997,27 @@ function renderUI() {
         "Perfetto · +15",
         "Schiva all’ultimo istante. Cerca le rose d’oro sui percorsi alti e mantieni la combo entro 3,2 secondi.",
       ) +
-      line("star","Bonus","Le ali ti salvano da una buca. ×2 raddoppia i punti delle rose per 6 secondi. Il + prolunga la combo una volta.")+
-      "<p>Su PC usa ↑ o spazio per saltare, ↓ per scivolare ed Esc per la pausa.</p>";
+      line(
+        "star",
+        "Bonus",
+        "Le ali ti salvano da una buca. ×2 raddoppia i punti delle rose per 6 secondi. Il + prolunga la combo una volta.",
+      ) +
+      line(
+        "train",
+        "Scatto e discesa",
+        "Scorri a destra per scattare e in basso per scendere. Tieni premuto per saltare più in alto.",
+      ) +
+      line(
+        "jump",
+        "Bivi",
+        "Salta sui balconi per ×1,5 o usa il doppio salto per i tetti ×2. Le pareti turchesi ti fanno rimbalzare. Le pedane crepate cedono.",
+      ) +
+      line(
+        "star",
+        "Flow",
+        "Schiva al momento giusto. A 5, 10, 15, 20 e 30 ostacoli perfetti sblocchi scia, ×1,25, ×1,5, aura e ×2. Ogni 50 perfette ottieni ×3 per 12 secondi. Alterna le mosse per guadagnare più punti.",
+      ) +
+      "<p>PC · ↑ o spazio per saltare, ↓ per scivolare, → per scattare, Esc per la pausa.</p>";
   } else if (view === "daily") {
     title = "Sfida del giorno";
     html =
@@ -2051,7 +3027,7 @@ function renderUI() {
   } else if (view === "missions") {
     title = "Missioni";
     html =
-      taskPanel()+
+      taskPanel() +
       "<h2>Missioni di corsa</h2><p>Completa ogni obiettivo in una sola corsa.</p>" +
       M.map(([verb, n], i) =>
         line(
@@ -2064,8 +3040,15 @@ function renderUI() {
   } else if (view === "heroes") {
     title = "Guardaroba";
     html =
-      loadout()+button("shop", "Bottega · " + balance() + " rose", "shop") +
- (profile.mayHood?button('hood',(profile.coat===6?'Rimuovi':'Indossa')+' · Notte rossa','star'):'')+
+      loadout() +
+      button("shop", "Bottega · " + balance() + " rose", "shop") +
+      treasureCloset() +
+      (profile.obsidian
+        ? button("obsidian", profile.coat === 10 ? "Rimuovi Ossidiana" : "Indossa Ossidiana", "star")
+        : "") +
+      (profile.mayHood
+        ? button("hood", (profile.coat === 6 ? "Rimuovi" : "Indossa") + " · Notte rossa", "star")
+        : "") +
       "<p>" +
       total +
       ' rose raccolte in totale</p><div class="grid">' +
@@ -2082,7 +3065,7 @@ function renderUI() {
           '">' +
           name +
           "<small>" +
-          (i === sel ? "In uso" : total >= cost ? "Seleziona" : (cost-total)+" rose mancanti") +
+          (i === sel ? "In uso" : total >= cost ? "Seleziona" : cost - total + " rose mancanti") +
           "</small></button>",
       ).join("") +
       "</div>";
@@ -2096,21 +3079,60 @@ function renderUI() {
       " punti</p>" +
       button("resume", "Riprendi", "play", "primary") +
       button("help", "Comandi", "help") +
-      button("settings","Impostazioni","settings")+button("quit", "Abbandona la corsa");
+      button("settings", "Impostazioni", "settings") +
+      button("quit", "Abbandona la corsa");
     close = "";
-  } else if(state==="over"&&training){
- title="Fine allenamento";html=summary()+button('again','Riprova','play','primary')+button('train','Cambia quartiere','train')+button('home','Menu','back');close=''
-  } else if(state==="over"&&maggio){
- title="9 MAGGIO";
- html='<strong>'+score()+'</strong><p>'+s.beforePoints+' pt iniziali + '+(baseScore()-s.beforePoints)+' pt ×2</p><p>'+Math.floor(s.dist)+' m · '+(s.rose-s.beforeRoses)+' rose rosse su '+s.rose+' raccolte</p><article>'+bloomIcon+'<div>'+esc(notice)+'</div></article>'+button('retry','Nuova corsa','play','primary')+button('share','Card 9 maggio','star')+button('home','Menu principale','back');close=''
- } else if (state === "over") {
-    const next = SK.find((k) => k[1] > total);
-    title = s.newrec ? "Nuovo record!" : "Fine corsa";
+  } else if (state === "over" && training) {
+    title = "Fine allenamento";
+    html =
+      summary() +
+      button("again", "Riprova", "play", "primary") +
+      button("train", "Cambia quartiere", "train") +
+      button("home", "Menu", "back");
+    close = "";
+  } else if (state === "over" && maggio) {
+    title = "9 MAGGIO";
     html =
       "<strong>" +
       score() +
       "</strong><p>" +
-      (daily ? "Sfida · " + profile.daily.s + " punti al primo tentativo" : "Record personale · " + record) +
+      s.beforePoints +
+      " pt iniziali + " +
+      (baseScore() - s.beforePoints) +
+      " pt ×2</p><p>" +
+      Math.floor(s.dist) +
+      " m · " +
+      (s.rose - s.beforeRoses) +
+      " rose rosse su " +
+      s.rose +
+      " raccolte</p><article>" +
+      bloomIcon +
+      "<div>" +
+      esc(notice) +
+      "</div></article>" +
+      button("retry", "Nuova corsa", "play", "primary") +
+      afterRun() +
+      button("share", "Card 9 maggio", "star") +
+      button("home", "Menu principale", "back");
+    close = "";
+  } else if (state === "over") {
+    const next = SK.find((k) => k[1] > total);
+    title = s.rematch
+      ? "Rivincita"
+      : s.newrec
+        ? "Nuovo record!"
+        : s.extreme
+          ? "Fine · Estrema"
+          : "Fine corsa";
+    html =
+      "<strong>" +
+      score() +
+      "</strong><p>" +
+      (daily
+        ? "Sfida · " + profile.daily.s + " punti al primo tentativo"
+        : s.extreme
+          ? "Record estremo · " + (profile.extremeBest || 0)
+          : "Record personale · " + record) +
       '</p><article style="justify-content:space-around">' +
       Math.floor(s.dist) +
       " m " +
@@ -2136,7 +3158,9 @@ function renderUI() {
       "<p>" +
       esc(notice) +
       "</p>" +
-      summary()+button("retry", daily ? "Allenati" : "Riprova", "play", "primary") +
+      summary() +
+      button("retry", daily ? "Allenati" : s.rematch ? "Nuova corsa" : "Riprova", "play", "primary") +
+      afterRun() +
       '<div class="line">' +
       button("share", "Card risultato", "star") +
       (code ? button("invite", "Sfida un amico") : "") +
@@ -2144,9 +3168,12 @@ function renderUI() {
       button("home", "Menu principale", "back");
     close = "";
   }
-  aside.innerHTML = '<h1 id="title">' + title + "</h1>" + html + close;
+  const celebration =
+    state === "over" && !view && !training ? '<canvas width="300" height="82" id="finishArt"></canvas>' : "";
+  aside.innerHTML = '<h1 id="title">' + title + "</h1>" + celebration + html + close;
   aside.scrollTop = 0;
-  if(view==="shop"||view==="detail")animatePreview();
+  if (view === "shop" || view === "detail") animatePreview();
+  if (state === "over" && !view && $("#finishArt")) endArt();
   syncBack();
 }
 main.onclick = (e) => {
@@ -2159,11 +3186,18 @@ main.onclick = (e) => {
     return;
   }
   buzz();
-  if(handleExtra(key))return;
-  if(key==="mayRank"&&discovered()){parents.push(view);return mayBoard()}
+  if (key === "rematch") return start(false, false, false, true);
+  if (/^relic[0-6]$/.test(key)) return buy(key);
+  if (key === "extreme") return start(false, false, true);
+  if (key === "obsidian" || /^set[0-5]$/.test(key)) return buy(key);
+  if (handleExtra(key)) return;
+  if (key === "mayRank" && discovered()) {
+    parents.push(view);
+    return mayBoard();
+  }
 
- if(key==="hood")return buy("hood");
- if (key === "gift" || /^b[0-9]+$/.test(key))
+  if (key === "hood") return buy("hood");
+  if (key === "gift" || /^b[0-9]+$/.test(key))
     return key === "gift" && profile.bonusDay === dateKey()
       ? toast("Premio già ritirato. Torna domani!")
       : buy(key);
@@ -2177,7 +3211,7 @@ main.onclick = (e) => {
     save("rose-mute", mute);
     if (!mute) audio();
   } else if (key === "start") return start(false);
-  else if (key === "retry") return start(daily, versus);
+  else if (key === "retry") return start(daily, versus, s.extreme);
   else if (key === "challenge") return start(true);
   else if (key === "pause") return pauseGame();
   else if (key === "resume") return resume();
@@ -2185,37 +3219,106 @@ main.onclick = (e) => {
   else if (key === "home" || key === "quit") return home();
   else if (key.startsWith("hero") && key !== "heroes") {
     return buy("h" + key.slice(-1));
-  } else {parents.push(view);view=key;}
+  } else {
+    parents.push(view);
+    view = key;
+  }
   renderUI();
 };
+const touches = new Map();
 main.addEventListener("pointerdown", (e) => {
-  if (state !== "play" || paused || e.target.closest("header") || e.button !== 0) return;
+  if (state !== "play" || paused || countdown > 0 || e.target.closest("header") || e.button !== 0) return;
   e.preventDefault();
-  const rect = main.getBoundingClientRect();
-  input(Number((e.clientX-rect.left>=rect.width/2)!==options.swap));
+  main.setPointerCapture(e.pointerId);
+  const r = main.getBoundingClientRect(),
+    v = Number(e.clientX - r.left >= r.width / 2 !== options.swap);
+  const p = { x: e.clientX, y: e.clientY, v, done: false, swipe: false };
+  touches.set(e.pointerId, p);
+  p.timer = setTimeout(() => {
+    if (!p.swipe && !p.done) {
+      p.done = true;
+      input(v);
+    }
+  }, 55);
 });
+main.addEventListener("pointermove", (e) => {
+  const p = touches.get(e.pointerId);
+  if (!p || p.swipe) return;
+  const dx = e.clientX - p.x,
+    dy = e.clientY - p.y;
+  if (!p.done && (dx > 7 || dy > 7)) clearTimeout(p.timer);
+  if ((dx > 24 && dx > Math.abs(dy) * 1.2) || (dy > 27 && dy > Math.abs(dx) * 1.1)) {
+    p.swipe = true;
+    clearTimeout(p.timer);
+    if (dx > dy) input(2);
+    else if (!p.done || p.v) input(0);
+  }
+});
+for (const evt of ["pointerup", "pointercancel", "lostpointercapture"])
+  main.addEventListener(evt, (e) => {
+    const p = touches.get(e.pointerId);
+    if (!p) return;
+    clearTimeout(p.timer);
+    touches.delete(e.pointerId);
+    if (!p.swipe && !p.done && evt === "pointerup") input(p.v);
+    if (p.v && (!p.swipe || p.done)) input(3);
+    if (!p.v || p.swipe) input(4);
+  });
 addEventListener("keydown", (e) => {
   if (e.repeat || busy) return;
   if (e.code === "Escape") return back();
-  if (!["Space", "ArrowUp", "ArrowDown"].includes(e.code) || view || paused) return;
+  if (!["Space", "ArrowUp", "ArrowDown", "ArrowRight"].includes(e.code) || view || paused) return;
   if (e.code === "Space" && document.activeElement.tagName === "BUTTON" && state !== "play") return;
   e.preventDefault();
-  if (state === "play") input(e.code === "ArrowDown" ? 0 : 1);
-  else if(training&&state==="over")practiceRun(practiceIndex);
-  else if (state === "start" || performance.now() - s.end > 350) start(state==="over"&&daily,state==="over"&&versus);
+  if (state === "play") input(e.code === "ArrowRight" ? 2 : e.code === "ArrowDown" ? 0 : 1);
+  else if (training && state === "over") practiceRun(practiceIndex);
+  else if (state === "start" || performance.now() - s.end > 350)
+    start(state === "over" && daily, state === "over" && versus, state === "over" && s.extreme);
+});
+addEventListener("keyup", (e) => {
+  if (e.code === "Space" || e.code === "ArrowUp") input(3);
+  if (e.code === "ArrowDown") input(4);
 });
 addEventListener("blur", pauseGame);
+let upcomingSky = null,
+  pendingSky = false;
+function stageSky(mode) {
+  if (pendingSky || upcomingSky || maggio || s.dist % 90 < 55) return;
+  const run = s,
+    height = H,
+    next = districtAt(90 * (1 + Math.floor(s.dist / 90))) % 8;
+  pendingSky = true;
+  const prepare = () => {
+    pendingSky = false;
+    if (run !== s || state !== "play" || maggio || height !== H || s.zone % 8 !== mode) return;
+    upcomingSky = landscape(next);
+    upcomingSky.mode = next;
+    upcomingSky.palette = s.palette;
+    upcomingSky.viewport = H;
+  };
+  if (window.requestIdleCallback) window.requestIdleCallback(prepare, { timeout: 750 });
+  else setTimeout(prepare, 16);
+}
 function draw(dt) {
   const home = state === "start",
     mode = home ? -1 : s.zone % 8;
-  if (!sky || sky.mode !== mode||sky.may!==maggio) {
+  if (!sky || sky.mode !== mode || sky.may !== maggio || sky.palette !== s.palette) {
     prevSky = sky;
     cross = !reduce && sky && sky.mode >= 0 && mode >= 0 ? 1 : 0;
-    sky = landscape(maggio?9:mode);sky.may=maggio;
+    const ready =
+      !maggio &&
+      upcomingSky?.mode === mode &&
+      upcomingSky.palette === s.palette &&
+      upcomingSky.viewport === H;
+    sky = ready ? upcomingSky : landscape(maggio ? 9 : mode);
+    upcomingSky = null;
+    sky.may = maggio;
+    sky.palette = s.palette;
     sky.mode = mode;
   }
   x.imageSmoothingEnabled = false;
   x.drawImage(sky, 0, 0, 480, sky.height * 2);
+  if (!home && state === "play") stageSky(mode);
   if (home) {
     let t = reduce ? 0 : performance.now() / 1000;
     let y = H * (H < 550 ? 0.54 : 0.56);
@@ -2245,13 +3348,24 @@ function draw(dt) {
           "#ffdb975e",
         );
     }
-    homeDecor(t,y);homeScene(t);
+    skyLife(t, y, true);
+    homeDecor(t, y);
+    if (!reduce && H > 600) {
+      x.save();
+      x.translate(Math.sin(t * 0.9) * 1.5, 0);
+      homeScene(t);
+      x.restore();
+    } else homeScene(t);
     return;
   }
   x.save();
+  skyLife(reduce ? 0 : s.t, ground, false);
   x.translate(0, ground - G);
   if (s.shake > 0 && !reduce) x.translate(Math.random() * 6 - 3, Math.random() * 6 - 3);
-  neighborhood(mode, reduce ? 0 : s.t, s.dist);
+  if (s.event !== 4) {
+    neighborhood(mode, reduce ? 0 : s.t, s.dist);
+    localLife(mode, reduce ? 0 : s.t);
+  }
   if (cross > 0 && prevSky) {
     x.save();
     x.globalAlpha = cross;
@@ -2273,7 +3387,12 @@ function draw(dt) {
       box(a, b, 4 + (i % 8), 2, "#ffe7a540");
     }
   }
-  if(maggio){box(0,G-ground,480,ground,'#07072038');petals()}
+  eventArt(reduce ? 0 : s.t);
+  scenery6(reduce ? 0 : s.t);
+  if (maggio) {
+    box(0, G - ground, 480, ground, "#07072038");
+    petals();
+  }
   const shade = x.createLinearGradient(0, G - ground * 0.65, 0, G);
   shade.addColorStop(0, "#1c112900");
   shade.addColorStop(1, "#180f3259");
@@ -2284,19 +3403,45 @@ function draw(dt) {
     box(a - 20, G + 12, 3, 12, "#231631");
   }
   for (const o of s.things) {
-    if (o.type === "rosa") glow(maggio?"#ff003f":"#ff447b",maggio?20:10);
+    if (o.gone) continue;
+    if ((s.tunnel && !(o.underground || o.rain || o.black)) || (!s.tunnel && o.underground)) continue;
+    if (o.w && o.type !== "fork" && o.type !== "buca") box(o.x + 4, G + 2, Math.min(o.w, 84), 5, "#10092173");
+    if (objects6(o)) continue;
+    routeObject(o);
+    if (o.black) {
+      glow("#b791ff", 18);
+      circle(o.x, o.y, 19, "#9b69f5");
+      glow("#000", 0);
+      x.save();
+      x.filter = "brightness(.18)";
+      x.drawImage(ROSE, o.x - 17, o.y - 18, 34, 40);
+      x.restore();
+      continue;
+    }
+    if (o.rare) {
+      glow("#ffd06e", 12);
+      circle(o.x, o.y, 13, "#eca340");
+    }
+    if (o.type === "rosa") glow(s.event === 3 ? "#fff5b4" : maggio ? "#ff003f" : "#ff447b", maggio ? 20 : 10);
     if (o.gold) localObstacle(o);
     item(o);
     if (o.type !== "rosa") localObstacle(o);
     glow("#000", 0);
   }
-  extraEffects();effects();
+  extraEffects();
+  effects();
+  runnerEffects();
   x.save();
   if (!reduce) {
     x.translate(PX, s.y);
     let f = s.landed > 0 ? (0.13 * s.landed) / 0.125 : s.jumps ? -0.045 : Math.sin(s.t * 27) * 0.026;
     x.scale(1 + f, 1 - f);
     x.translate(-PX, -s.y);
+  }
+  if (!reduce && s.roll > 0 && s.y === G) {
+    x.translate(PX, G - 23);
+    x.rotate((1 - s.roll / 0.32) * Math.PI * 2);
+    x.translate(-PX, -G + 23);
   }
   hero();
   x.restore();
@@ -2320,11 +3465,13 @@ function draw(dt) {
     const el = $(q);
     if (el.textContent !== String(v)) el.textContent = v;
   };
-  hudExtra();set("#pts", score());
+  hudExtra();
+  flowHUD();
+  set("#pts", score());
   set("#count", s.rose);
   set(
     "#status span",
-    (maggio?"9 MAGGIO ×2":ZONE[mode]) +
+    (maggio ? "9 MAGGIO ×2" : s.extreme ? "Estrema" : ZONE[mode]) +
       " · " +
       (s.rush > 0 ? "Corsa magica" : s.charge + "/10 rose") +
       (s.combo >= 5 ? " · ×" + Math.min(5, 1 + Math.floor(s.combo / 5)) : "") +
@@ -2360,40 +3507,132 @@ let online = false,
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (v) => "&#" + v.charCodeAt(0) + ";");
 const user = () => tg?.initDataUnsafe?.user || {};
 const username = () => String(user().first_name || "Viandante").slice(0, 30);
-let eventScores=null, eventLookup=0;
-function redRose(){
- const cv=document.createElement('canvas');cv.width=19;cv.height=21;
- const d=cv.getContext('2d');
- const ink={a:'#400f36',b:'#a3043b',c:'#ed1446',d:'#ff5470',e:'#ffb498',f:'#2fc997',g:'#087065'};
- ['....aaaa..aaaaa....','..aaddddaaaddddaa..','.adcdeeedddcccedda.','.adcdbbbccbbcccbca.','acccbbdddddbbcccdda','adccbdcbbcdcbbbcdda','aecdbcbddbcbbccdcca','adcdccbbbbbccddccba','.accddcccddddccbaa.','..abbcdddddcccbaa..','...aabccccbbbaa....','.....aabbbbaa......','........gf.........','........gf...ggfff.','.ffgg...gf.ggffggg.','..gffgg.gfgffggg...','...ggffggfggg......','.....ggggf.........','........gf.........','.......gf..........','.......g...........'].forEach((row,j)=>[...row].forEach((v,i)=>{if(ink[v]){d.fillStyle=ink[v];d.fillRect(i,j,1,1)}}));
- return cv
+let eventScores = null,
+  eventLookup = 0;
+function redRose() {
+  const cv = document.createElement("canvas");
+  cv.width = 19;
+  cv.height = 21;
+  const d = cv.getContext("2d");
+  const ink = {
+    a: "#400f36",
+    b: "#a3043b",
+    c: "#ed1446",
+    d: "#ff5470",
+    e: "#ffb498",
+    f: "#2fc997",
+    g: "#087065",
+  };
+  [
+    "....aaaa..aaaaa....",
+    "..aaddddaaaddddaa..",
+    ".adcdeeedddcccedda.",
+    ".adcdbbbccbbcccbca.",
+    "acccbbdddddbbcccdda",
+    "adccbdcbbcdcbbbcdda",
+    "aecdbcbddbcbbccdcca",
+    "adcdccbbbbbccddccba",
+    ".accddcccddddccbaa.",
+    "..abbcdddddcccbaa..",
+    "...aabccccbbbaa....",
+    ".....aabbbbaa......",
+    "........gf.........",
+    "........gf...ggfff.",
+    ".ffgg...gf.ggffggg.",
+    "..gffgg.gfgffggg...",
+    "...ggffggfggg......",
+    ".....ggggf.........",
+    "........gf.........",
+    ".......gf..........",
+    ".......g...........",
+  ].forEach((row, j) =>
+    [...row].forEach((v, i) => {
+      if (ink[v]) {
+        d.fillStyle = ink[v];
+        d.fillRect(i, j, 1, 1);
+      }
+    }),
+  );
+  return cv;
 }
-const crimson=redRose(),bloomIcon='<img alt="" width="29" height="32" src="'+crimson.toDataURL()+'">';
-function mayTable(){
- const ed=profile.night;
- if(!online)return line('trophy','Record personale',(ed?.best||0)+' punti')+line('star','Rose rosse',ed?.roses||0);
- return '<p>Notte rossa · Miglior corsa per giocatore</p>'+
- (eventScores===null?'Caricamento…':eventScores===false?'Classifica non disponibile':eventScores.length?eventScores.map((row,i)=>'<article class="'+(row.me?'active':'')+'">'+(i+1)+' · '+esc(row.name)+'<b class="push">'+row.points+'</b></article>').join(''):'Nessun risultato registrato.')+
- (ed?'<small>Il tuo record · '+ed.best+' pt</small>':'')
+const crimson = redRose(),
+  bloomIcon = '<img alt="" width="29" height="32" src="' + crimson.toDataURL() + '">';
+function mayTable() {
+  const ed = profile.night;
+  if (!online)
+    return (
+      line("trophy", "Record personale", (ed?.best || 0) + " punti") +
+      line("star", "Rose rosse", ed?.roses || 0)
+    );
+  return (
+    "<p>Notte rossa · Miglior corsa per giocatore</p>" +
+    (eventScores === null
+      ? "Caricamento…"
+      : eventScores === false
+        ? "Classifica non disponibile"
+        : eventScores.length
+          ? eventScores
+              .map(
+                (row, i) =>
+                  '<article class="' +
+                  (row.me ? "active" : "") +
+                  '">' +
+                  (i + 1) +
+                  " · " +
+                  esc(row.name) +
+                  '<b class="push">' +
+                  row.points +
+                  "</b></article>",
+              )
+              .join("")
+          : "Nessun risultato registrato.") +
+    (ed ? "<small>Il tuo record · " + ed.best + " pt</small>" : "")
+  );
 }
-async function mayBoard(){
- const id=++eventLookup;eventScores=null;view='mayRank';renderUI();
- if(!online)return;
- try{const r=await api('mayRank');if(id!==eventLookup)return;eventScores=r.rows}catch{eventScores=false}
- if(view==='mayRank')renderUI()
+async function mayBoard() {
+  const id = ++eventLookup;
+  eventScores = null;
+  view = "mayRank";
+  renderUI();
+  if (!online) return;
+  try {
+    const r = await api("mayRank");
+    if (id !== eventLookup) return;
+    eventScores = r.rows;
+  } catch {
+    eventScores = false;
+  }
+  if (view === "mayRank") renderUI();
 }
-function petals(){
- const t=reduce?0:s.t;
- for(let i=0;i<38;i++){
- const a=((i*103+Math.sin(i+t*1.6)*26-t*(22+i%4*11))%540+540)%540-30;
- const b=G-ground+(i*69+t*(38+i%6*11))%ground;
- x.save();x.translate(a,b);x.rotate(i+t*1.45);x.globalAlpha=.5+(i%3)*.17;
- box(-4,-2,8,4,'#ff154e');box(-2,-4,5,3,'#ff5876');box(2,-3,3,2,'#ffadb2');x.restore()
- }
+function petals() {
+  const t = reduce ? 0 : s.t;
+  for (let i = 0; i < 38; i++) {
+    const a = ((((i * 103 + Math.sin(i + t * 1.6) * 26 - t * (22 + (i % 4) * 11)) % 540) + 540) % 540) - 30;
+    const b = G - ground + ((i * 69 + t * (38 + (i % 6) * 11)) % ground);
+    x.save();
+    x.translate(a, b);
+    x.rotate(i + t * 1.45);
+    x.globalAlpha = 0.5 + (i % 3) * 0.17;
+    box(-4, -2, 8, 4, "#ff154e");
+    box(-2, -4, 5, 3, "#ff5876");
+    box(2, -3, 3, 2, "#ffadb2");
+    x.restore();
+  }
 }
-const outfit = () => maggio?8:(profile.coat < 0 ? sel : profile.coat + 2);
+const outfit = () =>
+  maggio
+    ? 8
+    : profile.coat >= 100
+      ? 19 + profile.coat - 100
+      : profile.coat === 10
+        ? 18
+        : profile.coat < 0
+          ? sel
+          : garment(profile.coat);
 const balance = () => wallet(profile);
 function apply(p) {
+  p.league ??= p.record || 0;
+  p.events ??= p.night ? [0] : [];
   profile = p;
   rotate(p, dateKey());
   total = p.flowers;
@@ -2417,9 +3656,146 @@ function toast(t) {
   clearTimeout(closeTimer);
   closeTimer = setTimeout(() => (el.hidden = true), 2400);
 }
+// Each result has its own key. Keep Telegram credentials outside persisted data.
+const pendingScores = new Map();
+let scoreOwner = "",
+  retryDelay = 1500,
+  retryTimer = 0,
+  sending = false;
+const prefix = () => "rose:score:" + scoreOwner + ":";
+function readPending() {
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith(prefix())) continue;
+      const entry = load(key, null);
+      if (entry && key === prefix() + entry.nonce) pendingScores.set(key, entry);
+    }
+  } catch {}
+}
+function keepResult(entry) {
+  const key = prefix() + entry.nonce;
+  pendingScores.set(key, entry);
+  try {
+    localStorage.setItem(key, JSON.stringify(entry));
+    return true;
+  } catch {
+    return false;
+  }
+}
+function acknowledge(entry) {
+  const key = prefix() + entry.nonce;
+  pendingScores.delete(key);
+  try {
+    localStorage.removeItem(key);
+  } catch {}
+}
+async function sendResult(entry) {
+  const { nonce, ticks, points, keys } = entry;
+  if (navigator.onLine === false) throw Error();
+  if (keys.length <= 6000) return api("finish", { nonce, ticks, points, keys });
+  const parts = Math.ceil(keys.length / 6000);
+  for (let part = 0; part < parts; part++) {
+    const ack = await api("part", {
+      nonce,
+      ticks,
+      points,
+      part,
+      keys: keys.slice(6000 * part, 6000 * (part + 1)),
+    });
+    if (ack.confirmed) return ack;
+  }
+  return api("finish", { nonce, ticks, points, parts });
+}
+function retryLater(ms = retryDelay) {
+  clearTimeout(retryTimer);
+  retryTimer = setTimeout(syncScores, ms);
+}
+async function submitScore() {
+  const entry = { nonce: ticket.nonce, keys, ticks: s.tick, points: score() };
+  const durable = keepResult(entry);
+  try {
+    const result = await sendResult(entry);
+    if (!result?.p) throw Error();
+    acknowledge(entry);
+    return result;
+  } catch (e) {
+    if ([409, 422].includes(e.status)) {
+      acknowledge(entry);
+      throw e;
+    }
+    s.pending = entry.nonce;
+    retryLater();
+    throw Object.assign(Error(), { pending: true, durable });
+  }
+}
+async function syncScores() {
+  if (!tg?.initData || location.protocol === "file:" || navigator.onLine === false || sending) return;
+  if (busy) {
+    retryLater(650);
+    return;
+  }
+  if (!online) {
+    if (state === "start") await connect();
+    return;
+  }
+  sending = true;
+  let retry = false;
+  try {
+    for (const [key, entry] of pendingScores) {
+      if (!key.startsWith(prefix())) continue;
+      try {
+        const result = await sendResult(entry);
+        if (!result?.p) throw Error();
+        acknowledge(entry);
+        if (!busy && state !== "play") {
+          apply(result.p);
+          if (s.pending === entry.nonce) {
+            s.pending = null;
+            notice = "Punteggio registrato · " + entry.points + " pt";
+            code = result.code;
+          }
+          if (view === "rank") await ranking(tab);
+          else if (view === "mayRank") await mayBoard();
+          else renderUI();
+          toast("Punteggio registrato · " + entry.points + " pt");
+        }
+      } catch (e) {
+        if ([409, 422].includes(e.status)) {
+          acknowledge(entry);
+          if (s.pending === entry.nonce) {
+            s.pending = null;
+            notice = "Corsa non convalidata";
+            renderUI();
+          }
+          toast("Corsa non convalidata");
+          continue;
+        }
+        retry = true;
+        break;
+      }
+    }
+  } finally {
+    sending = false;
+    if (retry) {
+      retryDelay = Math.min(60000, retryDelay * 2);
+      retryLater();
+    } else retryDelay = 1500;
+  }
+}
+function wakeScores() {
+  retryDelay = 1500;
+  retryLater(50);
+  retryLegacy();
+}
+addEventListener("online", wakeScores);
+addEventListener("pageshow", wakeScores);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) wakeScores();
+});
+
 async function api(op, args = {}) {
   const abort = new AbortController(),
-    timer = setTimeout(() => abort.abort(), 8000);
+    timer = setTimeout(() => abort.abort(), op === "finish" ? 45000 : 8000);
   try {
     const res = await fetch("/rose-api", {
       method: "POST",
@@ -2427,7 +3803,7 @@ async function api(op, args = {}) {
       body: JSON.stringify({ op, init: tg.initData, ...args }),
       signal: abort.signal,
     });
-    if (!res.ok) throw Error();
+    if (!res.ok) throw Object.assign(Error(), { status: res.status });
     return await res.json();
   } finally {
     clearTimeout(timer);
@@ -2447,6 +3823,9 @@ async function connect() {
     const r = await api("hello");
     if (!r.p) throw Error();
     online = true;
+    scoreOwner = r.owner || String(user().id || "");
+    readPending();
+    retryLater(50);
     room = r.room;
     duel = r.duel;
     baseLink = r.link;
@@ -2454,28 +3833,48 @@ async function connect() {
     if (duel) view = "duel";
   } catch {
     online = false;
+    if (navigator.onLine !== false) retryLater(12000);
   } finally {
     wait(false);
     renderUI();
   }
 }
-async function start(d, match = false) {
+async function start(d, match = false, extreme = false, rematch = false) {
   if (busy) return;
+  if (!online && tg?.initData && location.protocol !== "file:") {
+    await connect();
+    if (!online) {
+      toast("Connessione assente. Riprova tra poco.");
+      return;
+    }
+  }
   audio();
   wait(true);
   keys = [];
   ticket = null;
   code = "";
-  training=false;countdown=0;versus=match;
+  if (extreme && profile.far < 300) {
+    wait(false);
+    return;
+  }
+  training = false;
+  countdown = 0;
+  versus = match;
   notice = "";
   shareFile = null;
   try {
-    if(online){
-      ticket=await api("start",{daily:d,duel:match});
+    if (online) {
+      ticket = await api("start", { daily: d, duel: match, extreme, rematch });
       apply(ticket.p);
     }
-    course=ticket?.seed||(d?dateKey():String(Math.random()));
-    begin(d);planNight(match);
+    course = ticket?.seed || (rematch ? profile.replay.seed : d ? dateKey() : String(Math.random()));
+    begin(d);
+    s.extreme = extreme;
+    s.rematch = rematch;
+    if (ticket?.levels) lv = ticket.levels.slice();
+    else if (rematch) lv = profile.replay.levels.slice();
+    planNight(false);
+    s.rivals = ticket?.rivals || [];
     day = ticket?.date || dateKey();
   } catch {
     toast("La corsa non è partita. Riprova.");
@@ -2484,18 +3883,23 @@ async function start(d, match = false) {
   }
 }
 function input(v) {
-  if (busy || state !== "play" || paused||countdown>0) return;
-  if (keys.length >= 12000) return;
-  keys.push(2 * s.tick + v);
-  v ? jump() : duck();
+  if (busy || state !== "play" || paused || countdown > 0) return;
+  if (keys.length >= 16 && Math.floor(keys[keys.length - 16] / 8) === s.tick) return;
+  keys.push(8 * s.tick + v);
+  command(v);
 }
 async function finishRun() {
- if(training){renderUI();return}
- const priorLevel=Math.floor(profile.xp/300),priorTrophies=profile.trophies.length;
+  if (training) {
+    renderUI();
+    return;
+  }
+  const priorRelics = (profile.relics || []).slice();
+  const priorLevel = Math.floor(profile.xp / 300),
+    priorTrophies = profile.trophies.length;
   const point = score(),
     before = profile.rewards,
     old = profile.xp;
-  s.newrec = !maggio&&point > record;
+  s.newrec = !s.rematch && point > (s.extreme ? profile.extremeBest || 0 : record);
   s.short = record - point;
   const finalState = s,
     delay = reduce ? 0 : 520;
@@ -2505,53 +3909,108 @@ async function finishRun() {
   const ready = new Promise((r) => setTimeout(r, delay));
   busy = true;
   try {
-    if(maggio){
- const won=profile.mayHood;
- if(online){const r=await api("finish",{nonce:ticket.nonce,keys,ticks:s.tick,points:point});apply(r.p)}
- else {awardMay(profile,s,point,day);apply(profile);if(!tg?.initData&&Q.get("t")&&Q.get("api"))legacy(point)}
- const e=profile.night;
- notice=(e.runs===1?'Distintivo ottenuto! ':'')+(profile.mayHood&&!won?'Felpa sbloccata! ':!profile.mayHood?e.roses+'/9 rose · ':'')+'Record evento '+e.best+' pt'
- }else{
-    if (online) {
-      const r = await api("finish", { nonce: ticket.nonce, keys, ticks: s.tick, points: point });
-      apply(r.p);
-      code = r.code;
+    if (s.rematch) {
+      if (online) apply((await submitScore()).p);
+      else {
+        completeRun(profile, point, day);
+        apply(profile);
+      }
+      const diff = point - profile.replay.points;
+      notice = "Rivincita · " + (diff > 0 ? "+" : "") + diff + " pt rispetto alla prima corsa";
+    } else if (maggio) {
+      const won = profile.mayHood;
+      if (online) {
+        const r = await submitScore();
+        apply(r.p);
+      } else {
+        completeRun(profile, point, day);
+        apply(profile);
+        if (!tg?.initData && Q.get("t") && Q.get("api")) legacy(point).catch(() => {});
+      }
+      const e = profile.night;
+      notice =
+        (e.runs === 1 ? "Distintivo ottenuto! " : "") +
+        (profile.mayHood && !won ? "Felpa sbloccata! " : !profile.mayHood ? e.roses + "/9 rose · " : "") +
+        "Record evento " +
+        e.best +
+        " pt";
     } else {
-      reward(profile, s, point, day, daily);
-      apply(profile);
-      if (!tg?.initData && !daily && Q.get("t") && Q.get("api")) legacy(point);
+      if (online) {
+        const r = await submitScore();
+        apply(r.p);
+        code = r.code;
+      } else {
+        completeRun(profile, point, day);
+        apply(profile);
+        if (!s.extreme && !tg?.initData && !daily && Q.get("t") && Q.get("api"))
+          legacy(point).catch(() => {});
+      }
+      notice =
+        "+" +
+        (profile.xp - old) +
+        " XP" +
+        (profile.rewards > before ? " · +" + (profile.rewards - before) + " rose premio" : "");
+      if (versus)
+        notice +=
+          " · " + (point > duel.points ? "Sfida vinta" : point === duel.points ? "Pareggio" : "Sfida persa");
     }
-    notice =
-      "+" +
-      (profile.xp - old) +
-      " XP" +
-      (profile.rewards > before ? " · +" + (profile.rewards - before) + " rose premio" : "");
-    if (versus)
-      notice +=
-        " · " + (point > duel.points ? "Sfida vinta" : point === duel.points ? "Pareggio" : "Sfida persa");
-  }} catch {
-    notice = "Progressi non salvati";
+  } catch (e) {
+    notice = e.pending
+      ? e.durable
+        ? "Punteggio in attesa di connessione"
+        : "Resta nel gioco per inviare il punteggio"
+      : [409, 422].includes(e.status)
+        ? "Corsa non convalidata"
+        : "Progressi non salvati";
     s.newrec = false;
   }
-  if(profile.trophies.length>priorTrophies)notice+=" · Trofeo "+trophies[profile.trophies.at(-1)][0];
- if(Math.floor(profile.xp/300)>priorLevel)notice+=" · Livello "+(1+Math.floor(profile.xp/300));
- await ready;
+  s.unlocked = (profile.relics || []).filter((id) => !priorRelics.includes(id));
+  if (profile.trophies.length > priorTrophies) notice += " · Trofeo " + trophies[profile.trophies.at(-1)][0];
+  if (Math.floor(profile.xp / 300) > priorLevel) notice += " · Livello " + (1 + Math.floor(profile.xp / 300));
+  if (s.black && !s.pending) notice += " · Ossidiana sbloccata";
+  await ready;
   clearTimeout(lag);
   wait(false);
+  if (s.pending) retryLater(900);
   if (s !== finalState) return;
   renderUI();
   makeCard();
 }
 const Q = new URLSearchParams(location.search);
-function legacy(points) {
+let legacyTimer,
+  legacyBusy = false;
+async function legacy(points) {
+  const token = Q.get("t"),
+    target = Q.get("api");
+  if (!token || !target || tg?.initData || !crypto.subtle) return;
+  const u = new URL(target);
+  if (u.protocol !== "https:") return;
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(target + "|" + token));
+  const key =
+    "rose:legacy:" + Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
+  if (points !== undefined) save(key, Math.max(points, load(key, 0)));
+  if (legacyBusy) return;
+  const score = load(key, null);
+  if (score === null) return;
+  legacyBusy = true;
   try {
-    const u = new URL(Q.get("api"));
-    if (u.protocol === "https:")
-      fetch(u.href.replace(/\/$/, "") + "/score", {
-        method: "POST",
-        body: JSON.stringify({ t: Q.get("t"), score: points }),
-      }).catch(() => {});
-  } catch {}
+    const r = await fetch(u.href.replace(/\/$/, "") + "/score", {
+      method: "POST",
+      body: JSON.stringify({ t: token, score }),
+      signal: AbortSignal.timeout(12000),
+    });
+    if (r.ok && load(key, null) === score) localStorage.removeItem(key);
+  } catch {
+  } finally {
+    legacyBusy = false;
+    if (load(key, null) !== null) {
+      clearTimeout(legacyTimer);
+      legacyTimer = setTimeout(retryLegacy, 10000);
+    }
+  }
+}
+function retryLegacy() {
+  legacy().catch(() => {});
 }
 async function buy(key) {
   if (busy) return;
@@ -2563,7 +4022,8 @@ async function buy(key) {
     else return toast("Rose insufficienti");
     renderUI();
     aside.scrollTop = pos;
-    if (key==="gift")toast("Giorno "+(profile.streak||1)+" · +"+giftFor(profile,profile.bonusDay).amount+" rose");
+    if (key === "gift")
+      toast("Giorno " + (profile.streak || 1) + " · +" + giftFor(profile, profile.bonusDay).amount + " rose");
   } catch {
     toast("Modifica non salvata. Riprova.");
   } finally {
@@ -2589,7 +4049,8 @@ async function ranking(k) {
 function rankHTML() {
   if (!online)
     return (
-      line("trophy","Record personale",record+" punti") +
+      divisionCard() +
+      line("trophy", "Record personale", record + " punti") +
       historyHTML() +
       (tg?.initData ? button("connect", "Aggiorna classifica") : "")
     );
@@ -2598,19 +4059,22 @@ function rankHTML() {
     ["Globale", "Settimana", "Gruppo"]
       .map((v, i) => {
         const k = ["global", "week", "group"][i];
-        return button("tab" + k, v, "", tab === k ? "active" : "");
+        return button("tab" + k, v, "", tab === k || (k === "group" && tab === "groupweek") ? "active" : "");
       })
       .join("") +
     "</div>";
-  if (tab === "group" && !room)
-    return (
-      tabs +
-      "<p>Sfida il tuo gruppo</p>" +
-      button("invite", "Invita nel gruppo")
-    );
+  if ((tab === "group" || tab === "groupweek") && !room)
+    return tabs + "<p>Sfida il tuo gruppo</p>" + button("invite", "Invita nel gruppo");
   return (
     tabs +
-    "<small>Top 50 · Corse classiche</small>" +
+    (["group", "groupweek"].includes(tab)
+      ? '<div class="line">' +
+        button("tabgroup", "Sempre", "", tab === "group" ? "active" : "") +
+        button("tabgroupweek", "Questa settimana", "", tab === "groupweek" ? "active" : "") +
+        "</div>"
+      : "") +
+    divisionCard() +
+    "<small>Top 50 · Migliori punteggi</small>" +
     (errorText ||
       (!rows
         ? "Caricamento…"
@@ -2660,10 +4124,25 @@ function profileHTML() {
       : '<img height="56" alt="" src="' + sprite("front", outfit()).toDataURL() + '">';
   return (
     "<article>" +
+    '<div class="portrait" style="--frame:' +
+    (apparelColor("frame") || "transparent") +
+    '">' +
     avatar +
+    "</div>" +
     "<div>" +
     esc(username()) +
-    "</div></article>"+((p.night||Object.keys(p.may||{}).length)?'<article>'+bloomIcon+'<div>Distintivo 9 MAGGIO<small>'+(p.night?.runs||0)+' notti rosse · '+(p.night?.roses||0)+' rose evento</small></div></article>':'')+"<div>Livello " +
+    (p.xp >= 3000 ? "<small>✦ Prestigio " + Math.floor(p.xp / 3000) + "</small>" : "") +
+    "</div></article>" +
+    (p.night || Object.keys(p.may || {}).length
+      ? "<article>" +
+        bloomIcon +
+        "<div>Distintivo 9 MAGGIO<small>" +
+        (p.night?.runs || 0) +
+        " notti rosse · " +
+        (p.night?.roses || 0) +
+        " rose evento</small></div></article>"
+      : "") +
+    "<div>Livello " +
     (1 + Math.floor(p.xp / 300)) +
     " · " +
     (p.xp % 300) +
@@ -2671,7 +4150,16 @@ function profileHTML() {
     (p.xp % 300) +
     '" max="300"></progress><div class="grid">' +
     [
-      ["Partite", p.runs],["Corsa migliore",p.far+" m"],["Media",Math.floor(p.meters/Math.max(1,p.runs))+" m"],["Serie premi",(p.streak||0)+" giorni"],["Rose d’oro",p.secret],
+      ["Guardiani", p.bosses || 0],
+      ["Forzieri", p.chests || 0],
+      ["Rivincite", p.rematchBest || 0],
+      ["Flow migliore", p.highFlow || 0],
+      ["Estrema", p.extremeBest || 0],
+      ["Partite", p.runs],
+      ["Corsa migliore", p.far + " m"],
+      ["Media", Math.floor(p.meters / Math.max(1, p.runs)) + " m"],
+      ["Serie premi", (p.streak || 0) + " giorni"],
+      ["Rose d’oro", p.secret],
       ["Distanza", p.meters + " m"],
       ["Combo max", p.combo],
       ["Rose raccolte", p.flowers],
@@ -2683,7 +4171,8 @@ function profileHTML() {
       .map(([k, v]) => "<article><div><small>" + k + "</small>" + v + "</div></article>")
       .join("") +
     "</div>" +
-    (discovered()?button("mayRank",online?"Classifica 9 MAGGIO":"Risultati 9 MAGGIO","trophy"):"")+
+    divisionCard() +
+    (profile.events?.length || discovered() ? button("discoveries", "Ricordi", "star") : "") +
     button("trophies", "Trofei · " + p.trophies.length + "/" + trophies.length, "trophy") +
     button("help", "Come si gioca", "help") +
     historyHTML()
@@ -2708,158 +4197,491 @@ function weeklyHTML() {
       .join("")
   );
 }
-const options=Object.assign({swap:false,large:false,contrast:false,haptic:true,countdown:true,reduce,volume:70,hints:true},load('rose-controls',{}));
-reduce=options.reduce;
-let parents=[],training=false,practiceIndex=0,slow=true,countdown=0,filter='all',sortPrice=false,choice=0,fit=0,previewFrame=0;
-const favorites=load('rose-favorites',[]);
-const discovered=()=>!!profile.night||Object.keys(profile.may||{}).length>0;
-const equipped=i=>profile[isTrail(i)?'trail':'coat']===slot(i);
-const pick=(label,key,on)=>button(key,label+'<span class="switch '+(on?'yes':'')+'">'+(on?'Sì':'No')+'</span>','','toggle');
-function progress(n,max){return '<progress max="'+max+'" value="'+Math.min(n,max)+'"></progress>'}
-function taskPanel(){
- rotate(profile,dateKey());
- return '<h2>Oggi</h2>'+errands.map(([n,k,t,r])=>'<div class="task">'+n+'<small>'+Math.min(profile.tasks[k],t)+' / '+t+' · '+(profile.tasks[k]>=t?'Ritirato':'+'+r+' rose')+'</small>'+progress(profile.tasks[k],t)+'</div>').join('')
+const options = Object.assign(
+  {
+    ghost: true,
+    swap: false,
+    large: false,
+    contrast: false,
+    haptic: true,
+    countdown: true,
+    reduce,
+    volume: 70,
+    hints: true,
+  },
+  load("rose-controls", {}),
+);
+reduce = options.reduce;
+let shopPage = 0,
+  parents = [],
+  training = false,
+  practiceIndex = 0,
+  slow = true,
+  countdown = 0,
+  filter = "all",
+  sortPrice = false,
+  choice = 0,
+  fit = 0,
+  previewFrame = 0;
+const favorites = load("rose-favorites", []);
+const discovered = () => !!profile.night || Object.keys(profile.may || {}).length > 0;
+const equipped = (i) => profile[category(i)] === slot(i);
+const pick = (label, key, on) =>
+  button(
+    key,
+    label + '<span class="switch ' + (on ? "yes" : "") + '">' + (on ? "Sì" : "No") + "</span>",
+    "",
+    "toggle",
+  );
+function progress(n, max) {
+  return '<progress max="' + max + '" value="' + Math.min(n, max) + '"></progress>';
 }
-function summary(){
- const help={spine:'Salta le spine poco prima della prima punta.',buca:'Salta dal bordo. Usa il secondo salto sopra il vuoto.',ghost:'Atterra sul fantasma per rimbalzare.',corvo:'Scivola sotto il gabbiano quando si avvicina.',trave:'Scivola quando vedi le frecce sulla trave.',special:'Supera l’ostacolo con un salto.'};
- return '<div class="recap"><div>'+s.best+'<small>Combo</small></div><div>'+s.perfect+'<small>Perfette</small></div><div>'+Math.floor(s.t)+' s<small>Durata</small></div></div>'+
- (training?'<p>'+ZONE[s.zone%8]+' · '+Math.floor(s.dist)+' m · '+s.rose+' rose</p>':'')+(options.hints?'<small>'+esc(help[s.cause]||'')+'</small>':'')
+function taskPanel() {
+  rotate(profile, dateKey());
+  return (
+    "<h2>Oggi</h2>" +
+    errands
+      .map(
+        ([n, k, t, r]) =>
+          '<div class="task">' +
+          n +
+          "<small>" +
+          Math.min(profile.tasks[k], t) +
+          " / " +
+          t +
+          " · " +
+          (profile.tasks[k] >= t ? "Ritirato" : "+" + r + " rose") +
+          "</small>" +
+          progress(profile.tasks[k], t) +
+          "</div>",
+      )
+      .join("")
+  );
 }
-function settingsPanel(){
- return button('volume','Volume · '+options.volume+'%','sound')+
- [['swap','Inverti i lati'],['large','Pulsanti grandi'],['contrast','Contrasto elevato'],['reduce','Riduci il movimento'],['countdown','Conto alla rovescia'],['haptic','Vibrazione'],['hints','Consigli di fine corsa']].map(([key,title])=>pick(title,'opt-'+key,options[key])).join('')+
- button('help','Guida','help')
+function summary() {
+  const help = {
+    lava: "Salta il masso in arrivo.",
+    spine: "Salta le spine poco prima della prima punta.",
+    buca: "Salta dal bordo. Usa il secondo salto sopra il vuoto.",
+    ghost: "Atterra sul fantasma per rimbalzare.",
+    corvo: "Scivola sotto il gabbiano quando si avvicina.",
+    trave: "Scivola quando vedi le frecce sulla trave.",
+    special: "Supera l’ostacolo con un salto.",
+  };
+  return (
+    '<div class="recap"><div>' +
+    s.bestFlow +
+    "<small>Flow</small></div><div>" +
+    s.best +
+    "<small>Combo</small></div><div>" +
+    s.perfect +
+    "<small>Perfette</small></div><div>" +
+    Math.floor(s.t) +
+    " s<small>Durata</small></div></div>" +
+    (training ? "<p>" + ZONE[s.zone % 8] + " · " + Math.floor(s.dist) + " m · " + s.rose + " rose</p>" : "") +
+    (options.hints ? "<small>" + esc(help[s.cause] || "") + "</small>" : "")
+  );
 }
-function practiceRun(i){
- if(busy)return;
- training=true;practiceIndex=i;daily=false;versus=false;keys=[];ticket=null;notice='';code='';countdown=0;
- course='gym-'+i;begin(false);s.offset=i;s.zone=i;s.slow=slow;s.generated=560;
+function settingsPanel() {
+  return (
+    button("volume", "Volume · " + options.volume + "%", "sound") +
+    [
+      ["ghost", "Fantasma personale"],
+      ["swap", "Inverti i lati"],
+      ["large", "Pulsanti grandi"],
+      ["contrast", "Contrasto elevato"],
+      ["reduce", "Riduci il movimento"],
+      ["countdown", "Conto alla rovescia"],
+      ["haptic", "Vibrazione"],
+      ["hints", "Consigli di fine corsa"],
+    ]
+      .map(([key, title]) => pick(title, "opt-" + key, options[key]))
+      .join("") +
+    button("help", "Guida", "help")
+  );
 }
-function practiceMenu(){
- return '<p>Ripeti un percorso fisso per migliorare i tempi dei salti. Rose, record e missioni restano invariati.</p>'+
- pick('Velocità ridotta','slow',slow)+'<div class="grid places">'+ZONE.map((n,i)=>'<button data-do="gym'+i+'" style="--place:'+['#ffae79','#ff898a','#ff679f','#999aff','#65dcff','#ffe5aa','#ff8880','#a0c1db'][i]+'"><small>0'+(i+1)+'</small>'+n+'</button>').join('')+'</div>'
+function practiceRun(i) {
+  if (busy) return;
+  training = true;
+  practiceIndex = i;
+  daily = false;
+  versus = false;
+  keys = [];
+  ticket = null;
+  notice = "";
+  code = "";
+  countdown = 0;
+  course = "gym-" + i;
+  begin(false);
+  s.offset = i;
+  s.zone = i;
+  s.slow = slow;
+  s.generated = 560;
 }
-function loadout(){
- const coat=profile.coat,trail=profile.trail;
- return '<article><img height="56" alt="" src="'+sprite('front',outfit()).toDataURL()+'"><div>'+SK[sel][0]+'<small>'+(coat<0?'Look base':coat===6?'Notte rossa':catalogue[coat>6?coat-1:coat][0])+' · '+(trail<0?'Nessuna scia':catalogue[trail][0])+'</small></div></article>'
+function practiceMenu() {
+  return (
+    (profile.far >= 300
+      ? button("extreme", "Estrema", "star", "primary")
+      : "<article>" +
+        icon("star") +
+        "<div>Estrema<small>Raggiungi 300 m in una corsa · " +
+        profile.far +
+        " / 300 m</small></div></article>") +
+    "<h2>Allenamento</h2><p>Ripeti un percorso fisso per migliorare i tempi dei salti. Rose, record e missioni restano invariati.</p>" +
+    pick("Velocità ridotta", "slow", slow) +
+    '<div class="grid places">' +
+    ZONE.map(
+      (n, i) =>
+        '<button data-do="gym' +
+        i +
+        '" style="--place:' +
+        ["#ffae79", "#ff898a", "#ff679f", "#999aff", "#65dcff", "#ffe5aa", "#ff8880", "#a0c1db"][i] +
+        '"><small>0' +
+        (i + 1) +
+        "</small>" +
+        n +
+        "</button>",
+    ).join("") +
+    "</div>"
+  );
 }
-function shopHTML(){
- const items=catalogue.map((_,i)=>i).filter(i=>filter==='all'||filter==='coats'&&!isTrail(i)||filter==='trails'&&isTrail(i)||filter==='mine'&&profile.owned.includes(i)||filter==='love'&&favorites.includes(i));
- if(sortPrice)items.sort((a,b)=>catalogue[a][1]-catalogue[b][1]);
- return '<div class="wallet"><button data-do="back" class="returnShop" aria-label="Torna indietro">'+icon("back")+'</button>'+rose+balance()+' rose <small class="push">'+profile.owned.length+' / '+catalogue.length+' posseduti</small></div>'+
- '<div class="shelf">'+[['all','Tutto'],['coats','Felpe'],['trails','Scie'],['mine','Miei'],['love','Preferiti']].map(([k,v])=>button('filter-'+k,v,'',filter===k?'active':'')).join('')+'</div>'+
- '<div class="wallet"><small>Tocca per provare</small>'+button('sort',sortPrice?'Prezzo ↑':'Ordina per prezzo')+'</div>'+
- '<div class="grid products">'+items.map(i=>{
- const [name,cost,rare,col]=catalogue[i];
- return '<button data-do="look'+i+'" style="--item:'+col+'" class="'+(equipped(i)?'active':'')+'">'+(favorites.includes(i)?icon('heart'):'')+'<small>'+rare+'</small>'+
- (isTrail(i)?'<canvas aria-label="Scia" class="swatch" width="120" height="56" data-trail="'+i+'"></canvas>':'<img alt="" src="'+sprite('front',slot(i)+2).toDataURL()+'">')+
- name+'<small>'+(equipped(i)?'In uso':profile.owned.includes(i)?'Posseduto':cost+' rose')+'</small></button>'
- }).join('')+'</div>'+(items.length?'':'<p>'+ (filter==='love'?'Usa il cuore nella scheda di un articolo per salvarlo qui.':'Qui troverai i tuoi acquisti.')+'</p>')
+function relicCard(id, owned) {
+  const img = sprite("front", 19 + id).toDataURL();
+  return (
+    '<article><img height="52" alt="" src="' +
+    img +
+    '"><div>' +
+    relics[id] +
+    "<small>" +
+    (owned ? "Felpa esclusiva" : "Mercante · " + balance() + " rose") +
+    "</small></div></article>" +
+    button(
+      "relic" + id,
+      owned ? (profile.coat === 100 + id ? "Rimuovi" : "Indossa") : "Acquista · 95 rose",
+      "heroes",
+    )
+  );
 }
-function detailPanel(){
- const [name,cost,rare,col]=catalogue[choice],mine=profile.owned.includes(choice),ok=balance()>=cost;
- return [name,'<div style="color:'+col+'">'+rare+' · '+(isTrail(choice)?'Scia':'Felpa')+'</div><canvas id="tryon" width="320" height="142" aria-label="Anteprima del personaggio"></canvas>'+
- '<div class="line">'+button('pose',['In corsa','In piedi','In salto'][fit])+
- button('like',favorites.includes(choice)?'Salvato':'Salva','heart',favorites.includes(choice)?'active':'')+'</div>'+
- (mine?button('b'+choice,equipped(choice)?'Rimuovi':'Equipaggia','heroes','primary'):
- ok?'<p>Saldo dopo l’acquisto · '+(balance()-cost)+' rose</p>'+button('b'+choice,'Acquista · '+cost+' rose','shop','primary'):
- '<p>Prezzo · '+cost+' rose</p>'+progress(balance(),cost)+'<small>Ti mancano '+(cost-balance())+' rose</small>')+
- (mine?'':'<small>L’articolo verrà equipaggiato subito.</small>')]
+function treasureCloset() {
+  const owned = profile.relics || [];
+  return (
+    owned.map((i) => relicCard(i, true)).join("") +
+    (profile.fragments || [])
+      .map((count, i) =>
+        count && !owned.includes(i + 1)
+          ? "<p>" + relics[i + 1] + " · " + count + "/8 frammenti</p>" + progress(count, 8)
+          : "",
+      )
+      .join("")
+  );
 }
-function animatePreview(){
- cancelAnimationFrame(previewFrame);
- const cards=[...aside.querySelectorAll('canvas')];if(!cards.length)return;
- let prev=-100;
- function paint(now){
- if(!['shop','detail'].includes(view))return;
- if(now-prev>68){
- prev=now;
- for(const cv of cards){
- const big=cv.id==='tryon',g=cv.getContext('2d'),t=reduce?0:now/200,i=big?(isTrail(choice)?choice:profile.trail):Number(cv.dataset.trail);
- g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;
- if(big){g.fillStyle='#75527f';g.fillRect(0,121,320,4);for(let n=0;n<12;n++){g.fillStyle='#201634';g.fillRect((n*32-t*14%32),121,3,7)}}
- if(i>=0){
- const col=catalogue[i][3];g.shadowColor=col;g.shadowBlur=6;
- for(let j=0;j<20;j++){
- let a=(big?153:111)-j*(big?7:5),b=(big?fit===2?65:91:28)+Math.sin(t+j*.5)*(i>=9?10:4);
- g.globalAlpha=1-j/21;g.fillStyle=col;
- g.fillRect(a,b,6,i===11?3:5);
- if(i===9)g.fillRect(a+2,b-2,2,9);
- if(i===11)g.fillRect(a,b-18*Math.sin(t+j*.5),5,3);
- }
- g.globalAlpha=1;g.shadowBlur=0
- }
- if(big){
- const n=fit===1?'front':fit===2?'jump':'run'+Math.floor(t*2)%4,im=sprite(n,isTrail(choice)?outfit():slot(choice)+2);
- const h=Math.min(100,im.height*2),w=h*im.width/im.height;
- g.drawImage(im,176-w/2,123-h-(fit===2?20:0),w,h)
- }
- }}
- if(!reduce)previewFrame=requestAnimationFrame(paint)
- }
- paint(0)
+function afterRun() {
+  if (s.pending) return "";
+  const replay =
+    !daily && !s.extreme && profile.replay?.seed === course
+      ? button("rematch", "Rivincita · stesso percorso", "play")
+      : "";
+  if (s.rematch) return "<p>Record rivincite · " + (profile.rematchBest || 0) + " pt</p>" + replay;
+  const gains = [];
+  if (s.chests) gains.push(s.chests + (s.chests === 1 ? " forziere" : " forzieri"));
+  if (s.bosses) gains.push(s.bosses + (s.bosses === 1 ? " guardiano" : " guardiani"));
+  if (s.loot) gains.push("+" + s.loot + " rose");
+  const fragments = s.shards.map((v, i) => (v ? relics[i + 1] + " +" + v : "")).filter(Boolean);
+  const special = (s.unlocked || []).map((id) => relics[id]).join(" · ");
+  const prize =
+    gains.length || special
+      ? '<div class="prizes">' +
+        gains.join(" · ") +
+        (fragments.length ? "<small>Frammenti · " + fragments.join(" · ") + "</small>" : "") +
+        (special ? "<small>Nel guardaroba · " + special + "</small>" : "") +
+        "</div>"
+      : "";
+  let merchant = "";
+  if (s.offer >= 4 && s.offer === profile.offer && !profile.relics?.includes(s.offer)) {
+    const id = s.offer;
+    merchant =
+      '<div class="nightShop"><img alt="" height="54" src="' +
+      sprite("front", 19 + id).toDataURL() +
+      '"><div><small>Mercante</small>' +
+      relics[id] +
+      "</div>" +
+      (balance() >= 95
+        ? button("relic" + id, "95 rose", "shop")
+        : "<small>Mancano " + (95 - balance()) + " rose</small>") +
+      "</div>";
+  }
+  return prize + merchant + replay;
 }
-const extraViews={
- settings:()=>['Impostazioni',settingsPanel()],
- train:()=>['Allenamento',practiceMenu()],
- detail:detailPanel
+function loadout() {
+  const coat = profile.coat,
+    trail = profile.trail;
+  return (
+    '<article><img height="56" alt="" src="' +
+    sprite("front", outfit()).toDataURL() +
+    '"><div>' +
+    SK[sel][0] +
+    "<small>" +
+    (coat < 0
+      ? "Look base"
+      : coat >= 100
+        ? relics[coat - 100]
+        : coat === 6
+          ? "Notte rossa"
+          : coat === 10
+            ? "Ossidiana"
+            : catalogue[coat >= 12 ? coat : coat > 6 ? coat - 1 : coat][0]) +
+    " · " +
+    (trail < 0 ? "Nessuna scia" : catalogue[trail][0]) +
+    "</small></div></article>"
+  );
+}
+function detailPanel() {
+  const [name, , rare, col] = catalogue[choice],
+    cost = price(choice, dateKey()),
+    mine = profile.owned.includes(choice),
+    ok = balance() >= cost;
+  return [
+    name,
+    '<div style="color:' +
+      col +
+      '">' +
+      rare +
+      " · " +
+      labels[category(choice)] +
+      '</div><canvas id="tryon" width="320" height="142" aria-label="Anteprima del personaggio"></canvas>' +
+      '<div class="line">' +
+      button("pose", ["In corsa", "In piedi", "In salto"][fit]) +
+      button(
+        "like",
+        favorites.includes(choice) ? "Salvato" : "Salva",
+        "heart",
+        favorites.includes(choice) ? "active" : "",
+      ) +
+      "</div>" +
+      (mine
+        ? button("b" + choice, equipped(choice) ? "Rimuovi" : "Equipaggia", "heroes", "primary")
+        : ok
+          ? "<p>Saldo dopo l’acquisto · " +
+            (balance() - cost) +
+            " rose</p>" +
+            button("b" + choice, "Acquista · " + cost + " rose", "shop", "primary")
+          : "<p>Prezzo · " +
+            cost +
+            " rose</p>" +
+            progress(balance(), cost) +
+            "<small>Ti mancano " +
+            (cost - balance()) +
+            " rose</small>") +
+      (mine ? "" : "<small>L’articolo verrà equipaggiato subito.</small>"),
+  ];
+}
+function animatePreview() {
+  cancelAnimationFrame(previewFrame);
+  const cards = [...aside.querySelectorAll("canvas")];
+  if (!cards.length) return;
+  let prev = -100;
+  function paint(now) {
+    if (!["shop", "detail"].includes(view)) return;
+    if (now - prev > 68) {
+      prev = now;
+      for (const cv of cards) {
+        const big = cv.id === "tryon",
+          g = cv.getContext("2d"),
+          t = reduce ? 0 : now / 200,
+          i = big ? (isTrail(choice) ? choice : profile.trail) : Number(cv.dataset.trail);
+        g.clearRect(0, 0, cv.width, cv.height);
+        g.imageSmoothingEnabled = false;
+        if (big) {
+          g.fillStyle = "#75527f";
+          g.fillRect(0, 121, 320, 4);
+          for (let n = 0; n < 12; n++) {
+            g.fillStyle = "#201634";
+            g.fillRect(n * 32 - ((t * 14) % 32), 121, 3, 7);
+          }
+        }
+        if (i >= 0) {
+          const col = catalogue[i][3];
+          g.shadowColor = col;
+          g.shadowBlur = 6;
+          for (let j = 0; j < 20; j++) {
+            let a = (big ? 153 : 111) - j * (big ? 7 : 5),
+              b = (big ? (fit === 2 ? 65 : 91) : 28) + Math.sin(t + j * 0.5) * (i >= 9 ? 10 : 4);
+            g.globalAlpha = 1 - j / 21;
+            g.fillStyle = col;
+            g.fillRect(a, b, 6, i === 11 ? 3 : 5);
+            if (i === 9) g.fillRect(a + 2, b - 2, 2, 9);
+            if (i === 11) g.fillRect(a, b - 18 * Math.sin(t + j * 0.5), 5, 3);
+          }
+          g.globalAlpha = 1;
+          g.shadowBlur = 0;
+        }
+        if (big) {
+          const n = fit === 1 ? "front" : fit === 2 ? "jump" : "run" + (Math.floor(t * 2) % 4),
+            im = sprite(n, category(choice) === "coat" ? garment(slot(choice)) : outfit());
+          const h = Math.min(100, im.height * 2),
+            w = (h * im.width) / im.height;
+          g.drawImage(im, 176 - w / 2, 123 - h - (fit === 2 ? 20 : 0), w, h);
+          gearPreview(g, category(choice), 176 - w / 2, 123 - h - (fit === 2 ? 20 : 0), w, h, t);
+        }
+      }
+    }
+    if (!reduce) previewFrame = requestAnimationFrame(paint);
+  }
+  paint(0);
+}
+main.addEventListener("change", (e) => {
+  if (e.target.id === "category") {
+    filter = e.target.value;
+    shopPage = 0;
+    renderUI();
+  }
+});
+const extraViews = {
+  sets: setPanel,
+  discoveries: collectionPanel,
+  settings: () => ["Impostazioni", settingsPanel()],
+  train: () => ["Modalità", practiceMenu()],
+  detail: detailPanel,
 };
-function handleExtra(k){
- const pos=aside.scrollTop;
- if(k==='again'){practiceRun(practiceIndex);return true}
- if(/^gym[0-7]$/.test(k)){practiceRun(+k.slice(3));return true}
- if(k.startsWith('look')){choice=+k.slice(4);fit=0;parents.push(view);view='detail';renderUI();return true}
- if(k.startsWith('filter-')){filter=k.slice(7);renderUI();return true}
- if(k==='like'){const i=favorites.indexOf(choice);if(i<0)favorites.push(choice);else favorites.splice(i,1);save('rose-favorites',favorites)}
- else if(k==='pose')fit=(fit+1)%3;
- else if(k==='sort')sortPrice=!sortPrice;
- else if(k==='slow')slow=!slow;
- else if(k==='volume')options.volume=options.volume===100?25:options.volume===25?50:options.volume===50?70:100;
- else if(k.startsWith('opt-')){const name=k.slice(4);options[name]=!options[name];reduce=options.reduce}
- else return false;
- save('rose-controls',options);renderUI();aside.scrollTop=pos;return true
+function handleExtra(k) {
+  const pos = aside.scrollTop;
+  if (k === "again") {
+    practiceRun(practiceIndex);
+    return true;
+  }
+  if (/^gym[0-7]$/.test(k)) {
+    practiceRun(+k.slice(3));
+    return true;
+  }
+  if (k.startsWith("look")) {
+    choice = +k.slice(4);
+    fit = 0;
+    parents.push(view);
+    view = "detail";
+    renderUI();
+    return true;
+  }
+  if (k.startsWith("filter-") || k.startsWith("line")) {
+    filter = k.startsWith("line") ? k : k.slice(7);
+    if (view === "sets") view = parents.pop() || "shop";
+    shopPage = 0;
+    renderUI();
+    return true;
+  }
+  if (k === "prev" || k === "next") {
+    shopPage += k === "prev" ? -1 : 1;
+    renderUI();
+    return true;
+  }
+  if (k === "shop") {
+    filter = "all";
+    shopPage = 0;
+  }
+  if (k === "train" && view === "") {
+    parents = [];
+  }
+  if (k === "like") {
+    const i = favorites.indexOf(choice);
+    if (i < 0) favorites.push(choice);
+    else favorites.splice(i, 1);
+    save("rose-favorites", favorites);
+  } else if (k === "pose") fit = (fit + 1) % 3;
+  else if (k === "sort") sortPrice = !sortPrice;
+  else if (k === "slow") slow = !slow;
+  else if (k === "volume")
+    options.volume =
+      options.volume === 100 ? 25 : options.volume === 25 ? 50 : options.volume === 50 ? 70 : 100;
+  else if (k.startsWith("opt-")) {
+    const name = k.slice(4);
+    options[name] = !options[name];
+    reduce = options.reduce;
+  } else return false;
+  save("rose-controls", options);
+  renderUI();
+  aside.scrollTop = pos;
+  return true;
 }
-function hudExtra(){
- const meters=Math.floor(s.dist);
- const powers=[training?'Allenamento':'',s.shield?'Scudo':'',s.wings?'Ali':'',s.comboGrace?'Riserva':'',s.doubleTime>0?'Rose ×2 · '+Math.ceil(s.doubleTime)+'s':''].filter(Boolean).join(' · ');
- const hud=$('#extraHud'),label=meters+' m   '+powers+'   '+(s.combo?'Combo '+s.combo:'');
- if(hud.textContent!==label)hud.textContent=label;
- hud.style.setProperty('--combo',Math.max(0,s.ct/3.2)*100+'%');
+function hudExtra() {
+  const meters = Math.floor(s.dist);
+  const powers = [
+    training ? "Allenamento" : "",
+    s.charm ? "Salva Flow" : "",
+    s.extraLife ? "Vita +1" : "",
+    s.shield ? "Scudo" : "",
+    s.wings ? "Ali" : "",
+    s.comboGrace ? "Riserva" : "",
+    s.doubleTime > 0 ? "Rose ×2 · " + Math.ceil(s.doubleTime) + "s" : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const hud = $("#extraHud"),
+    label = meters + " m   " + powers + "   " + (s.combo ? "Combo " + s.combo : "");
+  if (hud.textContent !== label) hud.textContent = label;
+  hud.style.setProperty("--combo", Math.max(0, s.ct / 3.2) * 100 + "%");
 }
-function extraEffects(){
- const y=s.y-23;
- if(s.magnet>0&&!reduce){
- x.strokeStyle='#8feaffaa';x.lineWidth=2;x.beginPath();x.arc(PX,y,32+s.t*42%38,0,Math.PI*2);x.stroke()
- }
- if(s.wings){
- for(let side of [-1,1])for(let i=0;i<3;i++)box(PX+side*(20+i*4)-2,y-i*5+(reduce?0:Math.sin(s.t*9)*3),5,12-i*2,'#b9ffff')
- }
- if(s.doubleTime>0)for(let i=0;i<8;i++){const a=i*Math.PI/4+(reduce?0:s.t*2);box(PX+32*Math.cos(a),y+32*Math.sin(a),4,4,'#ffe05e')}
- if(!s.things.some(o=>o.type==='buca'&&o.x<PX&&o.x+o.w>PX)){
- x.fillStyle='#120c2888';x.beginPath();x.ellipse(PX,G+2,Math.max(6,20-(G-s.y)*.07),4,0,0,7);x.fill()
- }
+function extraEffects() {
+  const y = s.y - 23;
+  if (s.magnet > 0 && !reduce) {
+    x.strokeStyle = "#8feaffaa";
+    x.lineWidth = 2;
+    x.beginPath();
+    x.arc(PX, y, 32 + ((s.t * 42) % 38), 0, Math.PI * 2);
+    x.stroke();
+  }
+  if (s.wings) {
+    for (let side of [-1, 1])
+      for (let i = 0; i < 3; i++)
+        box(
+          PX + side * (20 + i * 4) - 2,
+          y - i * 5 + (reduce ? 0 : Math.sin(s.t * 9) * 3),
+          5,
+          12 - i * 2,
+          "#b9ffff",
+        );
+  }
+  if (s.doubleTime > 0)
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4 + (reduce ? 0 : s.t * 2);
+      box(PX + 32 * Math.cos(a), y + 32 * Math.sin(a), 4, 4, "#ffe05e");
+    }
+  if (!s.things.some((o) => o.type === "buca" && o.x < PX && o.x + o.w > PX)) {
+    x.fillStyle = "#120c2888";
+    x.beginPath();
+    x.ellipse(PX, G + 2, Math.max(6, 20 - (G - s.y) * 0.07), 4, 0, 0, 7);
+    x.fill();
+  }
 }
-function homeDecor(t,y){
- if(H<560)return;
- for(let i=0;i<3;i++){
- const a=(i*163+t*8)%540-30,b=y-68-i*8+Math.sin(t*2+i)*1.5;
- if(a>108&&a<370){
- poly('#3a2351',a,b,a+32,b,a+26,b+6,a+6,b+6);
- box(a+15,b-21,2,22,'#4b2d53');poly('#ffdbaa',a+13,b-19,a+13,b-3,a+2,b-3);
- box(a+5,b+9,19,1,'#ffb898')
- }}
- for(let i=0;i<16;i++){
- const a=20+i*29,b=y-9-(i*137%32)-Math.sin(t+i)*4;
- if(Math.abs(a-240)>65){x.globalAlpha=.6+.35*Math.sin(t*2+i);glow('#ffb344',7);box(a,b,3,3,'#ffde84');glow('#000',0);x.globalAlpha=1}
- }
+function homeDecor(t, y) {
+  if (H < 560) return;
+  for (let i = 0; i < 3; i++) {
+    const a = ((i * 163 + t * 8) % 540) - 30,
+      b = y - 68 - i * 8 + Math.sin(t * 2 + i) * 1.5;
+    if (a > 108 && a < 370) {
+      poly("#3a2351", a, b, a + 32, b, a + 26, b + 6, a + 6, b + 6);
+      box(a + 15, b - 21, 2, 22, "#4b2d53");
+      poly("#ffdbaa", a + 13, b - 19, a + 13, b - 3, a + 2, b - 3);
+      box(a + 5, b + 9, 19, 1, "#ffb898");
+    }
+  }
+  for (let i = 0; i < 16; i++) {
+    const a = 20 + i * 29,
+      b = y - 9 - ((i * 137) % 32) - Math.sin(t + i) * 4;
+    if (Math.abs(a - 240) > 65) {
+      x.globalAlpha = 0.6 + 0.35 * Math.sin(t * 2 + i);
+      glow("#ffb344", 7);
+      box(a, b, 3, 3, "#ffde84");
+      glow("#000", 0);
+      x.globalAlpha = 1;
+    }
+  }
 }
 function makeCard() {
   const cv = document.createElement("canvas"),
     d = cv.getContext("2d");
   cv.width = 900;
   cv.height = 1100;
-  const scene = landscape(maggio?9:-1),
-    baseY = maggio?ground/2:(H < 550 ? 0.54 : 0.56) * scene.height;
+  const scene = landscape(maggio ? 9 : -1),
+    baseY = maggio ? ground / 2 : (H < 550 ? 0.54 : 0.56) * scene.height;
   d.imageSmoothingEnabled = false;
   d.drawImage(scene, 0, Math.max(0, baseY - 198), 240, Math.min(198, baseY), 0, 0, 900, 728);
   d.fillStyle = "#191431";
@@ -2874,7 +4696,7 @@ function makeCard() {
     d.fillStyle = color;
     d.fillText(v, 450, y, 820);
   }
-  label(maggio?"9 MAGGIO · NOTTE ROSSA":"LA CORSA DELLE ROSE", 100, 55, "#fff1c4");
+  label(maggio ? "9 MAGGIO · NOTTE ROSSA" : "LA CORSA DELLE ROSE", 100, 55, "#fff1c4");
   label(username(), 174, 46, "#fff");
   label(score() + " PT", 874, 120, "#ffcb71");
   label(Math.floor(s.dist) + " metri   ·   " + s.rose + " rose", 958, 43, "#fff");
@@ -2966,7 +4788,13 @@ function neighborhood(z, t, offset) {
           let b = y + 34 + Math.sin((j / 55) * Math.PI) * 9;
           box(a + 97 + j, b, 2, 2, "#241730");
           if (j % 18 === 4)
-            box(a + 97 + j, b + 2, 15, 21, ["#efb0b8", "#e3c9b3", "#678fc1"][Math.floor(j / 18)]);
+            box(
+              a + 97 + j + Math.sin(t * 5 + j) * 2,
+              b + 2,
+              15,
+              21 + Math.sin(t * 6 + j) * 3,
+              ["#efb0b8", "#e3c9b3", "#678fc1"][Math.floor(j / 18)],
+            );
         }
       } else if (i % 2 === 0) {
         box(a + 5, y + 7, 102, 135, "#223b5a");
@@ -3085,17 +4913,25 @@ function effects() {
     glow(col, 10);
     for (let j = 1; j <= 12; j++) {
       x.globalAlpha = 1 - j / 13;
-      if(profile.trail>=9&&s.rush<=0){
- const a=PX-14-j*6,b=s.y-15,phase=s.t*9+j*.63;
- if(profile.trail===9){box(a,b+Math.sin(phase)*8,3,7,col);box(a-2,b+2+Math.sin(phase)*8,7,3,col)}
- if(profile.trail===10)box(a,b+Math.sin(phase)*9,7,3,col);
- if(profile.trail===11){circle(a,b+Math.sin(phase)*10,2,col);circle(a,b-Math.sin(phase)*10,2,"#acbcff")}
- }else box(PX - 14 - j * 6, s.y - 15 + Math.sin(j * 0.5 + s.t * 10) * 6, 7, 5, col);
+      if (profile.trail >= 9 && s.rush <= 0) {
+        const a = PX - 14 - j * 6,
+          b = s.y - 15,
+          phase = s.t * 9 + j * 0.63;
+        if (profile.trail === 9) {
+          box(a, b + Math.sin(phase) * 8, 3, 7, col);
+          box(a - 2, b + 2 + Math.sin(phase) * 8, 7, 3, col);
+        }
+        if (profile.trail === 10) box(a, b + Math.sin(phase) * 9, 7, 3, col);
+        if (profile.trail === 11) {
+          circle(a, b + Math.sin(phase) * 10, 2, col);
+          circle(a, b - Math.sin(phase) * 10, 2, "#acbcff");
+        }
+      } else box(PX - 14 - j * 6, s.y - 15 + Math.sin(j * 0.5 + s.t * 10) * 6, 7, 5, col);
     }
     x.globalAlpha = 1;
     glow("#000", 0);
   }
-  if (s.rush > 0&&!reduce) {
+  if (s.rush > 0 && !reduce) {
     for (let i = 0; i < 16; i++)
       box(((i * 111 + 540 - ((s.t * 700) % 540)) % 540) - 50, G - i * 17, 44, 2, "#ffe19f9c");
   }
@@ -3186,21 +5022,954 @@ function localObstacle(o) {
 }
 
 let remainder = 0;
+const apparelColor = (k) => catalogue[profile[k]]?.[3];
+function dress(g, left, top, w, h, j, t, shoes, wind = 0) {
+  g.save();
+  g.translate(left, top);
+  g.scale(w / 40, h / 50);
+  if (j >= 9) {
+    const col = j === 18 ? "#caadff" : JK[j][2];
+    g.fillStyle = col;
+    g.globalAlpha = 0.6 + 0.35 * Math.cos(t * 4);
+    for (let v = 0; v < 4; v++) g.fillRect(10 + v * 3, 21 + (v % 2) * 3, 3, 3);
+    g.globalAlpha = 1;
+  }
+  if (shoes) {
+    g.fillStyle = shoes;
+    g.fillRect(7, 44, 10, 4);
+    g.fillRect(24, 44, 10, 4);
+    g.fillStyle = "#ffedd9";
+    g.fillRect(7, 48, 10, 1.2);
+    g.fillRect(24, 48, 10, 1.2);
+  }
+  if (wind) {
+    g.fillStyle = JK[j][0];
+    for (let k = 0; k < 8; k++)
+      g.fillRect(10 - k * 2, 22 + Math.round(Math.sin(t * 18 + k * 0.6) * k * 0.4), 3, 6 - k * 0.48);
+  }
+  g.restore();
+}
+function glints(g, kind, a, b, t, color, variant = 0) {
+  g.save();
+  g.translate(a, b);
+  g.fillStyle = color;
+  g.shadowColor = color;
+  g.shadowBlur = 6;
+  const count = 8 + variant * 2;
+  for (let j = 0; j < count; j++) {
+    let ang = (2 * Math.PI * j) / count + t * 0.9,
+      r = 18 + (j % 3) * 5;
+    if (kind === "landing") {
+      g.fillRect(Math.cos(ang) * r * 1.35, -Math.abs(Math.sin(ang)) * 12, 5, 3);
+    }
+    if (kind === "jumpFX") {
+      g.fillRect(Math.cos(ang) * r, Math.sin(ang) * r, 3, 4);
+    }
+    if (kind === "victory" || kind === "defeat") {
+      g.save();
+      g.translate(
+        Math.sin(ang) * r * 1.45,
+        kind === "victory" ? -((j * 9 + t * 32) % 64) : ((j * 8 + t * 28) % 54) - 34,
+      );
+      g.rotate(ang);
+      g.fillRect(-2, -3, 4, 7);
+      g.restore();
+    }
+  }
+  g.restore();
+}
+function runnerEffects() {
+  const f = flowLevel(),
+    t = reduce ? 0 : s.t;
+  if (f > 0 && s.t < s.lateUntil && !reduce) {
+    x.save();
+    x.globalAlpha = 0.5 + 0.4 * Math.sin(t * 35);
+    glow("#ff4470", 18);
+    circle(PX, s.y - 24, 38, "#ff315186");
+    x.restore();
+  }
+  if (f >= 6) glints(x, "jumpFX", PX, s.y - 24, t, "#ffd168", 4);
+  if (f) {
+    const col = ["", "#91e7ff", "#77ffc9", "#ffcf69", "#d0a1ff", "#fff1a1", "#ffae62", "#79faff", "#ffefac"][
+      f
+    ];
+    glow(col, 9);
+    for (let i = 0; i < f + 2; i++) box(PX - 25 - i * 7, s.y - 17 + 6 * Math.sin(i + t * 8), 6, 4, col);
+    if (f >= 4) {
+      x.strokeStyle = col;
+      x.lineWidth = 2;
+      x.beginPath();
+      x.ellipse(PX, s.y - 25, 30, 39 + Math.sin(t * 6) * 3, 0, 0, 7);
+      x.stroke();
+    }
+    glow("#000", 0);
+  }
+  if (s.dash > 0) for (let k = 0; k < 7; k++) box(PX - 75 + k * 3, s.y - k * 7, 48, 2, "#99f7ffcc");
+  if (s.rebound > 0) for (let k = 0; k < 5; k++) box(PX + 19 + k * 4, s.y + 3 + k * 4, 5, 3, "#9afdf7");
+  if (s.landed > 0 && apparelColor("landing"))
+    glints(x, "landing", PX, G - (G - s.y), t, apparelColor("landing"), catalogue[profile.landing][5]);
+  if (s.leap > 0 && apparelColor("jumpFX"))
+    glints(x, "jumpFX", PX, s.y - 11, t, apparelColor("jumpFX"), catalogue[profile.jumpFX][5]);
+  if (s.pick > 0) {
+    const pct = 1 - s.pick / 0.22;
+    x.save();
+    x.globalAlpha = 1 - pct;
+    glow("#ff86b2", 9);
+    x.drawImage(maggio ? crimson : ROSE, PX + 14 - 15 * pct, s.y - 29 - pct * 34, 16, 19);
+    x.restore();
+  }
+  if (options.ghost && profile.trace && !training && !s.extreme && !maggio) {
+    const pos = Math.max(0, s.tick / 8 - 1),
+      k = 2 * Math.floor(pos),
+      mix = pos % 1;
+    const v = profile.trace.charCodeAt(k) - 2000,
+      next = profile.trace.charCodeAt(k + 2) - 2000;
+    const d = profile.trace.charCodeAt(k + 1) - 6000,
+      d2 = profile.trace.charCodeAt(k + 3) - 6000;
+    const delta = Number.isFinite(d2) ? (d2 - d + 40000) % 40000 : 0;
+    const lead = d + delta * mix + 40000 * Math.round((s.dist - d) / 40000) - s.dist;
+    const feet = (v % 1000) + (next >= 0 ? mix * ((next % 1000) - (v % 1000)) : 0);
+    if (v >= 0) {
+      const im = sprite(v >= 2000 ? "jump" : v >= 1000 ? "slide" : "run" + (Math.floor(t * 14) % 4), 0);
+      x.save();
+      x.globalAlpha = 0.29;
+      x.drawImage(
+        im,
+        Math.max(1, Math.min(430, 25 + lead * 15)),
+        feet - im.height * 1.15,
+        im.width * 1.15,
+        im.height * 1.15,
+      );
+      x.restore();
+    }
+  }
+}
+function routeObject(o) {
+  const a = o.x,
+    b = o.y,
+    t = reduce ? 0 : s.t;
+  if (a > 500 || a + o.w < 0) return;
+  if (o.type === "fork") {
+    box(a, G, 52, 10, "#19152c");
+    for (let i = 0; i < 6; i++) box(a + 5 + 8 * i, G, 3, 9, "#83607b");
+    box(a - 37, G - 65, 4, 65, "#352545");
+    box(a - 62, G - 71, 66, 23, "#311837");
+    text("↗", a - 30, G - 53, 19);
+  }
+  if (o.type === "wall") {
+    box(a, b, 13, 70, "#202640");
+    for (let k = 0; k < 7; k++) box(a, b + 2 + k * 10, 10, 4, "#67f6f1");
+    text("↖", a + 6, b - 4, 17);
+  }
+  if (o.lane) {
+    const col = o.lane === 2 ? "#ffcd6c" : "#94efdf";
+    box(a, b, o.w, 16, "#251935");
+    box(a, b, o.w, 4, col);
+    for (let j = 0; j < o.w - 16; j += 22) {
+      box(a + j + 4, b + 7, 15, 4, "#765076");
+      if (o.type === "crumble") box(a + j, b, 3, 15, "#491d36");
+    }
+    if (o.type === "lift") text("↕", a + o.w / 2, b + 21, 19);
+    if (o.segment === 0) text(o.lane === 2 ? "TETTI ×2" : "BALCONI ×1,5", a + o.w / 2, b + 19, 13);
+  }
+  if (o.type === "lava") {
+    glow("#ff4415", 16);
+    circle(a + 18, G - 17, 18, "#ff6e2d");
+    glow("#000", 0);
+    for (let k = 0; k < 6; k++)
+      circle(a + 18 + Math.sin(k + t * 7) * 9, G - 17 + Math.cos(k + t * 7) * 9, 6, "#4d1f37");
+    for (let k = 0; k < 4; k++) box(a + 19 + k * 4, G - 35 - ((k * 13 + t * 54) % 30), 3, 4, "#ffa444");
+  }
+}
+function skyLife(t, y, menu) {
+  const width = 480,
+    phase = (1 + Math.cos((t / 72 - 0.79) * Math.PI * 2)) / 2;
+  if (!menu) {
+    const grad = x.createLinearGradient(0, 0, 0, y);
+    const light = [
+      ["#ff756422", "#ffac6933"],
+      ["#7631b827", "#e05a7736"],
+      ["#29265029", "#f5c5a834"],
+      ["#346b9f30", "#79d8ec30"],
+    ][s.palette];
+    grad.addColorStop(0, light[0]);
+    grad.addColorStop(1, light[1]);
+    box(0, 0, width, y, grad);
+    x.globalAlpha = 0.53 * phase;
+    box(0, 0, width, y, "#040c37");
+    x.globalAlpha = 1;
+    const hour = (t % 72) / 18,
+      colors = ["#ffc093", "#74d5ff", "#e34262", "#111348"];
+    for (let m = 0; m < 2; m++) {
+      x.globalAlpha = 0.22 * (m ? hour % 1 : 1 - (hour % 1));
+      box(0, 0, width, y, colors[(Math.floor(hour) + m) % 4]);
+    }
+    x.globalAlpha = phase ** 4;
+    for (let n = 0; n < 45; n++) box((n * 101) % 480, 15 + ((n * 39) % (y * 0.5)), 2, 2, "#ffffee");
+    if (!maggio && s.event !== 2 && s.event !== 3) {
+      glow("#81cfff", 15);
+      circle(358, y * 0.575, Math.min(42, y * 0.085), "#eaf6ff");
+      glow("#000", 0);
+    }
+    x.globalAlpha = 1;
+  }
+  for (let k = 0; k < 8; k++) {
+    const a = ((k * 193 + t * (k % 2 ? 7 : 13)) % 740) - 155,
+      b = y * (0.31 + 0.054 * (k % 6));
+    const col = k % 2 ? "#ffd3c82c" : "#ffb8d226";
+    for (let j = 0; j < 3; j++) box(a + j * 22, b + j * 5, 115 - j * 16, 6, col);
+  }
+  if (menu) {
+    const shade = x.createLinearGradient(0, y * 0.58, 0, y);
+    shade.addColorStop(0, "#18123100");
+    shade.addColorStop(1, "#29143840");
+    box(0, y * 0.58, 480, y * 0.42, shade);
+    for (let i = 0; i < 9; i++) {
+      const a = 28 + i * 53;
+      for (let j = 0; j < 4; j++) box(a + Math.sin(t * 2 + j) * 6, y - 42 - j * 6, 7 + j * 3, 2, "#ffd27967");
+    }
+  }
+}
+function localLife(z, t) {
+  if (z === 2 && s.palette === 2) {
+    const m = ((((590 - s.dist * 12) % 630) + 630) % 630) - 50;
+    box(m, G - 143, 24, 17, "#171229");
+    box(m + 2, G - 149, 6, 6, "#171229");
+    box(m + 16, G - 149, 6, 6, "#171229");
+    if (t % 3 > 0.2) {
+      box(m + 5, G - 138, 4, 3, "#ffec81");
+      box(m + 15, G - 138, 4, 3, "#ffec81");
+    }
+    for (let j = 0; j < 7; j++)
+      box(m + 23 + j * 2, G - 130 - j + 3 * Math.sin(t * 5 + j * 0.4), 4, 5, "#171229");
+  }
+  const scroll = (v, n) => ((((v - s.dist * n) % 620) + 620) % 620) - 65;
+  const a = scroll(212, 9);
+  if (z === 0 || z === 4 || z === 6) {
+    for (let i = 0; i < 65; i++) {
+      const w = G - 23 - (i % 8) * 6 + Math.sin(t * 3 + i * 0.3) * 3;
+      box(i * 8, w, 9, 2, "#a5e8ff80");
+    }
+    if (z !== 6) {
+      box(a, G - 70, 41, 5, "#29192d");
+      box(a + 6, G - 92, 8, 22, "#1b2439");
+      circle(a + 10, G - 95, 5, "#392241");
+      poly("#291930", a + 10, G - 84, a + 41, G - 112, a + 44, G - 112, a + 11, G - 80);
+      box(a + 42, G - 111, 1, 53, "#ffefcc99");
+      if (z === 4)
+        for (let k = 0; k < 5; k++) {
+          box(a + k * 9, G - 65, 1, 21, "#fae2ad99");
+          box(a, G - 65 + 4 * k, 38, 1, "#fae2ad99");
+        }
+    } else
+      for (const v of [a, a + 245]) {
+        box(v, G - 111, 6, 110, "#352038");
+        glow("#ff9927", 14);
+        circle(v + 3, G - 115 + Math.sin(t * 7) * 2, 7, "#ff923e");
+        circle(v + 3, G - 114, 4, "#ffe196");
+        glow("#000", 0);
+      }
+  }
+  if (z === 1 || z === 2) {
+    const b = G - 183;
+    box(a, b, 72, 30, "#221731");
+    glow("#fc8092", Math.sin(t * 5) > -0.85 ? 11 : 0);
+    text(z === 1 ? "BAR" : "NAPOLI", a + 36, b + 21, 16);
+    glow("#000", 0);
+    const m = scroll(490 + t * 43, 11);
+    circle(m, G - 71, 8, "#241636");
+    circle(m + 29, G - 71, 8, "#241636");
+    box(m, G - 84, 32, 9, "#78bbb9");
+    box(m + 24, G - 96, 5, 18, "#9de2ce");
+    circle(m + 12, G - 105, 6, "#302244");
+    box(m + 9, G - 100, 10, 14, "#482849");
+    if (z === 2) {
+      box(a + 5, b + 44, 46, 3, "#33213f");
+      for (let j = 0; j < 10; j++)
+        box(a + 8 + 4 * j, b + 45 + Math.sin(t * 5 + j * 0.7) * 3, 4, 15, j < 5 ? "#54acec" : "#ffe6c1");
+    }
+  }
+  if (z === 3) {
+    if (t % 9 < 1.6)
+      for (let j = 0; j < 14; j++)
+        box(453 - (t % 9) * 214 + j * 4, G - ground * 0.7 + (t % 9) * 102 - j * 2, 4, 2, "#f9ecff");
+    for (let j = 0; j < 24; j++)
+      box(334 + Math.sin(t * 3 + j) * 12, G - 96 + j * 3, 18 + j * 0.55, 2, "#ccd5ff70");
+  }
+  if (z === 5)
+    for (let k = 0; k < 9; k++) {
+      const m = scroll(101 + k * 34 + t * 17, 8),
+        y = G - 60 - 45 * Math.max(0, Math.sin(t * 2 + k * 0.4));
+      circle(m, y, 4, "#4c3a59");
+      circle(m + 5, y - 4, 3, "#383151");
+      box(m - 5, y - 4 + Math.sin(12 * t + k) * 3, 7, 3, "#bbb1bd");
+    }
+  if (z === 7 || s.weather === 1)
+    for (let k = 0; k < 8; k++) {
+      const v = scroll(k * 87, 35);
+      box(v, G + 7 + (k % 3) * 3, 35, 3, "#99a5e290");
+      box(v + 6, G + 8, 15 + Math.sin(t * 4 + k) * 7, 2, "#ffd2aa");
+    }
+  if (s.weather === 1 && z !== 7)
+    for (let k = 0; k < 40; k++)
+      box(
+        (k * 121 + 540 - ((t * 80) % 540)) % 540,
+        G - ((ground + k * 43 - ((t * 432) % ground)) % ground),
+        1,
+        10,
+        "#d7eaff70",
+      );
+  if (s.weather === 2) for (let k = 0; k < 5; k++) box(0, G - 90 - k * 32, 480, 34, "#e1c4ef17");
+  if (s.weather === 3)
+    for (let k = 0; k < 18; k++)
+      box(
+        (k * 61 + 510 - ((t * 93) % 510)) % 510,
+        G - 72 - k * 12 + Math.sin(t * 2 + k) * 6,
+        6,
+        3,
+        "#ffe39eaa",
+      );
+  if (z === 1 || z === 2 || z === 5) {
+    for (let i = 0; i < 4; i++) {
+      const v = scroll(122 + i * 73 + t * (i % 2 ? 19 : -13), 10),
+        b = G - 45;
+      box(v, b - 22, 10, 16, ["#352745", "#572e52"][i % 2]);
+      circle(v + 5, b - 27, 5, "#2b203d");
+      for (let j of [-1, 1]) box(v + 4 + Math.sin(t * 7 + i) * 4 * j, b - 7, 4, 8, "#251b34");
+    }
+  }
+}
+function scenery6(t) {
+  const top = G - ground;
+  x.save();
+  if (s.alt) {
+    const mix = Math.min(1, (s.t - s.sceneAt) / 1.2);
+    x.globalAlpha = mix;
+    const grad = x.createLinearGradient(0, top, 0, G);
+    grad.addColorStop(0, s.endless ? ["#321261aa", "#12384c99", "#ac225099"][s.zone % 3] : "#131b84a0");
+    grad.addColorStop(1, s.endless ? "#f3435028" : "#0bf2ef33");
+    box(0, top, 480, ground, grad);
+    for (let i = 0; i < 32; i++)
+      box(
+        (17 + i * 89) % 480,
+        top + ground * (0.23 + 0.14 * Math.sin(i * 0.22 + t * 0.5)),
+        14,
+        2,
+        "#b7fff44a",
+      );
+    if (!reduce && s.t - s.sceneAt < 2) {
+      const h = 44 * Math.sin((Math.PI * (s.t - s.sceneAt)) / 2);
+      box(0, top, 480, h, "#130b23");
+      box(0, G - h, 480, h, "#130b23");
+    }
+    x.globalAlpha = 1;
+  }
+  if (activeEvent(7, 14)) {
+    const g = x.createRadialGradient(PX, G - 48, 62, PX, G - 48, 360);
+    g.addColorStop(0, "#03031628");
+    g.addColorStop(1, "#010414f5");
+    box(0, top, 480, ground, g);
+    poly("#ffe49220", PX, G - 42, 470, G - 184, 470, G - 3);
+  }
+  if (activeEvent(8, 18)) {
+    for (let i = 0; i < 40; i++) {
+      const y = G - 8 - 4 * Math.sin(i * 0.42 + t * 4);
+      box(i * 12, y, 13, G - y, "#227aba");
+      box(i * 12, y, 12, 2, "#ace7ff");
+    }
+  }
+  if (activeEvent(9, 12)) box(0, top, 480, ground, "#ffc01b42");
+  if (activeEvent(10, 10)) {
+    box(0, top, 480, ground, "#407fe540");
+    for (let i = 0; i < 14; i++) {
+      const a = i * 0.45 + t * 0.3;
+      box(350 + 58 * Math.cos(a), top + ground * 0.51 + 58 * Math.sin(a), 4, 5, "#b8ffff");
+    }
+  }
+  if (activeEvent(13, 15)) {
+    box(0, top, 480, ground, "#10153290");
+    for (let i = 0; i < 110; i++)
+      box(
+        (i * 73 + 540 - ((t * 136) % 540)) % 540,
+        G - ((ground + i * 67 - ((t * 573) % ground)) % ground),
+        2,
+        18,
+        "#c7e4ff91",
+      );
+    if (s.flash > 0 && !reduce) {
+      box(0, top, 480, ground, "#caddff38");
+      poly(
+        "#eef8ff",
+        340,
+        top,
+        277,
+        top + 126,
+        309,
+        top + 120,
+        259,
+        top + 208,
+        331,
+        top + 103,
+        305,
+        top + 108,
+      );
+    }
+  }
+  if (s.portal > s.t) {
+    box(0, top, 480, ground, "#330820df");
+    for (let j = 0; j < 7; j++) {
+      const v = j * 97 - ((s.dist * 19) % 97);
+      box(v, G - 245, 8, 245, "#913150");
+      box(v, G - 245, 97, 5, "#ff9348");
+      box(v + 10, G - 220, 74, 130, "#5e1635");
+    }
+  }
+  if (activeEvent(12, 14) || activeEvent(16, 12)) {
+    const mirror = s.event === 12;
+    const a = mirror ? PX : Math.min(426, Math.max(14, PX - s.lead));
+    const o = mirror
+      ? s.things.find((o) => o.type === "rosa" && o.y < G - 80 && Math.abs(o.x - PX) < 42)
+      : null;
+    const y = mirror
+      ? o
+        ? o.y + 23
+        : G - 117 - 25 * Math.sin(t * 5)
+      : G - 85 * Math.max(0, Math.sin(t * 5));
+    x.globalAlpha = 0.76;
+    glow(mirror ? "#c3acff" : "#ffb566", 12);
+    x.drawImage(sprite("run" + (Math.floor(t * 13) % 4), 18), a - 19, y - 46, 38, 46);
+    if (!mirror) text("?", a, y - 52, 16);
+  }
+  x.restore();
+}
+function objects6(o) {
+  const a = o.x,
+    b = o.y,
+    t = reduce ? 0 : s.t;
+  if (a > 510 || a + o.w < -15) return true;
+  const kind = o.kind || o.type;
+  if (s.rematch && ["cache", "merchant"].includes(o.type)) return true;
+  if (o.type === "guardian") {
+    const v = 367 + Math.sin(t * 3) * 15,
+      y = G - 242 + 10 * Math.sin(t * 4);
+    x.save();
+    glow("#fc517d", 22);
+    x.drawImage(sprite("front", 18), v - 42, y - 51, 84, 102);
+    glow("#000", 0);
+    for (let i = 0; i < 5; i++) box(v - 22 + i * 10, y - 9, 6, 3, "#ff634e");
+    text("GUARDIANO " + o.n, v, y - 64, 13);
+    box(v - 54, y + 57, 108, 5, "#331737");
+    box(v - 54, y + 57, 108 * Math.min(1, Math.max(0, (a + o.w - PX) / o.w)), 5, "#ffb760");
+    x.restore();
+    return true;
+  }
+  if (o.type === "fork" && o.scaffold) {
+    for (let j = 0; j < 8; j++) {
+      const v = a + 113 * j;
+      box(v, G - 178, 4, 178, "#7f618b");
+      poly("#684e7580", v, G - 175, v + 4, G - 175, v + 113, G - 7, v + 109, G - 7);
+    }
+  }
+  if (o.fragile) for (let k = 0; k < 6; k++) box(a + 10 + k * 29, b - 3, 13, 3, "#ff907a");
+  if (o.type === "rosa") {
+    if (o.star) {
+      x.save();
+      glow("#ffe29a", 13);
+      poly(
+        "#ffe580",
+        a,
+        b - 17,
+        a + 4,
+        b - 4,
+        a + 14,
+        b,
+        a + 4,
+        b + 4,
+        a,
+        b + 17,
+        a - 4,
+        b + 4,
+        a - 14,
+        b,
+        a - 4,
+        b - 4,
+      );
+      x.restore();
+      return true;
+    }
+    if (o.hot || activeEvent(9, 12)) {
+      x.save();
+      glow(o.hot ? "#ff511c" : "#ffdc2f", 15);
+      circle(a, b, 15, o.hot ? "#ff6121" : "#ffca23");
+      x.restore();
+    }
+    return false;
+  }
+  if (
+    ["spine", "trave", "special", "ghost", "buca", "corvo", "lava"].includes(o.type) &&
+    a > PX + 110 &&
+    a < 480
+  ) {
+    const down = o.type === "trave" || o.type === "corvo";
+    const y = G - (down ? 95 : 69);
+    const color = down ? "#78fbe9" : "#ffe99a";
+    for (let j = -4; j <= 4; j++) box(a + o.w / 2 + j * 2, y + Math.abs(j) * (down ? -2 : 2), 3, 3, color);
+  }
+  if (kind === "train") {
+    box(a, b, o.w, 72, "#161b34");
+    box(a, b, o.w, 7, "#b1e6e8");
+    box(a, b + 36, o.w, 9, "#ffb245");
+    for (let j = 0; j < 7; j++) {
+      box(a + 9 + 34 * j, b + 13, 24, 17, "#719fc1");
+      box(a + 12 + 34 * j, b + 15, 7, 10, "#b4dff2");
+      circle(a + 15 + 34 * j, b + 65, 8, "#0b0920");
+    }
+    return true;
+  }
+  if (kind === "cat") {
+    box(a, b - 10, 23, 10, "#171229");
+    box(a, b - 19, 13, 10, "#171229");
+    for (let j of [0, 9]) {
+      box(a + j, b - 22, 4, 5, "#171229");
+      box(a + j + 1, b - 15, 2, 2, "#ffcb71");
+    }
+    for (let j = 0; j < 6; j++) box(a + 22 + j, b - 8 - j * 2, 4, 3, "#171229");
+    return true;
+  }
+  if (kind === "scooter") {
+    for (let j of [6, o.w - 5]) {
+      circle(a + j, b - 6, 7, "#16142b");
+      circle(a + j, b - 6, 3, "#ccc6da");
+    }
+    box(a, b - 16, o.w, 7, "#e24849");
+    box(a + 2, b - 26, 6, 16, "#ff9969");
+    box(a + o.w - 19, b - 21, 17, 5, "#321336");
+    box(a, b - 24, 4, 5, "#fff291");
+    return true;
+  }
+  if (kind === "bin") {
+    box(a, b - 20, o.w, 18, "#28615a");
+    box(a - 2, b - 23, o.w + 4, 5, "#7ed39c");
+    for (const j of [5, o.w - 6]) circle(a + j, b - 3, 4, "#101129");
+    return true;
+  }
+  if (kind === "wave") {
+    for (let j = 0; j < o.w; j += 4) {
+      const h = 11 + 10 * Math.sin((j / o.w) * 3);
+      box(a + j, b - h, 5, h, "#2484c6");
+      box(a + j, b - h, 5, 4, "#bbf5ff");
+    }
+    return true;
+  }
+  if (kind === "laundry") {
+    box(a - 3, b - 40, o.w + 6, 3, "#432144");
+    for (let j = 0; j < 3; j++) {
+      box(a + j * 15, b - 37, 13, 36, j === 1 ? "#e56a91" : "#eee5c6");
+      box(a + j * 15, b - 7, 13, 3, "#86446b");
+    }
+    return true;
+  }
+  if (["bolt", "boltLow", "flame"].includes(kind)) {
+    const y = b - (kind === "bolt" ? 19 : 10);
+    box(a, y - 10, o.w, 20, "#eb3348");
+    box(a + 4, y - 5, o.w - 10, 10, "#ffe384");
+    for (let k = 0; k < 4; k++) box(a + o.w + k * 5, y - 7 + k * 3, 11, 4, "#ff7444");
+    return true;
+  }
+  if (kind === "gate") {
+    box(a, b - 93, 61, 97, "#ff344b");
+    box(a + 6, b - 86, 49, 90, "#51082b");
+    text("↑", a + 30, b - 23, 30);
+    return true;
+  }
+  if (kind === "merchant") {
+    box(a - 10, b - 99, 62, 90, "#311339");
+    box(a - 10, b - 99, 62, 9, "#e27c51");
+    x.drawImage(sprite("front", 18), a, b - 78, 42, 50);
+    box(a - 12, b - 32, 66, 32, "#83415a");
+    text("✦", a + 20, b - 9, 22);
+    return true;
+  }
+  if (kind === "cache") {
+    box(a, b - 14, 29, 25, "#70364a");
+    box(a, b - 14, 29, 7, "#ffbc5e");
+    box(a, b - 4, 29, 3, "#ffdf78");
+    box(a + 11, b - 6, 7, 9, "#fff1c0");
+    return true;
+  }
+  if (kind === "charm") {
+    poly("#83fff9", a, b - 16, a + 12, b, a, b + 16, a - 12, b);
+    poly("#704fe6", a, b - 9, a + 6, b, a, b + 9, a - 6, b);
+    return true;
+  }
+  return false;
+}
+
+function eventArt(t) {
+  let y = G - ground;
+  if (s.event === 2) {
+    glow("#90e4ff", 26);
+    circle(358, G - ground * 0.425, 42, "#abdcff");
+    glow("#000", 0);
+    box(0, y, 480, ground, "#1744a045");
+  }
+  if (s.event === 3) {
+    box(0, y, 480, ground, "#10051fb8");
+    glow("#ffcb6b", 24);
+    circle(358, G - ground * 0.425, 45, "#ffd39a");
+    glow("#000", 0);
+    circle(356, G - ground * 0.425, 43, "#160d28");
+  }
+  if (s.event === 4) {
+    box(0, y, 480, ground, "#071e32a6");
+    for (let j = 0; j < 8; j++) {
+      const v = j * 66 + Math.sin(t + j) * 8;
+      circle(v, G - 128 + Math.sin(t + j) * 19, 18, "#8bd3ed3b");
+    }
+  }
+  if (s.event === 5) {
+    box(0, y, 480, ground, "#ed391a2f");
+    for (let j = 0; j < 45; j++) {
+      const h = (j * 31 + t * 129) % 164;
+      box(156 + Math.sin(j) * h * 0.7, G - ground * 0.35 - h, 4, 6, "#ff6b28");
+    }
+  }
+  if (s.tunnel) {
+    box(0, y, 480, ground, "#110e23fc");
+    for (let row = 0; row < 12; row++)
+      for (let j = 0; j < 12; j++)
+        box(
+          j * 53 - ((s.dist * 12) % 53) - (row % 2) * 26,
+          G - 25 * (row + 1),
+          51,
+          23,
+          row % 2 ? "#241b38" : "#261f3f",
+        );
+    box(0, G - 232, 480, 10, "#684167");
+    box(0, G - 5, 480, 5, "#ffb56f");
+    for (let j = 0; j < 5; j++) {
+      let v = j * 140 - ((s.dist * 23) % 140);
+      box(v, G - 220, 20, 220, "#453057");
+      glow("#ffa357", 23);
+      circle(v + 10, G - 120, 7, "#ffbd73");
+      glow("#000", 0);
+    }
+  }
+  if (s.transition > 0 && !reduce) {
+    const q = Math.sin(Math.PI * s.transition);
+    x.globalAlpha = q * 0.84;
+    for (let edge of [0, 1]) {
+      const v = edge ? 480 - q * 91 : 0;
+      box(v, y, 91 * q, ground, "#1e1935");
+      for (let j = 0; j < 9; j++) box(v, y + (j * ground) / 9, 91 * q, 4, "#422a50");
+    }
+    box(0, y, 480, ground * 0.22 * q, "#20162e");
+    x.globalAlpha = 1;
+  }
+}
+
+function flowHUD() {
+  const level = flowLevel(),
+    scoreNow = score(),
+    best = s.extreme ? profile.extremeBest || 0 : record;
+  const next = gates[level + 1],
+    step = next ? Math.floor(((s.flow - gates[level]) / (next - gates[level])) * 100) : 100;
+  const label =
+    "FLOW " +
+    (level ? flowNames[level] + " · " + s.flow : s.flow + "/5") +
+    (level >= 2 ? "  ×" + String(flowFactor()).replace(".", ",") : "") +
+    "  ·  " +
+    (s.cool > 0 ? "Scatto " + s.cool.toFixed(1).replace(".", ",") + " s" : "Scatto pronto");
+  const tier = $("#tier");
+  if (tier.textContent !== label) tier.textContent = label;
+  tier.style.setProperty("--charge", step + "%");
+  let objective = "";
+  if (versus)
+    objective = scoreNow > duel.points ? "Sfida superata" : "Sfida · " + (duel.points - scoreNow + 1) + " pt";
+  else if (!training && best > 0)
+    objective = scoreNow > best ? "Nuovo record" : "Record a " + (best - scoreNow + 1) + " pt";
+  if (training) objective = ZONE[s.zone % 8];
+  if (profile.far && !training && s.dist < profile.far)
+    objective += (objective ? "  ·  " : "") + Math.ceil(profile.far - s.dist) + " m al primato";
+  const rival =
+    !daily && !s.extreme && s.rivals?.find((v) => v.points >= scoreNow && v.points - scoreNow < 45);
+  if (rival) objective = "A " + (rival.points - scoreNow + 1) + " pt da " + rival.name.slice(0, 14);
+  if (s.lane > 1)
+    objective =
+      (s.lane === 1.75 ? "Impalcatura ×1,75" : s.lane === 2 ? "Tetti ×2" : "Balconi ×1,5") +
+      " · " +
+      s.flow +
+      " perfette";
+  if (s.things.some((o) => o.type === "fork" && o.x > PX + 20 && o.x < 450))
+    objective = "Bivio · Salta per salire";
+  if (s.flow > 0 && profile.highFlow >= 5 && s.flow >= profile.highFlow - 3 && s.flow <= profile.highFlow + 1)
+    objective = s.flow > profile.highFlow ? "Record Flow!" : "Record Flow · " + profile.highFlow;
+  if (s.bossEnd && s.dist >= s.bossAt - 4) objective = "Guardiano · " + Math.ceil(s.bossEnd - s.dist) + " m";
+  if (activeEvent(16, 12))
+    objective = (s.lead > 0 ? "In vantaggio" : "Insegui") + " · " + Math.ceil(12 - s.t + s.eventStart) + " s";
+  if (s.triple > 0) objective = "Flow ×3 · " + Math.ceil(s.triple) + " s";
+  if (s.tunnel) objective = s.lane > 1 ? "Vagoni ×1,5" : "Napoli sotterranea";
+  if (s.event >= 0 && s.t - s.eventStart < 3) objective = eventList[s.event][2];
+  const race = $("#race");
+  if (race.textContent !== objective) race.textContent = objective;
+}
+function endArt() {
+  const cv = $("#finishArt"),
+    g = cv.getContext("2d"),
+    win = s.newrec || (versus && score() > duel.points);
+  const k = win ? "victory" : "defeat",
+    id = profile[k],
+    tint = apparelColor(k) || (win ? "#ffc676" : "#b19ae2");
+  let t0 = performance.now();
+  function frameEnd(now) {
+    if (!cv.isConnected) return;
+    const t = reduce ? 2 : (now - t0) / 1000;
+    g.clearRect(0, 0, 300, 82);
+    const kf = win ? Math.abs(Math.sin(t * 5)) * Math.max(0, 1.3 - t) * 12 : 0;
+    const im = sprite(win && kf > 5 ? "jump" : "front", outfit());
+    g.save();
+    g.translate(150, 78 - kf);
+    g.scale(1, win ? 1 : 1 - 0.24 * Math.max(0, Math.sin(t * 4)) * Math.max(0, 1 - t));
+    g.imageSmoothingEnabled = false;
+    g.drawImage(im, -26, -68, 52, 68);
+    g.restore();
+    for (const x0 of [77, 223]) glints(g, k, x0, win ? 68 : 40, t, tint, catalogue[id]?.[5] || 0);
+    if (!reduce && t < 2.6) requestAnimationFrame(frameEnd);
+  }
+  requestAnimationFrame(frameEnd);
+}
+function divisionCard() {
+  const n = profile.league ?? profile.record,
+    [name, from] = division(n),
+    next = divisions.find((v) => v[1] > n);
+  return (
+    '<article class="league">' +
+    icon("trophy") +
+    "<div>" +
+    name +
+    " · " +
+    n +
+    " pt<small>" +
+    (next ? next[1] - n + " punti per " + next[0] : "Divisione massima") +
+    "</small>" +
+    (next ? progress(n - from, next[1] - from) : "") +
+    "</div></article>"
+  );
+}
+function collectionPanel() {
+  const entries = profile.events || [];
+  return [
+    "Ricordi",
+    entries
+      .map((i) => {
+        const [title, , desc, color] = eventList[i];
+        return (
+          '<article style="border-color:' +
+          color +
+          '66"><b style="color:' +
+          color +
+          '">' +
+          icon("star") +
+          "</b><div>" +
+          title +
+          "<small>" +
+          desc +
+          "</small></div></article>"
+        );
+      })
+      .join("") +
+      (discovered()
+        ? button("mayRank", online ? "Classifica 9 MAGGIO" : "Risultati 9 MAGGIO", "trophy")
+        : ""),
+  ];
+}
+function setPanel() {
+  return [
+    "Completi",
+    "<p>Completa un set per ottenere la sua aura esclusiva.</p>" +
+      collections
+        .map(([name, color], n) => {
+          const ids = kinds.map((k, j) => 12 + n * 7 + j),
+            owned = ids.filter((i) => profile.owned.includes(i)).length;
+          return (
+            '<div class="ensemble" style="--item:' +
+            color +
+            '"><div class="wallet"><img height="56" alt="" src="' +
+            sprite("front", 12 + n).toDataURL() +
+            '"><div>' +
+            name +
+            "<small>" +
+            owned +
+            " / 7 articoli</small></div></div>" +
+            progress(owned, 7) +
+            (owned === 7
+              ? button("set" + n, profile.crown === n ? "Rimuovi aura" : "Attiva aura", "star")
+              : button("line" + n, "Vedi set", "shop")) +
+            "</div>"
+          );
+        })
+        .join(""),
+  ];
+}
+function itemPic(i) {
+  const item = catalogue[i],
+    kind = category(i),
+    col = item[3];
+  if (kind === "coat") return '<img alt="" src="' + sprite("front", garment(slot(i))).toDataURL() + '">';
+  if (kind === "trail")
+    return (
+      '<canvas aria-label="Scia" class="swatch" width="120" height="56" data-trail="' + i + '"></canvas>'
+    );
+  const shapes = {
+    shoes: "M6 17h13v6h7v4h9v8H6z M6 38h30",
+    frame: "M7 6h28v30H7z M13 12h16v18H13z",
+    landing: "M3 32h36M7 20l8 6m6-17v15m7 2 7-6",
+    jumpFX: "M6 21 21 6l15 15M6 35l15-15 15 15",
+    victory: "M21 4v32M5 20h32M10 9l22 22m0-22L10 31",
+    defeat: "M8 5v8m13-3v14m13-18v13M8 22v8m13 1v6m13-12v8",
+  };
+  return (
+    '<svg class="object" viewBox="0 0 42 42" stroke="' +
+    col +
+    '" fill="none" stroke-width="3"><path d="' +
+    shapes[kind] +
+    '"/></svg>'
+  );
+}
+function shopHTML() {
+  const featured = rotation(dateKey());
+  const items = catalogue
+    .map((_, i) => i)
+    .filter(
+      (i) =>
+        filter === "all" ||
+        category(i) === filter ||
+        (filter === "mine" && profile.owned.includes(i)) ||
+        (filter === "love" && favorites.includes(i)) ||
+        (filter === "sale" && featured.includes(i)) ||
+        (filter === "line" + catalogue[i][5] && i >= 12),
+    );
+  if (sortPrice) items.sort((a, b) => price(a, dateKey()) - price(b, dateKey()));
+  shopPage = Math.max(0, Math.min(shopPage, Math.ceil(items.length / 8) - 1));
+  const pageItems = items.slice(shopPage * 8, shopPage * 8 + 8);
+  const pageCount = Math.ceil(items.length / 8);
+  return (
+    '<div class="wallet"><button data-do="back" class="returnShop" aria-label="Torna indietro">' +
+    icon("back") +
+    "</button>" +
+    rose +
+    balance() +
+    ' rose <small class="push">' +
+    profile.owned.length +
+    " / " +
+    catalogue.length +
+    " posseduti</small></div>" +
+    '<div class="dailyshop">' +
+    button("filter-sale", "Vetrina · −20%", "daily", filter === "sale" ? "active" : "") +
+    button("sets", "Completi", "star") +
+    "</div>" +
+    '<div class="shelf">' +
+    [
+      ["all", "Tutto"],
+      ["mine", "Miei"],
+      ["love", "Preferiti"],
+    ]
+      .map(([k, v]) => button("filter-" + k, v, "", filter === k ? "active" : ""))
+      .join("") +
+    "</div>" +
+    '<div class="wallet"><select aria-label="Categoria" id="category"><option value="all">Tutte le categorie</option>' +
+    Object.entries(labels)
+      .map(
+        ([k, v]) => '<option value="' + k + '" ' + (filter === k ? "selected" : "") + ">" + v + "</option>",
+      )
+      .join("") +
+    "</select>" +
+    button("sort", sortPrice ? "Prezzo ↑" : "Ordina per prezzo") +
+    "</div>" +
+    (filter.startsWith("line") ? "<h2>" + collections[+filter.slice(4)][0] + "</h2>" : "") +
+    '<div class="grid products">' +
+    pageItems
+      .map((i) => {
+        const [name, cost, rare, col] = catalogue[i];
+        return (
+          '<button data-do="look' +
+          i +
+          '" style="--item:' +
+          col +
+          '" class="' +
+          (equipped(i) ? "active" : "") +
+          '">' +
+          (favorites.includes(i) ? icon("heart") : "") +
+          '<small style="color:' +
+          colors[themes.indexOf(rare)] +
+          '">' +
+          rare +
+          "</small>" +
+          itemPic(i) +
+          name +
+          "<small>" +
+          (equipped(i)
+            ? "In uso"
+            : profile.owned.includes(i)
+              ? "Posseduto"
+              : (featured.includes(i) ? "<s>" + cost + "</s> " : "") + price(i, dateKey()) + " rose") +
+          "</small></button>"
+        );
+      })
+      .join("") +
+    "</div>" +
+    (items.length
+      ? ""
+      : "<p>" +
+        (filter === "love"
+          ? "Salva con il cuore gli articoli che preferisci."
+          : "Qui troverai i tuoi acquisti.") +
+        "</p>") +
+    (pageCount > 1
+      ? '<div class="wallet pages">' +
+        (shopPage ? button("prev", "‹") : "<span></span>") +
+        (shopPage + 1) +
+        " / " +
+        pageCount +
+        (shopPage + 1 < pageCount ? button("next", "›") : "<span></span>") +
+        "</div>"
+      : "")
+  );
+}
+function gearPreview(g, kind, a, b, w, h, t) {
+  const [, , , tint, , variant] = catalogue[choice];
+  const shoe = kind === "shoes" ? tint : apparelColor("shoes");
+  dress(g, a, b, w, h, kind === "coat" ? garment(slot(choice)) : outfit(), t, shoe, !reduce && fit === 0);
+  if (kind === "frame") {
+    g.strokeStyle = tint;
+    g.lineWidth = 4;
+    g.strokeRect(110, 8, 132, 126);
+    g.strokeRect(116, 14, 120, 114);
+  }
+  if (kind === "landing" || kind === "jumpFX" || kind === "victory" || kind === "defeat") {
+    for (const cx of [135, 218])
+      glints(g, kind, cx, kind === "landing" ? 118 : kind === "victory" ? 92 : 70, t, tint, variant);
+  }
+}
+
 function frame(now) {
   let dt = Math.min(0.08, Math.max(0, (now - last) / 1000));
   last = now;
-  if(countdown>0&&!paused){
- countdown=Math.max(0,countdown-dt);$('#counter').hidden=!countdown;$('#counter').textContent=Math.ceil(countdown);dt=0
- }else if (state === "play" && !paused) {
+  if (countdown > 0 && !paused) {
+    countdown = Math.max(0, countdown - dt);
+    $("#counter").hidden = !countdown;
+    $("#counter").textContent = Math.ceil(countdown);
+    dt = 0;
+  } else if (state === "play" && !paused) {
     remainder += dt;
     while (remainder >= 1 / 120 && state === "play") {
-      const wasNight=maggio;
+      const wasNight = maggio;
       update(1 / 120);
-      if(!wasNight&&maggio&&state==="play"){
+      if (!wasNight && maggio && state === "play") {
         main.classList.add("may");
-        const flower=head.querySelector(".pill img");
-        if(flower)flower.src=crimson.toDataURL();
-        buzz('medium');
+        const flower = head.querySelector(".pill img");
+        if (flower) flower.src = crimson.toDataURL();
+        buzz("medium");
       }
       remainder -= 1 / 120;
       s.mt -= 1 / 120;
@@ -3249,26 +6018,36 @@ const engine = new Function(`
  const G=500,PX=85,noop=()=>{},audio=noop,tone=noop,say=noop,burst=noop,die=()=>state='over';
  ${body}
  function verify(run,keys,ticks,p){
- if(!Number.isInteger(ticks)||ticks<1||ticks>216000||!Array.isArray(keys)||keys.length>12000||ticks>120*((Date.now()-run.time)/1000+2))throw Error();
- course=run.seed;daily=run.daily;lv=p.lv.slice();state='play';reset();planNight(run.duel);let i=0;
+ if(!Number.isSafeInteger(ticks)||ticks<1||!Array.isArray(keys)||keys.length>16*ticks||ticks>120*((Date.now()-run.time)/1000+2))throw Error();
+ course=run.seed;daily=run.daily;lv=p.lv.slice();state='play';reset();s.extreme=run.extreme;s.rematch=run.rematch;lv=run.levels.slice();planNight(false);let i=0;
  while(s.tick<ticks&&state==='play'){
- while(i<keys.length&&Number.isSafeInteger(keys[i])&&Math.floor(keys[i]/2)===s.tick){keys[i++]%2?jump():duck()}
+ let moves=0;
+ while(i<keys.length&&Number.isSafeInteger(keys[i])&&Math.floor(keys[i]/8)===s.tick){
+ if(++moves>16||keys[i]%8>4)throw Error();
+ command(keys[i++]%8)}
  update(1/120)
  }
  if(i!==keys.length||state!=='over'||s.tick!==ticks)throw Error();
- run.may=maggio;if(maggio)awardMay(p,s,score(),run.date);else reward(p,s,score(),run.date,run.daily);return score()
+ run.may=maggio;completeRun(p,score(),run.date);return score()
  }
  return {purchase,fresh,rotate,monday,dateKey,verify}
 `);
 const rules = engine(),
   db = new DatabaseSync(ROSE_DB || "rose.sqlite");
 db.exec(`PRAGMA journal_mode=WAL;
+ CREATE TABLE IF NOT EXISTS run_log(nonce TEXT PRIMARY KEY,id TEXT NOT NULL,session TEXT,points INTEGER,code TEXT);
+ CREATE TABLE IF NOT EXISTS run_parts(nonce TEXT,part INTEGER,moves TEXT,PRIMARY KEY(nonce,part));
+ CREATE TABLE IF NOT EXISTS challenge_levels(code TEXT PRIMARY KEY,levels TEXT);
  CREATE TABLE IF NOT EXISTS players(id TEXT PRIMARY KEY,name TEXT,data TEXT);
  CREATE TABLE IF NOT EXISTS may_scores(edition TEXT,id TEXT,points INTEGER,PRIMARY KEY(edition,id));
  CREATE TABLE IF NOT EXISTS scores(code TEXT PRIMARY KEY,id TEXT,points INTEGER,week TEXT,room TEXT,seed TEXT,at INTEGER);
  CREATE INDEX IF NOT EXISTS best ON scores(id,points);
  CREATE INDEX IF NOT EXISTS weekly ON scores(week,id,points);
  CREATE INDEX IF NOT EXISTS groups_top ON scores(room,id,points);`);
+// Only the all-time best and player id were available for past event runs.
+db.exec(
+  "INSERT OR IGNORE INTO scores(code,id,points,week,room,seed,at) SELECT 'night-'||id,id,points,'','','',0 FROM may_scores WHERE edition='night' AND points>0 AND NOT EXISTS(SELECT 1 FROM scores WHERE scores.id=may_scores.id AND scores.points>=may_scores.points)",
+);
 const authKey = crypto.createHmac("sha256", "WebAppData").update(BOT_TOKEN).digest();
 function auth(raw) {
   if (typeof raw !== "string" || raw.length > 16384) throw Error();
@@ -3290,20 +6069,20 @@ function auth(raw) {
   };
 }
 const random = () => crypto.randomBytes(16).toString("hex"),
-  sessions = new Map(),
   limits = new Map();
 setInterval(() => {
   limits.clear();
-  for (const [id, r] of sessions) if (Date.now() - r.time > 2000000) sessions.delete(id);
 }, 60000).unref();
 function action(b) {
   const { id, name, room, start } = auth(b.init),
     date = rules.dateKey();
   const calls = 1 + (limits.get(id) || 0);
   limits.set(id, calls);
-  if (calls > 100) throw Error();
+  if (calls > 100) throw Object.assign(Error(), { status: 429 });
   const row = db.prepare("SELECT data FROM players WHERE id=?").get(id);
   const p = row ? JSON.parse(row.data) : rules.fresh();
+  p.league ??= p.record || 0;
+  p.events ??= p.night ? [0] : [];
   rules.rotate(p, date);
   const persist = () =>
     db.prepare("INSERT OR REPLACE INTO players VALUES(?,?,?)").run(id, name, JSON.stringify(p));
@@ -3313,7 +6092,7 @@ function action(b) {
     .get(start);
   if (b.op === "hello") {
     persist();
-    return { p, room: !!room, link, duel,now:Date.now() };
+    return { p, owner: id, room: !!room, link, duel, now: Date.now() };
   }
   if (b.op === "buy") {
     if (typeof b.key !== "string" || !rules.purchase(p, b.key, date)) throw Error();
@@ -3321,25 +6100,105 @@ function action(b) {
     return { p };
   }
   if (b.op === "start") {
-    if(b.may)throw Error();
-    const daily=!!b.daily,challenge=!!(b.duel&&duel&&!daily);
-    const seed=daily?date:challenge?duel.seed:random();
-    const run={duel:challenge,nonce:random(),time:Date.now(),date,daily,seed,room};
-    sessions.set(id, run);
-    return { nonce: run.nonce, seed, date, p };
+    if (b.may || (b.extreme && (p.far < 300 || b.daily || b.duel))) throw Error();
+    const daily = !!b.daily,
+      challenge = !!(b.duel && duel && !daily);
+    const rematch = !!b.rematch;
+    if (rematch && (!p.replay || daily || b.extreme || b.duel)) throw Error();
+    const seed = rematch ? p.replay.seed : daily ? date : challenge ? duel.seed : random();
+    const original = challenge
+      ? db.prepare("SELECT levels FROM challenge_levels WHERE code=?").get(start)
+      : null;
+    const levels = rematch ? p.replay.levels : original ? JSON.parse(original.levels) : p.lv.slice();
+    const run = {
+      rematch,
+      levels,
+      extreme: !!b.extreme,
+      duel: challenge,
+      nonce: random(),
+      time: Date.now(),
+      date,
+      daily,
+      seed,
+      room,
+    };
+    db.prepare("INSERT INTO run_log(nonce,id,session) VALUES(?,?,?)").run(run.nonce, id, JSON.stringify(run));
+    const rivals = db
+      .prepare(
+        "SELECT name,MAX(points) AS points FROM scores JOIN players USING(id) WHERE id<>? GROUP BY id ORDER BY ABS(MAX(points)-?) LIMIT 150",
+      )
+      .all(id, p.league)
+      .sort((a, b) => a.points - b.points);
+    return { nonce: run.nonce, seed, date, p, rivals, levels };
   }
-  if (b.op === "finish") {
-    const run = sessions.get(id);
-    if (!run || run.nonce !== b.nonce || Date.now() - run.time > 2000000) throw Error();
-    sessions.delete(id);
-    const points = rules.verify(run, b.keys, b.ticks, p);
-    if (points !== b.points) throw Error();
+  if (b.op === "finish" || b.op === "part") {
+    if (typeof b.nonce !== "string") throw Error();
+    const stored = db.prepare("SELECT * FROM run_log WHERE nonce=? AND id=?").get(b.nonce, id);
+    if (!stored) throw Object.assign(Error(), { status: 409 });
+    if (stored.points !== null) {
+      if (stored.points !== b.points) throw Object.assign(Error(), { status: 422 });
+      return { p, code: stored.code, confirmed: true };
+    }
+    const run = JSON.parse(stored.session);
+    if (!Number.isSafeInteger(b.ticks) || b.ticks < 1 || !Number.isSafeInteger(b.points) || b.points < 0)
+      throw Error();
+    if (b.ticks > 120 * ((Date.now() - run.time) / 1000 + 2)) throw Object.assign(Error(), { status: 425 });
+    if (b.op === "part") {
+      if (
+        !Number.isSafeInteger(b.part) ||
+        b.part < 0 ||
+        b.part * 6000 >= b.ticks * 16 ||
+        !Array.isArray(b.keys) ||
+        b.keys.length > 6000 ||
+        !b.keys.every(Number.isSafeInteger)
+      )
+        throw Error();
+      db.prepare("INSERT OR REPLACE INTO run_parts VALUES(?,?,?)").run(
+        b.nonce,
+        b.part,
+        JSON.stringify(b.keys),
+      );
+      return { received: true };
+    }
+    if (b.parts !== undefined) {
+      if (!Number.isSafeInteger(b.parts) || b.parts < 1 || b.parts > Math.ceil((b.ticks * 16) / 6000))
+        throw Error();
+      const pieces = db.prepare("SELECT * FROM run_parts WHERE nonce=? ORDER BY part").all(b.nonce);
+      if (pieces.length !== b.parts) throw Object.assign(Error(), { status: 425 });
+      b.keys = [];
+      for (const [index, piece] of pieces.entries()) {
+        if (index !== piece.part) throw Error();
+        b.keys.push(...JSON.parse(piece.moves));
+      }
+    }
+    let points;
+    try {
+      points = rules.verify(run, b.keys, b.ticks, p);
+    } catch {
+      throw Object.assign(Error(), { status: 422 });
+    }
+    if (points !== b.points) throw Object.assign(Error(), { status: 422 });
     const code = random();
+    const replyCode = run.daily || run.extreme || run.rematch || run.may ? "" : code;
     db.exec("BEGIN IMMEDIATE");
     try {
       persist();
-      if(run.may)db.prepare("INSERT INTO may_scores VALUES(?,?,?) ON CONFLICT(edition,id) DO UPDATE SET points=MAX(points,excluded.points)").run('night',id,points);
-      else if (!run.daily)
+      db.prepare("UPDATE run_log SET session=NULL,points=?,code=? WHERE nonce=? AND id=?").run(
+        points,
+        replyCode,
+        run.nonce,
+        id,
+      );
+      db.prepare("DELETE FROM run_parts WHERE nonce=?").run(run.nonce);
+      if (run.rematch) {
+        db.exec("COMMIT");
+        return { p, code: "" };
+      }
+      if (run.may)
+        db.prepare(
+          "INSERT INTO may_scores VALUES(?,?,?) ON CONFLICT(edition,id) DO UPDATE SET points=MAX(points,excluded.points)",
+        ).run("night", id, points);
+      if (!run.daily && !run.extreme)
         db.prepare("INSERT INTO scores VALUES(?,?,?,?,?,?,?)").run(
           code,
           id,
@@ -3349,21 +6208,42 @@ function action(b) {
           run.seed,
           Date.now(),
         );
+      if (!run.may && !run.daily && !run.extreme)
+        db.prepare("INSERT INTO challenge_levels VALUES(?,?)").run(code, JSON.stringify(run.levels));
       db.exec("COMMIT");
     } catch (e) {
       db.exec("ROLLBACK");
       throw e;
     }
-    return { p, code: run.daily||run.may ? "" : code };
+    return { p, code: replyCode };
   }
- if(b.op==="mayRank"){
-
- return {rows:db.prepare("SELECT name,points,id=? AS me FROM may_scores JOIN players USING(id) WHERE edition=? ORDER BY points DESC,id LIMIT 50").all(id,'night')}
- }
+  if (b.op === "mayRank") {
+    return {
+      rows: db
+        .prepare(
+          "SELECT name,points,id=? AS me FROM may_scores JOIN players USING(id) WHERE edition=? ORDER BY points DESC,id LIMIT 50",
+        )
+        .all(id, "night"),
+    };
+  }
   if (b.op === "rank") {
-    if (b.tab === "group" && !room) return { rows: [] };
-    const where = b.tab === "group" ? "WHERE room=?" : b.tab === "week" ? "WHERE week=?" : "";
-    const args = b.tab === "group" ? [room] : b.tab === "week" ? [rules.monday(date)] : [];
+    if (["group", "groupweek"].includes(b.tab) && !room) return { rows: [] };
+    const where =
+      b.tab === "groupweek"
+        ? "WHERE room=? AND week=?"
+        : b.tab === "group"
+          ? "WHERE room=?"
+          : b.tab === "week"
+            ? "WHERE week=?"
+            : "";
+    const args =
+      b.tab === "groupweek"
+        ? [room, rules.monday(date)]
+        : b.tab === "group"
+          ? [room]
+          : b.tab === "week"
+            ? [rules.monday(date)]
+            : [];
     const rows = db
       .prepare(
         "SELECT name,MAX(points) AS points,id=? AS me FROM scores JOIN players USING(id) " +
@@ -3401,12 +6281,11 @@ http
         buf.push(chunk);
       }
       res.end(JSON.stringify(action(JSON.parse(Buffer.concat(buf).toString()))));
-    } catch {
-      res.writeHead(400);
+    } catch (e) {
+      res.writeHead(e.status || 400);
       res.end('{"error":"Richiesta non valida"}');
     }
   })
   .listen(Number(PORT || 8787), "127.0.0.1", () => console.log("Rose · server locale pronto"));
-
 /*SERVER*/</script>
 </body></html>
