@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-LA CORSA DELLE ROSE   /   7.0 · Napoli Arcade
+LA CORSA DELLE ROSE   /   8.0 · Napoli Arcade
 Uso locale
 Apri il file nel browser. Il profilo locale resta separato da quello online.
 Per conservare i dati locali usa lo stesso browser e la stessa origine.
@@ -536,6 +536,15 @@ aside{scroll-padding-bottom:72px}
 #petalo img{width:36px;image-rendering:pixelated;animation:bloom 1s infinite alternate}
 @keyframes bloom{to{transform:scale(1.13);filter:drop-shadow(0 0 7px #ff445a)}}
 @media(prefers-reduced-motion:reduce){#petalo img{animation:none}} @media(max-height:440px){#revival .panel7{padding:10px}#petalo{display:none}#revival strong{margin:0}}main.quiet7 :is(header,#status,#flow,#pad,#extraHud){opacity:0}
+#skills8{display:flex;position:absolute;top:31%;left:0;right:0;z-index:5;pointer-events:none;justify-content:center;gap:5px}
+#skills8 button{min-height:36px;font-size:clamp(11px,3.2cqw,14px);border:1px solid #ffbd8780;background:#251428e0;color:#ffdead;padding:5px 10px;pointer-events:auto;font-weight:bold}
+.pass8,.cout8{background:linear-gradient(120deg,#452849,#211b3c);border:1px solid #fcb09157;padding:15px;margin:9px 0;border-radius:20px;display:grid;justify-items:center;gap:6px;color:#ffd595}.pass8 b{font-size:21px}.pass8 small{color:#e0cbec}
+.cout8{grid-template-columns:48px 1fr auto;align-items:center;text-align:left;justify-items:start;padding:10px;font-size:14px;color:var(--shine);background:linear-gradient(130deg,#372045,#191334)}.cout8 img{height:52px;image-rendering:pixelated;filter:drop-shadow(0 0 7px var(--shine))}
+.cout8 button{min-height:40px;padding:4px 8px;font-size:13px;color:white}
+aside .tabs.more8{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;position:static}aside .more8 button{padding:3px;font-size:13px;min-height:37px}
+aside .card8{display:flex;align-items:center;gap:9px;justify-content:space-between;font-size:14px;text-align:left;min-height:64px;width:100%;margin:6px 0;background:#2c2145}aside .card8 span{flex:1;overflow:hidden;text-overflow:ellipsis}aside .card8 small{color:#f7c986;display:block;font-size:11px}aside .card8.active{border-color:#ff658e}
+#petalo img{animation-duration:.52s}
+@container(max-height:600px){#skills8{top:35%}#skills8 button{min-height:30px}}
 </style><!--Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -641,7 +650,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div><i id="bar"></i></div>
         <b id="msg"></b>
       </div>
-      <div id="flow" hidden><div id="tier"></div><div id="race"></div></div><div id="counter" hidden></div><div id="extraHud"></div><div id="pad" hidden></div>
+      <div id="skills8" hidden></div><div id="flow" hidden><div id="tier"></div><div id="race"></div></div><div id="counter" hidden></div><div id="extraHud"></div><div id="pad" hidden></div>
       <section id="sheet" hidden>
         <aside role="dialog" aria-modal="true" aria-labelledby="title"></aside>
       </section>
@@ -751,8 +760,710 @@ const special7 = () => running7() && !daily && !s.extreme;
 const is7 = (id) => running7() && s.event === id;
 const time7 = () => s.t - s.eventStart;
 const guardian7 = () => running7() && s.bossEnd > 0 && s.dist >= s.bossAt - 4;
-const relicSprite = (i) => (i < 7 ? 19 + i : JK.length - 6 + i - 7);
+const relicSprite = (i) => (i < 7 ? 19 + i : 30 + i - 7);
+const looks8 = [
+  ["Notte sul Golfo", 350, "#5378ff"],
+  ["Parthenope", 500, "#54efd2"],
+  ["Vicoli di Napoli", 650, "#fea768"],
+  ["Rosa di Fuoco", 800, "#ff472a"],
+  ["Anima Bianca", 1000, "#eefbff"],
+  ["Vesuvio", 1250, "#ff8432"],
+  ["Cuore Infranto", 1500, "#ee3874"],
+  ["Fantasma di Napoli", 2000, "#9f97fd"],
+  ["Re di Napoli", 3000, "#ffcb48"],
+  ["Senza Volto", 5000, "#9484bb"],
+  ["Ritorno", 0, "#f95ea3"],
+  ["Maestro", 0, "#99fdda"],
+  ["Aureola", 0, "#ffd153"],
+  ["Selenite", 0, "#c0d0ff"],
+  ["Argento vivo", 0, "#b5efff"],
+  ["Fiamma viola", 0, "#b85afa"],
+  ["Alba", 0, "#ffb490"],
+  ["Eterno", 0, "#fff8dd"],
+  ["Campione", 0, "#ffe273"],
+  ["Velluto", 0, "#d395ef"],
+  ["Azzurro", 0, "#69cbff"],
+  ["Ambra", 0, "#ffc764"],
+];
+const events8 = [
+  ["Napoli 1987", "Salta le vecchie radio.", "#82ffe4"],
+  ["La pioggia nera", "Schiva il nero, raccogli la luce.", "#b9dcff"],
+  ["Il vicolo cieco", "Trova il varco in alto.", "#fad179"],
+  ["L’ultima metropolitana", "Scatta per raggiungere il vagone.", "#b9f4ff"],
+  ["La notte dei desideri", "Raccogli tre stelle per scegliere.", "#ffe48f"],
+  ["Il mondo di carta", "Salta sui fogli prima che si pieghino.", "#ffe7c2"],
+  ["Il tempo spezzato", "Le barriere si fermano a intervalli.", "#abaaff"],
+  ["La città verticale", "Sali lungo i terrazzi.", "#80dbff"],
+  ["La tempesta di petali", "Cerca i boccioli luminosi.", "#ff80ad"],
+  ["Il ponte di luce", "Segui i lampi delle pedane.", "#71fdff"],
+  ["L’inseguimento", "Tieni il veicolo a distanza con lo scatto.", "#fb6857"],
+  ["Il sogno", "Salta tra le nuvole.", "#dcaaff"],
+  ["La notte senza fine", "Resisti per accumulare rose.", "#9988fc"],
+  ["Il cinema abbandonato", "Salta le bobine.", "#ffe9bd"],
+  ["La città di vetro", "Le pedane cedono al primo passo.", "#abffff"],
+  ["Il labirinto", "Memorizza le tre frecce.", "#d5a9ff"],
+  ["La strada dorata", "In alto rischi di più e guadagni di più.", "#ffe07d"],
+  ["La notte delle maschere", "Guarda dietro le maschere.", "#ed99d4"],
+  ["Il mare di stelle", "Collega le stelle sopra il golfo.", "#aedbff"],
+  ["Il treno dei ricordi", "Ripercorri i quartieri attraversati.", "#ffca91"],
+  ["La rosa spezzata", "Recupera cinque frammenti.", "#ff73a1"],
+  ["La città di cenere", "Allontanati dalle crepe.", "#ff854c"],
+  ["Il destino", "Scegli un varco con l’altezza del salto.", "#d5b7ff"],
+  ["00:00", "Il mondo cambia ogni dieci secondi.", "#aecaff"],
+  ["LIBERATO", "Attraversa tre cerchi di luce.", "#ff396e"],
+];
+const gifts8 = [
+  "Fantasma",
+  "Tempo",
+  "Esplosione",
+  "Gelo",
+  "Eco",
+  "Sacrificio",
+  "Destino",
+  "Gravità",
+  "Infinito",
+  "Fortuna",
+];
+const hazard8 = (o) => ["spine", "lava", "trave", "corvo", "ghost", "special", "screen7"].includes(o.type);
+const v8 = () => !!s.meta && running7();
+const season8 = (d) => Math.floor((Date.parse(d + "T00:00Z") - Date.UTC(2026, 11, 26)) / 2592000000);
+const title8 = (n) =>
+  [
+    "Esordiente",
+    "Figlio dei vicoli",
+    "Corridore",
+    "Anima di Napoli",
+    "Senza paura",
+    "Leggenda",
+    "Immortale",
+    "Re di Napoli",
+    "LIBERATO",
+  ][[5000, 15000, 30000, 50000, 100000, 250000, 500000, 1000000].filter((x) => n >= x).length];
+function context8(p) {
+  const hits = Object.entries(p.faults || {}).sort((a, b) => b[1] - a[1]);
+  return {
+    recent: p.recent || [],
+    dry: p.dry || 0,
+    mask: p.bloom || 0,
+    done: !!p.coda,
+    hunt: hits[0]?.[1] >= 2 ? hits[0][0] : "",
+    wins: p.hunts || 0,
+    high: p.highFlow || 0,
+  };
+}
+function setup8(meta) {
+  s.meta = meta;
+  if (!meta) return;
+  Object.assign(s, {
+    haze: 0,
+    turbo: 0,
+    freeze: 0,
+    echo8: 0,
+    ghost8: 0,
+    luck: 0,
+    gravity8: 0,
+    infinite: 0,
+    fever: 0,
+    brake: 0,
+    streak8: 0,
+    past: [],
+    style8: [],
+    places: [0],
+    last8: 0,
+    spent8: 0,
+    roseBits: 0,
+    next8: 0,
+    choices: [],
+    resume8: 0,
+    stunt: 0,
+    recovery: 0,
+    shield8: false,
+    phase8: 0,
+    rewind: 0,
+    combo8: 0,
+    bankAt: 0,
+    drain: 0,
+    mask8: meta.mask,
+    win8: 0,
+    climb: 0,
+    steps8: 0,
+    prize8: 0,
+    trial8: 0,
+    lock8: 0,
+  });
+}
+function roll8(level) {
+  const r = seeded(-1770 - level),
+    p = r() * 100;
+  const pools = [
+    [...groups7[0], 47, 48, 51, 55, 60, 64],
+    [...groups7[1], 49, 50, 52, 53, 56, 57, 58, 61, 65, 66],
+    [...groups7[2], 54, 59, 62, 63, 67, 68],
+    [...groups7[3], 69],
+    [70],
+    [71],
+  ];
+  if (!level && p < 15) return p < 0.5 ? 46 : 0;
+  if (!level && p >= 70 + Math.min(25, Math.max(0, s.meta.dry - 1) * 6)) return -1;
+  if (level && p >= [0, 20, 30, 40, 100][level]) return -1;
+  let k = level
+    ? Math.floor(r() * 3) + (level === 4 ? 1 : 0)
+    : p < 39
+      ? 0
+      : p < 55
+        ? 1
+        : p < 64
+          ? 2
+          : p < 68
+            ? 3
+            : p < 69.5
+              ? 4
+              : p < 70
+                ? 5
+                : 1;
+  return choose8(pools[k], r);
+}
+function choose8(list, r) {
+  const available = list.filter((i) => !s.visited.includes(i) && !s.queued.includes(i)),
+    fresh = available.filter((i) => !s.meta.recent.includes(i)),
+    pool = fresh.length ? fresh : available;
+  return pool[Math.floor(r() * pool.length)] ?? -1;
+}
+function queue8(pool, n) {
+  const i = choose8(pool, seeded(n));
+  if (i >= 0) s.queued.push(i);
+}
+function begin8(id) {
+  const r = seeded(-5834 - id - s.stage);
+  s.grade = 1 + Math.min(2, Math.floor(s.dist / 1300) + (r() < 0.23 ? 1 : 0));
+  s.phase8 = 0;
+  s.bits = 0;
+  s.nextObj = s.t + 1;
+  s.cycle = 0;
+  s.combo8 = r() < 0.04 && id >= 47 && id < 70 ? 1 : 0;
+  s.code8 = [r() < 0.5, r() < 0.5, r() < 0.5];
+  s.stair = 0;
+  s.climb = 0;
+  s.pick8 = -1;
+  s.wrong = 0;
+  s.motion8 = 0;
+  s.start8 = [s.springs, s.slides, s.dashes, s.perfect, s.rose, s.rings, s.airDash, s.stunt, s.bestFlow];
+  if (s.elite8?.includes(id)) {
+    s.grade = 3;
+    s.combo8 = 1;
+  }
+  if (id < 47) return;
+  s.eventLimit = id === 70 ? 30 : id === 59 ? 25 : id === 72 ? 20 : 16;
+  s.distanceLead = id === 50 ? -90 : 128;
+  s.safe = Math.max(s.safe, 1.3);
+  if ([49, 52, 54, 56, 61, 62, 63, 65, 69, 71, 72].includes(id)) {
+    s.things = s.things.filter((o) => o.x < PX + 8);
+    s.safe = 2;
+  }
+  if (id === 72) {
+    s.safe = 9;
+    s.eventLimit = 21;
+    s.nextObj = s.t + 7;
+  }
+}
+function finish8(id) {
+  if (id < 0) return;
+  const ok =
+    !s.wrong &&
+    (id === 50 || id === 57 || id === 68
+      ? s.distanceLead > 0
+      : id === 67
+        ? s.bits >= 5
+        : id === 62 || id === 71
+          ? s.bits >= 3
+          : id === 72
+            ? s.bits >= 5
+            : id === 54
+              ? s.bits >= 4
+              : id === 69
+                ? s.pick8 >= 0 && s.bits >= 2
+                : id === 49
+                  ? s.bits > 0
+                  : id === 65
+                    ? s.bits >= 6
+                    : id === 51
+                      ? s.bits >= 3
+                      : s.eventSafe);
+  if (ok) {
+    s.win8++;
+    s.loot += s.grade * (s.eventSafe ? 10 : 4);
+    if (id >= 47) say(s.eventSafe ? "Percorso impeccabile" : "Percorso superato");
+    if (id === 72) {
+      s.coda = true;
+      s.awards.push(30);
+      s.mirrorScene = 5;
+      s.safe = 6;
+      say("T’aggio purtato ’na rosa");
+    }
+    if (special7() && id !== 72 && seeded(-900 - id)() < 0.21 && s.visited.length < 7)
+      queue8(id % 2 ? [50, 66, 31] : [51, 65, 58], -607 - id);
+  } else if (id >= 47) say("La città cambia strada");
+  if (special7() && id !== 72) {
+    const family = id % 9,
+      bit = 1 << family;
+    const earned = [
+      s.springs > s.start8[0],
+      s.slides > s.start8[1],
+      s.dashes > s.start8[2],
+      s.perfect > s.start8[3],
+      s.rose >= s.start8[4] + 3,
+      s.eventSafe,
+      s.airDash > s.start8[6],
+      s.bits >= 2 || s.perfect > s.start8[3],
+      s.flow >= 3 || s.dashes >= s.start8[2] + 2,
+    ];
+    if (ok && earned[family] && !(s.mask8 & bit)) {
+      s.mask8 |= bit;
+      s.roseBits |= bit;
+      say("Un petalo si illumina");
+    }
+  }
+  s.things = s.things.filter((o) => !o.eight);
+  s.combo8 = 0;
+  s.climb = 0;
+  s.safe = Math.max(0.65, s.safe);
+}
+function offer8() {
+  const a = Math.floor(seeded(-16898 - s.tick)() * 6);
+  s.choices = [a, (a + 3) % 6, 7 + (s.tick % 3)];
+  s.until8 = s.t + 5;
+}
+function gift8(i) {
+  const near = s.things.filter((o) => hazard8(o) && o.x >= PX - 20 && o.x < 500);
+  if (i === 0) s.ghost8 = 3;
+  if (i === 1 && s.past.length) {
+    const f = s.past[0];
+    s.rewind = Math.max(0, f[0] - 0);
+    s.y = Math.min(G, f[1]);
+    s.vy = f[2];
+    s.jumps = f[3];
+    s.safe = 3;
+    s.deck = null;
+    s.tunnel = null;
+    const delta = (s.dist - f[0]) * 35;
+    for (const o of s.things) o.x += delta;
+    s.next += delta;
+    s.retrace = (s.retrace || 0) + delta / 35;
+    s.dist = f[0];
+    s.past = [];
+  }
+  if (i === 2)
+    for (const o of near) {
+      o.gone = true;
+      burst(o.x, o.y, "#ffac72", 9);
+    }
+  if (i === 3) s.freeze = 5;
+  if (i === 4) s.echo8 = 10;
+  if (i === 5) s.shield8 = true;
+  if (i === 6) offer8();
+  if (i === 7) s.gravity8 = 9;
+  if (i === 8) s.infinite = 7;
+  if (i === 9) s.luck = 12;
+  s.noPowerAt = s.dist;
+  say("Rosa · " + gifts8[i]);
+}
+function command8(k) {
+  if (k >= 10 && k <= 12) {
+    if (s.choices.length) {
+      let i = s.choices[k - 10];
+      s.choices = [];
+      gift8(i);
+    }
+    return;
+  }
+  if (k === 7 && s.flow >= 10 && s.brake <= 0) {
+    s.flow -= 10;
+    s.brake = 1.5;
+    say("Frenata");
+  }
+  if (k === 8 && s.flow >= 25 && s.bankAt <= s.t) {
+    s.flow -= 25;
+    s.loot += 10;
+    s.bankAt = s.t + 4;
+    say("+10 rose");
+  }
+  if (k === 9 && s.flow >= 40 && s.fever <= 0) {
+    s.flow -= 40;
+    s.fever = 8;
+    s.safe = Math.max(1, s.safe);
+    say("Flow Fever");
+  }
+  if (k === 13 && s.jumps && !s.corrected) {
+    s.corrected = true;
+    s.vy = -340;
+    s.glide = 0.26;
+    s.safe = Math.max(s.safe, 0.18);
+    s.tricks |= 16;
+  }
+  if (k === 14 && s.revived && s.t - s.riseTime >= 0.72 && s.t - s.riseTime <= 1.18 && !s.precise8) {
+    s.precise8 = true;
+    s.safe = Math.max(s.safe, 4 - s.t + s.riseTime);
+    s.respawn = 4 - s.t + s.riseTime;
+    say("Rinascita perfetta");
+  }
+  if (k === 0 && s.jumps) {
+    s.smash = true;
+    s.tricks |= 8;
+  }
+  const close =
+    k === 1 &&
+    !s.jumps &&
+    s.things.find(
+      (o) => !o.lineBonus && (hazard8(o) || o.type === "buca") && o.x > PX + 8 && o.x < PX + s.speed * 0.125,
+    );
+  if (close) {
+    close.lineBonus = true;
+    s.stunt++;
+    say("Sul filo +" + addPoints(40));
+  }
+  if ([0, 1, 2, 5, 13].includes(k) && s.air > 0.02 && s.style8.length < 8 && s.style8.at(-1) !== k)
+    s.style8.push(k);
+}
+function flow8() {
+  if (s.recovery > s.t) {
+    s.flow += s.lost8;
+    s.recovery = 0;
+    say("Flow recuperato");
+  }
+  s.last8 = s.t;
+  s.streak8++;
+  s.drain = s.t + 5;
+  if (s.streak8 % 5 === 0) s.turbo = 2;
+  if (s.flow > s.meta.high && !s.newFlow8 && s.meta.high > 0) {
+    s.newFlow8 = true;
+    say("Record Flow");
+  }
+  if (s.flow % 10 === 0) tone(300 + Math.min(700, s.flow * 2), 0.12, "sine", 590, 0.05);
+  if (s.flow >= 100 && !s.master) {
+    s.master = true;
+    s.awards.push(24);
+  }
+  if (s.dash > 0) {
+    s.cool = Math.max(0, s.cool - 1.6);
+    say("Scatto concatenato");
+  }
+}
+function step8(dt, move) {
+  for (const k of ["turbo", "brake", "freeze", "echo8", "luck", "infinite", "gravity8", "fever", "resume8"])
+    if (s[k] > 0) s[k] -= dt;
+  if (s.tick % 6 === 0) {
+    s.past.push([s.dist, s.y, s.vy, s.jumps]);
+    if (s.past.length > 61) s.past.shift();
+  }
+  if (s.places.at(-1) !== s.zone % 8) {
+    s.places.push(s.zone % 8);
+    if (s.places.length > 8) s.places.shift();
+  }
+  if (s.flow > 100 && s.t > s.drain) {
+    s.flow--;
+    s.drain = s.t + 0.5;
+  }
+  if (s.infinite > 0) {
+    s.vertical = 0;
+    s.cool = 0;
+  }
+  if (s.choices.length && s.t >= s.until8) {
+    const n = s.choices[0];
+    s.choices = [];
+    gift8(n);
+  }
+  if (s.revived) {
+    if (s.dist - s.riseAt >= 250 && !s.refund8) {
+      s.loot += 30;
+      s.refund8 = true;
+      say("Vendetta · +30 rose");
+    }
+    if (s.dist - s.riseAt >= 1000 && !s.return8) {
+      s.return8 = true;
+      s.awards.push(23);
+      say("Ritorno");
+    }
+  }
+  if (special7()) {
+    if (!s.meta.done && s.meta.mask === 511 && s.dist >= 200 && !s.final8) {
+      s.final8 = true;
+      s.queued.unshift(72);
+    }
+    if (s.flow >= 60 && !s.flowEvent) {
+      s.flowEvent = true;
+      queue8([65, 56, 53], -176);
+    }
+    if (s.airDash >= 6 && !s.airEvent) {
+      s.airEvent = true;
+      queue8([54, 58], -812);
+    }
+    if (s.next8 < 3 && s.dist >= [3000, 7500, 10000][s.next8]) {
+      const n = choose8(
+        [
+          [63, 66, 56],
+          [68, 70, 69],
+          [71, 67, 65],
+        ][s.next8],
+        seeded(-81 - s.next8),
+      );
+      if (n >= 0) {
+        s.queued.push(n);
+        s.elite8 ??= [];
+        s.elite8.push(n);
+      }
+      s.next8++;
+    }
+    if (
+      s.meta.hunt &&
+      !s.hunted &&
+      s.dist > 250 &&
+      s.event < 0 &&
+      !s.bossEnd &&
+      !s.tunnel &&
+      s.nextBoss - s.dist > 150
+    ) {
+      s.hunted = true;
+      s.huntAt = s.dist + 95;
+      s.huntSafe = true;
+      say("Nemesi · 95 m");
+    }
+    if (s.huntAt && s.dist >= s.huntAt) {
+      if (s.huntSafe) {
+        s.huntWon = true;
+        s.loot += 15 + Math.min(60, 5 * s.meta.wins);
+        say("Nemesi superata");
+      }
+      s.huntAt = 0;
+    }
+  }
+  for (const o of s.things) {
+    if (o.gone) continue;
+    if (s.freeze > 0 && (o.mobile || ["lift7", "car7", "train"].includes(o.kind) || o.wavy)) {
+      o.freezeY ??= o.y;
+      o.y = o.freezeY;
+    } else delete o.freezeY;
+    if (o.lane && s.gravity8 > 0 && o.x > PX && o.x < PX + 300) o.y += (G - 65 - o.y) * 0.055;
+    if (o.wavy) o.y = o.base + 32 * Math.sin(s.t * 3);
+    if (o.kind === "glass8" && o.fall) o.fall += dt;
+    if (!s.tunnel && o.type === "orb8" && Math.hypot(o.x - PX, o.y - s.y + 24) < 40) {
+      o.gone = true;
+      gift8(o.id);
+    }
+    if (
+      s.echo8 > 0 &&
+      !!s.tunnel === !!o.underground &&
+      o.type === "rosa" &&
+      Math.abs(o.x - PX + 45) < 22 &&
+      Math.abs(o.y - (s.past.at(-10)?.[1] ?? G) + 24) < 48
+    ) {
+      o.gone = true;
+      s.rose++;
+      addPoints(8);
+    }
+    if (
+      o.lane &&
+      o.x > PX + 9 &&
+      o.x < PX + 34 &&
+      s.vy > 0 &&
+      s.y > o.y &&
+      s.y < o.y + 22 &&
+      !s.grab8 &&
+      s.slide <= 0
+    ) {
+      s.y = o.y - 4;
+      s.vy = -160;
+      s.grab8 = true;
+      say("Presa!");
+    }
+  }
+  if (s.event >= 47) scene8(dt, move);
+}
+function scene8(dt, move) {
+  const id = s.event,
+    t = time7(),
+    r = seeded(-39650 - s.cycle - id * 39),
+    target = G - 30;
+  if (id === 50 || id === 57 || id === 68) {
+    s.distanceLead += move - s.speed * dt * (id === 50 ? 1.012 : 1.027);
+    if (id !== 50 && s.distanceLead < 0) {
+      s.wrong++;
+      s.distanceLead = 90;
+      loseFlow();
+    }
+  }
+  if (id === 53 && t % 3 < 0.8) for (const o of s.things) if (hazard8(o) && o.x > PX + 70) o.x += move;
+  if (s.combo8 && s.tick % 100 === 0)
+    s.things.push({ type: "drop8", x: 495, y: G - 148, w: 0, eight: true, transient: true });
+  if (id === 54) {
+    s.climb = Math.min(110, s.climb + dt * 5);
+  }
+  if (id === 66 && s.tick % 240 === 0) {
+    s.transition = 1;
+    addPoints(10);
+  }
+  if (id === 59 && Math.floor(t / 5) > s.phase8) {
+    s.phase8 = Math.floor(t / 5);
+    s.loot += s.phase8 * 3;
+    say("Resisti · +" + s.phase8 * 3);
+  }
+  if (id === 72 && t < 7) s.safe = 3;
+  if (id === 70 && Math.floor(t / 10) !== s.phase8) {
+    s.phase8 = Math.floor(t / 10);
+    s.transition = 1;
+    say("00:00");
+  }
+  if (s.nextObj <= s.t) {
+    const j = s.cycle++,
+      gap = 1.58 - 0.14 * s.grade;
+    s.nextObj = s.t + ([48, 55, 65].includes(id) ? 0.42 : [52, 54, 56, 61, 63].includes(id) ? 0.74 : gap);
+    const put = (type, y, w, k = "", dx = 0) => {
+      const o = { type, y, w, kind: k, base: y, x: 501 + dx, eight: true, district: 0, transient: true };
+      s.things.push(o);
+      return o;
+    };
+    if ([47, 60].includes(id) && j % 2 === 0) put("spine", G, 36, id === 47 ? "radio8" : "film8");
+    if (id === 48 || id === 55) {
+      const o = put("drop8", G - 30 - r() * 146, 0);
+      o.dark = id === 48 && j % 3 === 0;
+    }
+    if (id === 49 && j === 2) put("gate8", G - 125, 40);
+    if (id === 51 || id === 67 || id === 65 || id === 71 || id === 72)
+      put(
+        "star8",
+        G - ([65, 72].includes(id) ? 36 + 98 * Math.abs(Math.sin(j * 0.52)) : j % 2 ? 108 : 33),
+        0,
+      );
+    if ([52, 54, 56, 61, 63].includes(id)) {
+      const y = G - 75 - (j % 3) * 43,
+        w = Math.max(118, s.speed * 0.56);
+      const o = put("deck", y, w, { 52: "fold8", 54: "rise8", 56: "beam8", 61: "glass8", 63: "gold8" }[id]);
+      o.lane = id === 63 ? 2 : 1.5;
+      o.fall = 0;
+      if (id === 54 || id === 63) put("star8", y - 25, 0, "", w * 0.45);
+      if (id === 63 && j % 2) put("screen7", y - 52, 30, "window7", w * 0.7);
+    }
+    if (id === 62 && j >= 3 && j < 6) {
+      const o = put("gate8", G - 65, 34);
+      o.up = s.code8[j - 3];
+    }
+    if (id === 69) {
+      if (!j) put("portal8", G, 40);
+      else if (s.pick8 >= 0) {
+        put("star8", G - [32, 104, 181][s.pick8], 0);
+        if (s.pick8 === 2) put("spine", G, 38, "rock7", 125);
+        if (s.pick8 === 1) put("trave", G - 30, 39, "laundry", 100);
+      }
+    }
+  }
+  for (const o of s.things) {
+    if (!o.eight || o.gone) continue;
+    if (o.kind === "fold8") {
+      o.y = o.base + Math.max(0, 100 - o.x) * 0.5;
+      o.w = Math.max(28, o.w - dt * 42);
+    }
+    if (o.kind === "beam8") o.lane = o.x > PX + 160 ? 0 : 1.5;
+    if (o.type === "drop8") o.y += dt * 28;
+    if (Math.abs(o.x - PX) > 24) continue;
+    if (o.type === "gate8") {
+      o.gone = true;
+      if (s.y < G - (id === 49 ? 90 : 65) === (id === 49 || o.up)) {
+        s.bits++;
+        addPoints(120);
+      } else {
+        s.wrong++;
+        loseFlow();
+        say("Varco mancato");
+      }
+    }
+    if (o.type === "portal8") {
+      s.pick8 = Math.min(2, Math.floor(Math.max(0, G - s.y) / 68));
+      o.gone = true;
+      say(["Terra", "Vento", "Cielo"][s.pick8]);
+    }
+    if (["star8", "drop8"].includes(o.type) && Math.abs(o.y - s.y + 23) < 42) {
+      o.gone = true;
+      if (o.dark) {
+        loseFlow();
+        s.wrong++;
+        say("Flow perso");
+      } else {
+        s.bits++;
+        s.loot += id === 63 ? 8 : id === 69 ? 2 + 3 * s.pick8 : 2;
+        addPoints(18);
+        burst(PX, o.y, "#ffdfa2", 7);
+        if (id === 51 && s.bits === 3) offer8();
+      }
+    }
+  }
+}
+function unlock8(p, id) {
+  p.relics ??= [];
+  if (!p.relics.includes(id)) p.relics.push(id);
+}
+function store8(p, date, xp) {
+  const z = season8(date);
+  if (!p.pass || p.pass.z < z) p.pass = { z, x: 0 };
+  if (p.pass.z === z) {
+    const old = Math.floor(p.pass.x / 500);
+    p.pass.x = Math.min(15000, p.pass.x + xp + (s.huntWon ? 100 : 0));
+    for (let k = old + 1; k <= Math.floor(p.pass.x / 500); k++) {
+      p.rewards += k % 5 ? 10 : 50;
+      if (k === 15 || k === 30) unlock8(p, 26 + ((Math.abs(z) * 2 + (k === 30 ? 1 : 0)) % 4));
+    }
+  }
+  if (!daily && !s.extreme && !s.match) {
+    p.recent = [...s.visited.slice().reverse(), ...(p.recent || [])].slice(0, 6);
+    p.dry = s.visited.length ? 0 : (p.dry || 0) + 1;
+    p.bloom = (p.bloom || 0) | s.roseBits;
+    if (s.coda) p.coda = true;
+    p.faults ??= {};
+    if (["spine", "trave", "corvo", "buca", "lava", "special", "ghost", "screen7"].includes(s.cause))
+      p.faults[s.cause] = (p.faults[s.cause] || 0) + 1;
+    if (s.huntWon) p.hunts = (p.hunts || 0) + 1;
+  }
+  p.style8 = (p.style8 || 0) + s.stunt;
+}
+function decorate8(a, len, z, meters, idx) {
+  if (!v8() || s.bossEnd || s.tunnel || s.event >= 47) return;
+  const r = seeded(-88000 - s.n),
+    items = s.things.slice(idx);
+  for (const o of items) {
+    if (o.type === "spine" && !o.kind && r() < 0.4) o.spring8 = true;
+    if (o.lane && o.type === "balcony" && r() < 0.32) o.wavy = true;
+  }
+  const put = (type, x, y, w, k) => {
+    let o = { type, x, y, base: y, w, district: z, kind: k };
+    s.things.push(o);
+    return o;
+  };
+  if (s.huntAt && meters < s.huntAt) {
+    const h = s.meta.hunt;
+    if (h && len < 140 && !items.some((o) => o.type === "fork")) {
+      for (const o of items) if (hazard8(o) || o.type === "buca") o.gone = true;
+      put(
+        h,
+        a,
+        h === "trave" ? G - 30 : h === "corvo" ? G - 36 : h === "screen7" ? G - 45 : G,
+        h === "buca" ? 68 : 42,
+        h === "screen7" ? "window7" : "",
+      );
+    }
+  }
+  if (s.n % 6 === 2 || (s.luck > 0 && r() < 0.65))
+    put("orb8", a + len + 126, G - 115, 0, "").id = Math.floor(r() * 10);
+  if (meters > 80 && s.n % 8 === 0) {
+    const ledge = put("deck", a + 56, G - 156, 76, "ledge8");
+    ledge.lane = 2.5;
+    ledge.fall = 0;
+  }
+  if (meters > 180 && s.n % 12 === 7 && len < 100 && !s.huntAt)
+    put("screen7", a + len + 155, G - 42, 18, "wall8");
+  if (meters > 220 && s.n % 14 === 9 && len < 90)
+    put("trave", a + len + Math.min(s.speed * 0.53, 225), G - 30, 39, "laundry");
+}
+
 function rollWorld(level) {
+  if (v8()) return roll8(level);
   const rnd = seeded(-1770 - level),
     p = rnd() * 100;
   let pool;
@@ -796,8 +1507,10 @@ function newWorld(id) {
   if (id === 46) s.awards.push(7);
   if ([17, 29, 34].includes(id)) s.safe = Math.max(s.safe, 0.85);
   s.rivalEcho = [];
+  if (v8()) begin8(id);
 }
 function exitWorld() {
+  if (v8()) finish8(s.event);
   const id = s.event;
   if (maggio) {
     s.mayBonus = (s.mayRate - 1) * (baseScore() - s.beforePoints);
@@ -907,6 +1620,8 @@ function progress7(dt, move) {
     if (
       s.event < 0 &&
       s.queued.length &&
+      !s.huntAt &&
+      !(s.nightTick > s.tick) &&
       s.t >= s.intermission &&
       !s.bossEnd &&
       !s.tunnel &&
@@ -1084,6 +1799,7 @@ function tickTime(o) {
   return s.t * 3 + o.base * 0.01;
 }
 function safeMark() {
+  if (s.huntAt) s.huntSafe = false;
   s.eventSafe = false;
   s.cleanBoss = 0;
   s.bossHurt = true;
@@ -1158,6 +1874,12 @@ function canRise() {
 function rise() {
   if (!canRise()) throw Error();
   s.revived = true;
+  if (v8()) {
+    s.riseAt = s.dist;
+    s.riseTime = s.t;
+    s.resume8 = 1.2;
+    if (seeded(-23232)() < 0.35) queue8([58, 59, 68], -554);
+  }
   s.flow = Math.floor((s.fallenFlow ?? s.flow) / 2);
   s.fallenFlow = null;
   s.safe = 3;
@@ -1531,12 +2253,23 @@ const relics = [
   "Infinito",
   "Orizzonte",
 ];
+relics.push(...looks8.map((o) => o[0]));
 function loseFlow() {
   if (!s.flow) return;
   if (s.charm) {
     s.charm = false;
     say("Flow salvato");
     return;
+  }
+  if (v8()) {
+    if (s.shield8) {
+      s.shield8 = false;
+      say("Flow protetto");
+      return;
+    }
+    s.streak8 = 0;
+    s.recovery = s.t + 2.6;
+    s.lost8 = Math.floor(s.flow / 2);
   }
   s.flow = 0;
   s.x4 = 0;
@@ -1773,7 +2506,7 @@ function saveExtras(p) {
   p.strangers = (p.strangers || 0) | s.strangers;
   p.letters = Math.max(p.letters || 0, s.letters);
   p.events ??= [];
-  for (const id of s.visited) if (!p.events.includes(id)) p.events.push(id);
+  for (const id of s.visited) if (id !== 72 && !p.events.includes(id)) p.events.push(id);
   p.chests = (p.chests || 0) + s.chests;
   p.bosses = (p.bosses || 0) + s.bosses;
   p.rewards += s.loot;
@@ -1818,11 +2551,17 @@ const eventList = [
   ["Senza nome", 1, "Supera lo sconosciuto usando lo scatto.", "#e7e2ff"],
 ];
 eventList.push(...worlds.map(([name, desc, col]) => [name, 0, desc, col]));
+eventList.push(...events8.map(([name, desc, col]) => [name, 0, desc, col]), [
+  "T’aggio purtato ’na rosa",
+  0,
+  "Segui la luce.",
+  "#ff4a88",
+]);
 const gates = [0, 5, 10, 15, 20, 30, 40, 50, 100],
   flowNames = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 const flowLevel = () => gates.filter((n) => s.flow >= n).length - 1;
 const flowFactor = () => (s.x4 > 0 ? 4 : s.triple > 0 ? 3 : [1, 1, 1.25, 1.5, 1.5, 2, 2, 2, 2][flowLevel()]);
-const multiplier = () => flowFactor() * s.lane * (s.cleanBoss >= 3 ? 1.25 : 1);
+const multiplier = () => (s.fever > 0 ? 1.6 : 1) * flowFactor() * s.lane * (s.cleanBoss >= 3 ? 1.25 : 1);
 function addPoints(n) {
   const before = Math.floor(s.bonus);
   s.bonus += n * multiplier();
@@ -1867,6 +2606,10 @@ function activate() {
   burst(PX, s.y - 28, eventList[s.event][3], 16);
 }
 function command(key) {
+  if (v8()) {
+    command8(key);
+    if (key >= 7) return;
+  }
   if (key === 5 && running7() && s.vertical <= 0) {
     s.vertical = 5;
     s.holding = false;
@@ -1911,6 +2654,7 @@ function perfect(o, ok) {
   }
   const prev = flowLevel();
   s.flow++;
+  if (v8()) flow8();
   s.perfect++;
   if (running7()) {
     if (s.flow === 150) s.transform = 14;
@@ -1976,8 +2720,16 @@ function fork(a, z) {
   for (const dx of [285, 681]) s.things.push({ type: "spine", x: a + dx, y: G, w: 45, district: z });
 }
 function trackStep(move, dt) {
+  if (v8()) step8(dt, move);
   progress7(dt, move);
   specialStep(dt, move);
+  if (v8() && s.freeze > 0)
+    for (const o of s.things)
+      if (o.freezeY != null) {
+        o.y = o.freezeY;
+        if (o.kind === "car7") o.x += move * 0.055;
+        if (o.kind === "train") o.x += move * 0.045;
+      }
   s.dash -= dt;
   s.cool -= dt;
   s.pick -= dt;
@@ -2093,7 +2845,7 @@ function completeRun(p, points, date) {
     return;
   }
   if (!daily && !s.extreme)
-    p.replay = { seed: course, levels: lv.slice(), points, modern: s.modern, v7: s.v7 };
+    p.replay = { seed: course, levels: lv.slice(), points, modern: s.modern, v7: s.v7, meta: s.meta };
 
   if (s.extreme) {
     p.extremeBest = Math.max(p.extremeBest || 0, points);
@@ -2319,7 +3071,7 @@ function reward(p, s, points, date, isDaily) {
   saveExtras(p);
   accumulate(p, s, laterWeek);
   p.highFlow = Math.max(p.highFlow || 0, s.bestFlow);
-  if (s.event >= 0) {
+  if (s.event >= 0 && s.event !== 72) {
     p.events ??= [];
     if (!p.events.includes(s.event)) p.events.push(s.event);
   }
@@ -2338,6 +3090,7 @@ function reward(p, s, points, date, isDaily) {
       if (p.tasks[key] < target && p.tasks[key] + value >= target) p.rewards += bonus;
       p.tasks[key] += value;
     }
+  if (v8()) store8(p, date, xp);
   p.xp += xp;
   p.runs++;
   p.time += Math.floor(s.t);
@@ -2379,6 +3132,23 @@ function reward(p, s, points, date, isDaily) {
   p.history.length = Math.min(12, p.history.length);
 }
 function purchase(p, key, date) {
+  if (key === "prestige8") {
+    let n = (p.prestige || 0) + 1;
+    if (p.xp < 15000 * n || (n > 1 && (p.highFlow || 0) < 10 * n)) return false;
+    p.prestige = n;
+    unlock8(p, 25);
+    p.rewards += 100;
+    return true;
+  }
+  if (/^atelier[0-9]$/.test(key)) {
+    let i = +key.slice(-1),
+      price = looks8[i][1];
+    if (p.relics?.includes(i + 13) || wallet(p) < price) return false;
+    p.spent += price;
+    unlock8(p, i + 13);
+    p.coat = 113 + i;
+    return true;
+  }
   const slots = [...kinds, "trail", "crown", "hero"];
   if (/^savefit[12]$/.test(key)) {
     p.fits ??= {};
@@ -2399,7 +3169,7 @@ function purchase(p, key, date) {
     p.crown = n;
     return true;
   }
-  if (/^relic(?:[0-9]|1[0-2])$/.test(key)) return relicBuy(p, key);
+  if (/^relic(?:[0-9]|[12][0-9]|3[0-4])$/.test(key)) return relicBuy(p, key);
   if (key === "obsidian" && p.obsidian) {
     p.coat = p.coat === 10 ? -1 : 10;
     return true;
@@ -2646,7 +3416,9 @@ function spawn() {
     for (let i = 0; i < n; i++) add("rosa", dx + i * 34, y);
   };
   let len = 40;
-  if (meters >= s.nextBoss - 14) {
+  if (v8() && [49, 52, 54, 56, 61, 62, 63, 65, 69, 71, 72].includes(s.event)) {
+    len = 35;
+  } else if (meters >= s.nextBoss - 14) {
     len = running7() ? boss7(a, speed, meters) : guardWave(a, speed, meters);
   } else if (s.specialRoute > 0) {
     len = route7(a, speed, district, meters);
@@ -2726,6 +3498,7 @@ function spawn() {
   setHoop(a, len, index);
   enrich(index, a, district, len, pressure, meters);
   decorate7(index, a, len, district, meters);
+  decorate8(a, len, district, meters, index);
   if (s.n % 11 === 0) s.things.push({ type: "rosa", x: a + 35, y: G - 182, gold: true, w: 0 });
   if (s.n % 4 === 0 || R() < 0.13)
     add(["scudo", "magnete", "wings", "double", "grace"][Math.floor(R() * 5)], len + 88, G - 46);
@@ -2759,6 +3532,7 @@ function jump() {
     s.air < 0.09 &&
     ((s.deck && Math.abs(s.deck.x + s.deck.w - PX) < 20) ||
       s.things.some((o) => o.type === "buca" && Math.abs(o.x - PX) < 16));
+  const full8 = v8() && s.holdSlide && s.slide > 0 && s.t - s.downAt > 0.38;
   const charged = s.slide > 0 && s.y === G;
   s.zip = 0;
   s.wallRun = 0;
@@ -2783,6 +3557,10 @@ function jump() {
         s.highJump = 0;
       } else if (is7(29)) s.vy = -590;
       else if (s.powers[4] > 0) s.vy *= 1.16;
+    }
+    if (full8) {
+      s.vy = -1100;
+      say("Salto caricato");
     }
     if (edge) {
       say("Stacco perfetto +" + addPoints(12));
@@ -2870,6 +3648,10 @@ function update(dt) {
     (s.respawn > 0 ? 1 - (0.44 * s.respawn) / 3 : 1) *
     (s.slowNear > 0 ? 0.76 : 1) *
     (s.surge > 0 ? 1.16 : 1) *
+    (s.brake > 0 ? 0.68 : 1) *
+    (s.turbo > 0 ? 1.14 : 1) *
+    (s.event === 70 && s.phase8 === 2 ? 1.16 : 1) *
+    (s.event === 72 && time7() < 7 ? 0.38 : 1) *
     warp *
     (1 + 0.08 * slope);
   if (s.cursed && s.surge <= 0) {
@@ -2877,7 +3659,9 @@ function update(dt) {
     s.loot += s.curseType === "forbidden" ? 60 : 42;
     say("Sfida vinta +" + addPoints(400));
   }
-  s.weighted += (move / 35) * multiplier();
+  const paid = Math.min(s.retrace || 0, move / 35);
+  if (paid) s.retrace -= paid;
+  s.weighted += (move / 35 - paid) * multiplier();
   s.dist += move / 35;
   s.safe -= dt;
   s.slide -= dt;
@@ -2924,6 +3708,7 @@ function update(dt) {
       (s.vy > 0 ? 3200 : 2600) *
       flightDt *
       (activeEvent(2, 15) ? 0.79 : is7(29) ? 0.54 : is7(22) ? 0.94 + 0.12 * Math.sin(s.t * 3) : 1);
+  if (is7(58) || (is7(70) && s.phase8 === 1)) s.vy -= flightDt * 1120;
   s.y += s.vy * flightDt;
   if (running7() && s.y < G - 305) {
     s.y = G - 305;
@@ -2937,6 +3722,21 @@ function update(dt) {
       s.lastDrop = -9;
       s.glide = 0.16;
       say("Atterraggio perfetto +" + addPoints(20));
+    }
+    if (v8() && s.air > 0.105) {
+      if (s.slide > 0 && s.t - s.downAt < 0.16) s.turbo = 1.6;
+      if (s.style8.length >= 3) {
+        s.stunt++;
+        say("Stile +" + addPoints(24 * Math.min(6, s.style8.length)));
+      }
+      if (o?.kind === "rise8") {
+        s.bits++;
+        s.climb = Math.min(105, s.climb + 15);
+      }
+      if (o?.kind === "glass8" && !o.fall) o.fall = 0.01;
+      s.style8 = [];
+      s.corrected = false;
+      s.grab8 = false;
     }
     if (running7() && s.air > 0.105) {
       const precise = o && Math.abs(o.x + o.w / 2 - PX) < 26;
@@ -3029,6 +3829,25 @@ function update(dt) {
       continue;
     }
     let bad = false;
+    if (v8() && hit && o.spring8 && prev <= G - 21 && s.y > G - 21 && s.vy > 0) {
+      o.gone = true;
+      s.vy = -935;
+      s.jumps = 1;
+      say("Rimbalzo");
+      continue;
+    }
+    if (v8() && hit && s.smash && s.slide > 0 && o.type === "spine" && s.y > G - 35) {
+      o.gone = true;
+      s.smash = false;
+      burst(PX, G, "#ff6458", 14);
+      addPoints(45);
+      continue;
+    }
+    if (o.kind === "wall8" && hit && s.dash > 0) {
+      o.gone = true;
+      addPoints(55);
+      continue;
+    }
     if (o.type === "screen7") bad = hit && s.y > o.y - 15 && s.y - tall < o.y + 32;
     if (o.fragile && o.type === "spine" && hit && s.slide > 0 && s.y >= G - 12) {
       o.gone = true;
@@ -3061,6 +3880,12 @@ function update(dt) {
     }
     if (o.kind === "fruit7" || o.kind === "rock7") bad = hit && s.y > o.y - 22 && s.y - tall < o.y;
     if (o.kind === "ball7") bad = hit && s.y > o.y - 10 && s.y - tall < o.y + 10;
+    if (o.kind === "wall8" && s.y > G - 215) bad = hit;
+    if (bad && s.ghost8 > 0 && s.safe <= 0 && s.rush <= 0) {
+      o.gone = true;
+      s.ghost8--;
+      bad = false;
+    }
     if (s.powers[3] > 0) bad = false;
     if (o.sequence && !o.counted && o.x + o.w < PX - 11) {
       o.counted = true;
@@ -3177,6 +4002,7 @@ function update(dt) {
     s.deck = null;
     s.lane = 1;
   }
+  if (s.y === G) s.smash = false;
   s.next -= move;
   while (s.next < 700) spawn();
   s.things = s.things.filter((o) => !o.gone && o.x + Math.max(o.w, 20) > -20);
@@ -3260,6 +4086,7 @@ function say(m) {
 }
 function offer7() {
   state = "fallen";
+  s.fade8 = performance.now();
   s.offered = true;
   for (const p of touches.values()) clearTimeout(p.timer);
   touches.clear();
@@ -3278,7 +4105,7 @@ function offer7() {
     clearInterval(timer);
     state = "play";
     if (!yes || performance.now() >= until || balance() < 200 || reserved7()) return die();
-    keys.push(8 * s.tick + 6);
+    keys.push((s.meta ? 16 : 8) * s.tick + 6);
     rise();
     if (!online) {
       profile.spent += 200;
@@ -3296,6 +4123,12 @@ function offer7() {
   };
   const tick = () => {
     const left = until - performance.now();
+    const beat = Math.ceil(left / 800);
+    if (s.heart8 !== beat) {
+      s.heart8 = beat;
+      tone(82, 0.13, "sine", 41, 0.09);
+      tone(64, 0.13, "sine", 40, 0.055, 0.15);
+    }
     if (left <= 0) return close(false);
     $("#petalo").style.setProperty("--left", left / 100 + "%");
     $("#petalo b").textContent = Math.ceil(left / 1000);
@@ -3640,6 +4473,7 @@ JK.push(
   ["#391568", "#19133d", "#ffe391"],
   ["#ffbd50", "#a44150", "#fffae8"],
 );
+for (const [, , c] of looks8) JK.push([c, "#372741", "#fff6de"]);
 const cache = {};
 function sprite(n, j) {
   const key = n + j;
@@ -3671,7 +4505,7 @@ function sprite(n, j) {
   return (cache[key] = cv);
 }
 function hero(front) {
-  if (!reduce && s.safe > 0 && Math.floor(s.t * 14) % 2) return;
+  if (!reduce && s.safe > 0 && Math.floor(s.t * 10) % 2) x.globalAlpha = 0.72;
   if (s.rush > 0) for (let i = 1; i < 5; i++) box(PX - 12 - i * 20, s.y - 28 + i * 3, 16, 5, "#ffd16688");
   const n = front
       ? "front"
@@ -3699,9 +4533,16 @@ function hero(front) {
     a = Math.round(PX - W / 2),
     b = Math.round(s.y - H + 3);
   x.imageSmoothingEnabled = false;
-  x.shadowColor = "#fff35c";
+  x.shadowColor = profile.coat >= 118 ? looks8[profile.coat - 113]?.[2] || "#fff35c" : "#fff35c";
   x.shadowBlur = s.rush > 0 ? 18 : 6;
-  x.drawImage(im, a, b, W, H);
+  if (profile.coat >= 118 && !reduce) {
+    x.save();
+    x.translate(PX, s.y);
+    x.rotate(Math.sin(s.t * 10) * (profile.coat - 115) * 0.007);
+    x.translate(-PX, -s.y);
+    x.drawImage(im, a, b, W, H);
+    x.restore();
+  } else x.drawImage(im, a, b, W, H);
   x.shadowBlur = 0;
   if (n !== "slide")
     dress(
@@ -4242,7 +5083,10 @@ function renderUI() {
     html = mayTable();
   } else if (view === "profile") {
     title = "Profilo";
-    html = profileHTML();
+    html =
+      profileHTML() +
+      line("star", title8(profile.record), "Stile · " + (profile.style8 || 0) + " acrobazie") +
+      button("season8", "Stagione e Prestigio", "trophy");
   } else if (view === "shop") {
     title = "Bottega";
     html = shopHTML();
@@ -4307,7 +5151,7 @@ function renderUI() {
       line(
         "jump",
         "Bivi",
-        "Scorri verso l’alto o premi W per lo scatto verticale. Scivola per rompere le cassette. Salta sui balconi per ×1,5 o usa il doppio salto per i tetti ×2. Le pareti turchesi ti fanno rimbalzare. Le pedane crepate cedono.",
+        "Scorri a sinistra per correggere il salto o frenare a terra. Con il Flow puoi frenare (10), ottenere 10 rose (25) o attivare Fever (40). Da tastiera usa ←, B e F. Scorri verso l’alto o premi W per lo scatto verticale. Scivola per rompere le cassette. Salta sui balconi per ×1,5 o usa il doppio salto per i tetti ×2. Le pareti turchesi ti fanno rimbalzare. Le pedane crepate cedono.",
       ) +
       line(
         "star",
@@ -4329,6 +5173,7 @@ function renderUI() {
   } else if (view === "missions") {
     title = "Missioni";
     html =
+      button("season8", "Stagione e Prestigio", "trophy") +
       taskPanel() +
       "<h2>Missioni di corsa</h2><p>Completa ogni obiettivo in una sola corsa.</p>" +
       M.map(([verb, n], i) =>
@@ -4488,7 +5333,19 @@ function renderUI() {
 main.onclick = (e) => {
   const b = e.target.closest("button");
   if (!b || b.disabled || busy) return;
+  if (b.dataset.move) {
+    if (!e.detail) input(Number(b.dataset.move));
+    return;
+  }
   const key = b.dataset.do;
+  if (key === "prestige8" || /^atelier[0-9]$/.test(key)) return buy(key);
+  if (/^person[0-9]+$/.test(key)) {
+    rival8 = rows[+key.slice(6)];
+    parents.push(view);
+    view = "person8";
+    renderUI();
+    return;
+  }
   if (state === "over" && performance.now() - s.end < 350) return;
   if (["jump", "slide"].includes(key)) {
     if (!e.detail && state === "play" && !paused) input(key === "jump" ? 1 : 0);
@@ -4496,7 +5353,7 @@ main.onclick = (e) => {
   }
   buzz();
   if (key === "rematch") return start(false, false, false, true);
-  if (/^relic(?:[0-9]|1[0-2])$/.test(key)) return buy(key);
+  if (/^relic(?:[0-9]|[12][0-9]|3[0-4])$/.test(key)) return buy(key);
   if (key === "extreme") return start(false, false, true);
   if (/^(savefit[12]|wearfit[12]|unwear|full[0-9])$/.test(key)) return buy(key);
   if (key === "obsidian" || /^set[0-9]$/.test(key)) return buy(key);
@@ -4537,6 +5394,14 @@ main.onclick = (e) => {
 };
 const touches = new Map();
 main.addEventListener("pointerdown", (e) => {
+  if (e.target.closest("#skills8")) {
+    const key = e.target.closest("button")?.dataset.move;
+    if (key) {
+      e.preventDefault();
+      input(+key);
+    }
+    return;
+  }
   if (state !== "play" || paused || countdown > 0 || e.target.closest("header") || e.button !== 0) return;
   e.preventDefault();
   main.setPointerCapture(e.pointerId);
@@ -4556,6 +5421,12 @@ main.addEventListener("pointermove", (e) => {
   if (!p || p.swipe) return;
   const dx = e.clientX - p.x,
     dy = e.clientY - p.y;
+  if (dx < -28 && -dx > Math.abs(dy) && v8()) {
+    p.swipe = true;
+    clearTimeout(p.timer);
+    input(s.jumps ? 13 : 7);
+    return;
+  }
   if (dy < -27 && -dy > Math.abs(dx) && running7()) {
     p.swipe = true;
     clearTimeout(p.timer);
@@ -4586,6 +5457,20 @@ addEventListener("keydown", (e) => {
     return;
   }
   if (e.repeat || busy) return;
+  const action = {
+    ArrowLeft: s.jumps ? 13 : 7,
+    KeyB: 8,
+    KeyF: 9,
+    Digit1: 10,
+    Digit2: 11,
+    Digit3: 12,
+    KeyR: 14,
+  }[e.code];
+  if (state === "play" && v8() && action) {
+    e.preventDefault();
+    input(action);
+    return;
+  }
   if (e.code === "KeyW" && state === "play" && running7()) {
     input(5);
     return;
@@ -4625,7 +5510,14 @@ function stageSky(mode) {
 }
 function draw(dt) {
   const home = state === "start",
-    mode = home ? -1 : is7(42) ? Math.floor(time7() / 1.85) % 8 : s.zone % 8;
+    mode = home
+      ? -1
+      : is7(66)
+        ? s.places[Math.floor(time7() / 2) % s.places.length]
+        : is7(42)
+          ? Math.floor(time7() / 1.85) % 8
+          : s.zone % 8;
+  live8();
   main.classList.toggle("quiet7", state === "play" && is7(43) && !paused && time7() > 2);
   if (state === "play" && record > 0 && !training && !s.recordHit && score() > record) {
     s.recordGlow = 1.6;
@@ -4693,7 +5585,7 @@ function draw(dt) {
     x.scale(1, -1);
   }
   skyLife(reduce ? 0 : s.t, ground, false);
-  x.translate(0, ground - G);
+  x.translate(0, ground - G + (is7(54) ? -s.climb * 0.43 : 0));
   if (s.slopeTime > 0 && !reduce) {
     x.translate(PX, G);
     x.transform(1, Math.sin(s.slopeTime * 1.257) * 0.042, 0, 1, 0, 0);
@@ -4728,6 +5620,7 @@ function draw(dt) {
   eventArt(reduce ? 0 : s.t);
   scenery6(reduce ? 0 : s.t);
   if (running7()) worldArt7(reduce ? 0 : s.t);
+  if (v8()) scenery8(reduce ? 0 : s.t);
   if (maggio) {
     box(0, G - ground, 480, ground, "#07072038");
     petals();
@@ -4746,7 +5639,7 @@ function draw(dt) {
     if ((s.tunnel && !(o.underground || o.rain || o.black)) || (!s.tunnel && o.underground)) continue;
     if (o.w && o.type !== "fork" && o.type !== "buca") box(o.x + 4, G + 2, Math.min(o.w, 84), 5, "#10092173");
     if (o.type === "hoop") continue;
-    if ((running7() && object7(o)) || objects6(o)) continue;
+    if ((v8() && item8(o)) || (running7() && object7(o)) || objects6(o)) continue;
     routeObject(o);
     if (o.black) {
       glow("#b791ff", 18);
@@ -4789,9 +5682,11 @@ function draw(dt) {
     x.rotate(-1.3);
     x.translate(-PX, -s.y);
   }
+  if (state === "fallen" && !reduce) x.globalAlpha = Math.max(0.08, 1 - (performance.now() - s.fade8) / 900);
   hero();
   x.restore();
   if (running7()) actor7();
+  if (v8()) aura8();
   if (s.trial >= 0) {
     const a = PX + (circuits[s.trial][2] - s.dist) * 35;
     if (a < 490) {
@@ -4985,7 +5880,7 @@ const outfit = () =>
           ? sel
           : garment(profile.coat);
 function reserved7() {
-  return [...pendingScores.values()].some((e) => e.keys?.some((v) => v % 8 === 6));
+  return [...pendingScores.values()].some((e) => e.keys?.some((v) => v % (e.wide ? 16 : 8) === 6));
 }
 const balance = () => wallet(profile) - (reserved7() ? 200 : 0);
 function apply(p) {
@@ -5069,7 +5964,7 @@ function retryLater(ms = retryDelay) {
   retryTimer = setTimeout(syncScores, ms);
 }
 async function submitScore() {
-  const entry = { nonce: ticket.nonce, keys, ticks: s.tick, points: score() };
+  const entry = { nonce: ticket.nonce, wide: !!s.meta, keys, ticks: s.tick, points: score() };
   const durable = keepResult(entry);
   try {
     const result = await sendResult(entry);
@@ -5222,7 +6117,7 @@ async function start(d, match = false, extreme = false, rematch = false) {
   shareFile = null;
   try {
     if (online) {
-      ticket = await api("start", { daily: d, duel: match, extreme, rematch, edition: 70 });
+      ticket = await api("start", { daily: d, duel: match, extreme, rematch, edition: 80 });
       apply(ticket.p);
     }
     course = ticket?.seed || (rematch ? profile.replay.seed : d ? dateKey() : String(Math.random()));
@@ -5234,6 +6129,8 @@ async function start(d, match = false, extreme = false, rematch = false) {
     s.modern = ticket ? ticket.modern === true : !rematch || !!profile.replay.modern;
     if (ticket?.levels) lv = ticket.levels.slice();
     else if (rematch) lv = profile.replay.levels.slice();
+    setup8(ticket ? ticket.meta : rematch ? profile.replay.meta : context8(profile));
+    s.friend8 = ticket?.trace;
     planNight(false);
     s.rivals = ticket?.rivals || [];
     day = ticket?.date || dateKey();
@@ -5245,8 +6142,9 @@ async function start(d, match = false, extreme = false, rematch = false) {
 }
 function input(v) {
   if (busy || state !== "play" || paused || countdown > 0) return;
-  if (keys.length >= 16 && Math.floor(keys[keys.length - 16] / 8) === s.tick) return;
-  keys.push(8 * s.tick + v);
+  if (keys.length >= 16 && Math.floor(keys[keys.length - 16] / (s.meta ? 16 : 8)) === s.tick) return;
+  if (v >= 7 && !v8()) return;
+  keys.push((s.meta ? 16 : 8) * s.tick + v);
   command(v);
 }
 async function finishRun() {
@@ -5423,10 +6321,10 @@ function rankHTML() {
       (tg?.initData ? button("connect", "Aggiorna classifica") : "")
     );
   const tabs =
-    '<div class="tabs">' +
-    ["Globale", "Settimana", "Gruppo"]
+    '<div class="tabs more8">' +
+    ["Globale", "Settimana", "Gruppo", "Oggi", "Mese", "Stagione", "Distanza", "Flow"]
       .map((v, i) => {
-        const k = ["global", "week", "group"][i];
+        const k = ["global", "week", "group", "day", "month", "season", "distance", "flow"][i];
         return button("tab" + k, v, "", tab === k || (k === "group" && tab === "groupweek") ? "active" : "");
       })
       .join("") +
@@ -5442,7 +6340,15 @@ function rankHTML() {
         "</div>"
       : "") +
     divisionCard() +
-    "<small>Top 50 · Migliori punteggi</small>" +
+    "<small>Top 50 · " +
+    (tab === "month"
+      ? "Look ai primi tre a fine mese"
+      : tab === "distance"
+        ? "Metri"
+        : tab === "flow"
+          ? "Flow"
+          : "Punti") +
+    "</small>" +
     (rows?.some((r) => r.revived) ? "<small>↻ Seconda chance</small>" : "") +
     "" +
     (errorText ||
@@ -5450,18 +6356,24 @@ function rankHTML() {
         ? "Caricamento…"
         : rows.length
           ? rows
-              .map(
-                ({ name, points, me, revived }, i) =>
-                  '<article class="' +
-                  (me ? "active" : "") +
-                  '"><b>' +
-                  (i + 1) +
-                  "</b><span>" +
-                  esc(name) +
-                  (revived ? " ↻" : "") +
-                  '</span><b class="push">' +
-                  points +
-                  "</b></article>",
+              .map(({ name, points, me, revived, best, prestige }, i) =>
+                button(
+                  "person" + i,
+                  "<b>" +
+                    (i + 1) +
+                    "</b><span>" +
+                    esc(name) +
+                    (revived ? " ↻" : "") +
+                    "<small>" +
+                    title8(best || 0) +
+                    (prestige ? " · P" + prestige : "") +
+                    "</small></span><b>" +
+                    points +
+                    (tab === "distance" ? " m" : "") +
+                    "</b>",
+                  "",
+                  "card8" + (me ? " active" : ""),
+                ),
               )
               .join("")
           : "La classifica è ancora vuota."))
@@ -5496,7 +6408,9 @@ function profileHTML() {
   return (
     "<article>" +
     '<div class="portrait" style="--frame:' +
-    (apparelColor("frame") || "transparent") +
+    (p.prestige
+      ? ["#f9b359", "#d5a9ff", "#72d9ff"][(p.prestige - 1) % 3]
+      : apparelColor("frame") || "transparent") +
     '">' +
     avatar +
     "</div>" +
@@ -6209,6 +7123,9 @@ function reviewRun() {
 }
 
 const extraViews = {
+  season8: seasonPanel8,
+  showcase8: cout8,
+  person8,
   styles: () => [
     "Look salvati",
     loadout() +
@@ -6841,14 +7758,15 @@ function runnerEffects() {
     x.drawImage(maggio ? crimson : ROSE, PX + 14 - 15 * pct, s.y - 29 - pct * 34, 16, 19);
     x.restore();
   }
-  if (options.ghost && profile.trace && !training && !s.extreme && !maggio) {
+  const trace8 = s.friend8 || profile.trace;
+  if ((s.friend8 || options.ghost) && trace8 && !training && !s.extreme && !maggio) {
     const pos = Math.max(0, s.tick / 8 - 1),
       k = 2 * Math.floor(pos),
       mix = pos % 1;
-    const v = profile.trace.charCodeAt(k) - 2000,
-      next = profile.trace.charCodeAt(k + 2) - 2000;
-    const d = profile.trace.charCodeAt(k + 1) - 6000,
-      d2 = profile.trace.charCodeAt(k + 3) - 6000;
+    const v = trace8.charCodeAt(k) - 2000,
+      next = trace8.charCodeAt(k + 2) - 2000;
+    const d = trace8.charCodeAt(k + 1) - 6000,
+      d2 = trace8.charCodeAt(k + 3) - 6000;
     const delta = Number.isFinite(d2) ? (d2 - d + 40000) % 40000 : 0;
     const lead = d + delta * mix + 40000 * Math.round((s.dist - d) / 40000) - s.dist;
     const feet = (v % 1000) + (next >= 0 ? mix * ((next % 1000) - (v % 1000)) : 0);
@@ -7062,6 +7980,389 @@ function localLife(z, t) {
     }
   }
 }
+function scenery8(t) {
+  const id = s.event,
+    y = G - ground;
+  if (s.flow >= 15 || s.fever > 0) {
+    const g = x.createLinearGradient(0, y, 0, G);
+    g.addColorStop(0, s.fever > 0 ? "#ec367a88" : s.flow > 75 ? "#51feffa1" : "#ca6bff55");
+    g.addColorStop(1, "#613f9800");
+    box(0, y, 480, ground, g);
+  }
+  if (id < 47) return;
+  const tint = eventList[id][3];
+  box(0, y, 480, ground, tint + "20");
+  if (id === 47) {
+    for (let j = 0; j < ground; j += 5) box(0, y + j, 480, 2, "#20073840");
+    text("1987", 354, G - 243, 37, "center", tint);
+  }
+  if (id === 48 || id === 55 || s.combo8) {
+    for (let i = 0; i < 80; i++)
+      box(
+        (13 * i + 480 - ((t * 62) % 480)) % 480,
+        y + ((103 * i + t * 193) % ground),
+        id === 48 ? 2 : 6,
+        id === 48 ? 12 : 4,
+        id === 48 ? "#201437" : "#ffaaad99",
+      );
+  }
+  if (id === 50 || id === 57) {
+    const a = PX - s.distanceLead - 60;
+    box(a, G - 70, 136, 68, "#30233c");
+    box(a, G - 48, 136, 8, tint);
+    for (let i = 0; i < 4; i++) box(a + 6 + i * 32, G - 63, 26, 17, "#ffdf9a");
+    if (id === 50) {
+      box(a + 43, G - 44, 48, 42, "#fac483");
+      box(a + 46, G - 44, 42, 42, "#212349");
+    }
+    for (const q of [22, 109]) circle(a + q, G - 5, 10, "#211733");
+  }
+  if (id === 52 || id === 60) {
+    box(0, y, 480, ground, "#ffe7c567");
+    for (let j = 0; j < ground; j += 24) box(0, y + j, 480, 1, "#322a4644");
+    if (id === 60) {
+      for (let i = 0; i < 2; i++) {
+        box(i * 460, y, 20, ground, "#201927");
+        for (let j = 0; j < ground; j += 32) box(i * 460 + 5, y + j + ((t * 39) % 32), 10, 12, tint);
+      }
+    }
+  }
+  if (id === 54)
+    for (let i = 0; i < 9; i++) box(15 + i * 58, G - 280 + ((s.climb + i * 33) % 230), 34, 4, tint);
+  if (id === 53 || id === 70) {
+    circle(340, G - 238, 55, "#20132f");
+    text(
+      id === 70 ? "00:" + String(30 - Math.floor(time7())).padStart(2, "0") : "Ⅱ",
+      340,
+      G - 231,
+      23,
+      "center",
+      tint,
+    );
+  }
+  if (id === 58 || id === 65 || id === 71) {
+    box(0, y, 480, ground, "#110a3870");
+    for (let j = 0; j < 56; j++)
+      circle((j * 79 + 480 - ((t * 20) % 480)) % 480, G - 40 - ((j * 37) % (ground - 65)), 1 + (j % 3), tint);
+  }
+  if (id === 62 && time7() < 4)
+    text(s.code8.map((n) => (n ? "↑" : "↓")).join("  "), 242, G - 208, 36, "center", tint);
+  if (id === 68) {
+    for (let i = 0; i < 55; i++) {
+      let d = PX - s.distanceLead - (i % 8) * 8;
+      box(d, G - 10 * i, 12, 12, i % 3 ? "#513649" : "#ff8e4d");
+    }
+  }
+  if (id === 65) {
+    let last = null;
+    x.save();
+    x.strokeStyle = "#ffe8cb80";
+    for (const o of s.things)
+      if (o.type === "star8") {
+        if (last) {
+          x.beginPath();
+          x.moveTo(last.x, last.y);
+          x.lineTo(o.x, o.y);
+          x.stroke();
+        }
+        last = o;
+      }
+    x.restore();
+  }
+  if (id === 66)
+    for (let j = 0; j < 4; j++) {
+      box(j * 128, G - 310, 122, 135, "#17132f55");
+      box(j * 128, G - 178, 122, 4, tint);
+    }
+  if (id === 71 || id === 72) {
+    const u = Math.min(1, time7() / 4),
+      h = G - 210;
+    box(0, y, 480, ground, "rgba(9,4,27," + u * 0.88 + ")");
+    box(0, y, 480, 34, "#100e1a");
+    box(0, G + 5, 480, 25, "#100e1a");
+    for (let j = 0; j < 60; j++) {
+      let a = j * 0.61 + t * 0.38;
+      circle(242 + Math.sin(a) * (180 - j * 2), h + Math.cos(a) * (130 - j), 2, tint);
+    }
+    if (time7() < 6) {
+      if (id === 72) x.drawImage(crimson, 398 - 173 * u, h - 38, 43, 51);
+      text(id === 71 ? "LIBERATO" : "T’aggio purtato ’na rosa", 240, h + 55, 22, "center", "#fff2e1");
+    }
+  }
+}
+function item8(o) {
+  const a = o.x,
+    b = o.y,
+    w = o.w,
+    k = o.kind || o.type,
+    c = "#ffe3a3",
+    f = "#fc5883",
+    l = "#70e7ee",
+    d = "#20132f";
+  if (a > 516 || a + w < -25) return true;
+  if (is7(64) && a > PX + 228 && (hazard8(o) || o.type === "rosa")) {
+    circle(a, G - 69, 15, "#5a3365");
+    text("?", a, G - 63, 18);
+    return true;
+  }
+  if (o.spring8) {
+    box(a, b - 20, w, 20, d);
+    box(a, b - 23, w, 5, l);
+    text("↑", a + w / 2, b - 27, 19, "center", l);
+    return true;
+  }
+  if (k === "radio8" || k === "film8") {
+    box(a, b - 24, w, 24, d);
+    for (let i = 0; i < 2; i++) {
+      circle(a + 9 + 18 * i, b - 12, 8, c);
+      circle(a + 9 + 18 * i, b - 12, 4, d);
+    }
+    if (k === "radio8") box(a + 5, b - 30, w - 10, 4, f);
+    return true;
+  }
+  if (k === "wall8") {
+    box(a, G - 210, 19, 210, f + "77");
+    for (let j = 0; j < 6; j++) text("»", a + 8, G - 22 - j * 32, 23, "center", c);
+    return true;
+  }
+  if (["ledge8", "fold8", "glass8", "beam8", "rise8", "gold8"].includes(k)) {
+    const color = k === "gold8" ? c : k === "fold8" ? "#fbe8c7" : k === "glass8" ? "#aefcfb" : l;
+    box(a, b, w, 13, color + (o.lane ? "bd" : "36"));
+    box(a, b, w, 3, color);
+    for (let j = 0; j < w; j += 22) box(a + j, b + 5, 9, 5, d);
+    if (k === "ledge8") text("×2,5", a + w / 2, b - 8, 16, "center", c);
+    return true;
+  }
+  if (k === "orb8") {
+    circle(a, b, 18, hue7[o.id]);
+    circle(a, b, 15, d);
+    text(["◇", "↶", "✹", "❄", "◎", "✚", "?", "↓", "∞", "✧"][o.id], a, b + 6, 21, "center", hue7[o.id]);
+    return true;
+  }
+  if (k === "star8" && is7(71)) {
+    x.save();
+    x.lineWidth = 4;
+    x.strokeStyle = "#ff5c86";
+    x.beginPath();
+    x.arc(a, b, 24, 0, Math.PI * 2);
+    x.stroke();
+    x.restore();
+    return true;
+  }
+  if (k === "star8" || k === "drop8") {
+    circle(a, b, 13, o.dark ? "#110925" : c);
+    text(o.dark ? "×" : "✦", a, b + 6, 18, "center", o.dark ? f : "#8e4255");
+    return true;
+  }
+  if (k === "gate8") {
+    box(a, G - 195, 26, 195, "#ac76ef77");
+    if (is7(49)) box(a, G - 90, 26, 90, f);
+    text(is7(49) ? "↑" : "?", a + 12, G - 112, 22, "center", c);
+    return true;
+  }
+  if (k === "portal8") {
+    for (let j = 0; j < 3; j++) {
+      box(a, G - 67 * (j + 1), 42, 62, [l, c, f][j] + "88");
+      text(["I", "II", "III"][j], a + 21, G - 67 * j - 24, 16);
+    }
+    return true;
+  }
+  return false;
+}
+function aura8() {
+  const t = reduce ? 0 : state === "fallen" ? performance.now() / 1000 : s.t,
+    j = profile.coat - 113,
+    color = looks8[j]?.[2] || "#fed49b";
+  if (s.echo8 > 0) {
+    x.save();
+    x.globalAlpha = 0.5;
+    x.drawImage(sprite("jump", outfit()), PX - 64, (s.past.at(-10)?.[1] ?? G) - 52, 37, 52);
+    x.restore();
+  }
+  if (s.resume8 > 0 || state === "fallen" || j >= 5 || s.fever > 0 || s.flow >= 30) {
+    for (let i = 0; i < 16; i++) {
+      const a = t * 3 + i * 0.4,
+        r = s.resume8 > 0 ? 16 + s.resume8 * 75 : state === "fallen" ? 51 : 25 + (s.flow % 11);
+      const xx = j >= 5 && state !== "fallen" && !s.resume8 && !s.fever ? PX - i * 6 : PX + Math.sin(a) * r;
+      box(
+        xx,
+        s.y - 25 + Math.cos(a + j * 0.32) * r,
+        3 + (i % 4),
+        3,
+        s.fever > 0 ? "#f85f8c" : s.resume8 > 0 ? "#ff5379" : color,
+      );
+      if (s.landed > 0 && j >= 5)
+        box(PX + (i - 8) * (12 - s.landed * 70), s.y - 4 - (i % 4) * 3, 5, 4, color);
+    }
+  }
+  if (s.revived && s.t - s.riseTime < 1.2 && !s.precise8) {
+    box(PX - 40, s.y - 85, 80, 5, "#482643");
+    box(PX + 8, s.y - 85, 31, 5, "#5ffdc9");
+    box(PX - 40 + 66 * (s.t - s.riseTime), s.y - 89, 4, 13, "#fff");
+  }
+  if (s.echo8 > 0 || s.ghost8 || s.shield8 || s.freeze > 0 || s.luck > 0 || s.infinite > 0 || s.gravity8 > 0)
+    text(
+      [
+        s.ghost8 ? "◇ " + s.ghost8 : "",
+        s.shield8 ? "✚" : "",
+        s.freeze > 0 ? "❄" : "",
+        s.luck > 0 ? "✧" : "",
+        s.gravity8 > 0 ? "↓" : "",
+        s.infinite > 0 ? "∞" : "",
+        s.echo8 > 0 ? "◎" : "",
+      ].join(" "),
+      235,
+      G + 31,
+      15,
+    );
+}
+function live8() {
+  const el = $("#skills8");
+  const active = state === "play" && v8() && !paused && !countdown && !is7(43);
+  el.hidden = !active;
+  if (!active) return;
+  const post = s.revived && s.t - s.riseTime < 1.2 && !s.precise8;
+  const list = s.choices.length
+    ? s.choices.map((i, n) => [10 + n, gifts8[i]])
+    : post
+      ? [[14, "Tocca sul verde"]]
+      : [
+          [7, "Frena · 10"],
+          [8, "Rose · 25"],
+          [9, "Fever · 40"],
+        ].filter((_, j) => s.flow >= [10, 25, 40][j]);
+  const sig = JSON.stringify(list);
+  if (el.dataset.sig !== sig) {
+    el.dataset.sig = sig;
+    el.innerHTML = list.map(([k, label]) => '<button data-move="' + k + '">' + label + "</button>").join("");
+  }
+}
+let rival8;
+function person8() {
+  const p = rival8;
+  return [
+    "Corridore",
+    '<div class="pass8"><b>' +
+      esc(p.name) +
+      "</b><small>" +
+      title8(p.best || 0) +
+      " · Prestigio " +
+      (p.prestige || 0) +
+      "</small></div>" +
+      [
+        ["Record", p.best],
+        ["Distanza", p.meters + " m"],
+        ["Flow", p.flow || 0],
+        ["Partite", p.runs],
+        ["Trofei", p.trophies || 0],
+        [
+          "Look",
+          p.coat >= 100 && p.coat !== 130
+            ? relics[p.coat - 100]
+            : p.coat === 130
+              ? "Esclusivo"
+              : p.coat >= 0
+                ? catalogue[p.coat]?.[0] || "Speciale"
+                : "Base",
+        ],
+      ]
+        .map(([n, v]) => line("star", n, esc(v)))
+        .join(""),
+  ];
+}
+function seasonPanel8() {
+  const z = season8(dateKey()),
+    p = profile,
+    lv = Math.floor((p.pass?.z === z ? p.pass.x : 0) / 500),
+    n = (p.prestige || 0) + 1;
+  const end = new Date(Date.UTC(2026, 11, 26) + (z + 1) * 2592000000 - 1).toLocaleDateString("it-IT", {
+    timeZone: "UTC",
+  });
+  return [
+    "Stagione",
+    '<div class="pass8"><small>FINO AL ' +
+      end +
+      "</small><b>Livello " +
+      lv +
+      " / 30</b>" +
+      progress(p.pass?.z === z ? p.pass.x : 0, 15000) +
+      "<small>500 XP per livello · Premi automatici</small></div>" +
+      line("trophy", "Prestigio " + (n - 1), p.xp + " / " + n * 15000 + " XP") +
+      (n > 1 ? line("star", "Obiettivo di grado", "Flow " + (p.highFlow || 0) + " / " + n * 10) : "") +
+      (p.xp >= n * 15000 && (n === 1 || p.highFlow >= 10 * n)
+        ? button("prestige8", "Avanza · +100 rose", "star", "primary")
+        : "") +
+      line("daily", "Sfida di stagione", "Vinci una Nemesi · +100 XP") +
+      (online ? button("tabseason", "Classifica della stagione", "trophy") : "") +
+      Array.from({ length: 30 }, (_, i) => {
+        const a = i + 1;
+        return (
+          '<article class="' +
+          (a <= lv ? "active" : "") +
+          '"><b>' +
+          a +
+          "</b><div>" +
+          (a % 5 ? 10 : 50) +
+          " rose" +
+          (a % 15 ? "" : " · " + relics[26 + ((Math.abs(z) * 2 + (a === 30 ? 1 : 0)) % 4)]) +
+          "</div><small>" +
+          (a <= lv ? "Ritirato" : a * 500 + " XP") +
+          "</small></article>"
+        );
+      }).join(""),
+  ];
+}
+function cout8() {
+  return [
+    "Atelier",
+    '<div class="pass8"><small>COLLEZIONE NAPOLI</small><b>' +
+      balance() +
+      " rose</b></div>" +
+      looks8
+        .slice(0, 10)
+        .map(([name, cost, col], i) => {
+          const own = profile.relics?.includes(i + 13);
+          return (
+            '<div class="cout8" style="--shine:' +
+            col +
+            '"><img alt="" src="' +
+            sprite("front", relicSprite(i + 13)).toDataURL() +
+            '"><div>' +
+            name +
+            "<small>" +
+            (i < 5 ? "Felpa" : "Animata") +
+            "</small></div>" +
+            button(
+              own ? "relic" + (13 + i) : "atelier" + i,
+              own ? (profile.coat === 113 + i ? "Rimuovi" : "Indossa") : cost + " rose",
+            ) +
+            "</div>"
+          );
+        })
+        .join(""),
+  ];
+}
+function keepsake8() {
+  if (!profile.bloom) return "";
+  let dots = "";
+  for (let j = 0; j < 9; j++) {
+    const a = (j * Math.PI * 2) / 9;
+    dots +=
+      '<ellipse cx="70" cy="27" rx="11" ry="22" transform="rotate(' +
+      j * 40 +
+      ' 70 70)" fill="' +
+      (profile.bloom & (1 << j) ? "#ff597e" : "#493050") +
+      '"/>';
+  }
+  return (
+    '<div class="pass8"><svg width="114" height="114" viewBox="0 0 140 140">' +
+    dots +
+    '<path d="M37 84L61 59L72 69L83 57L104 84" fill="#ffce91"/></svg><small>' +
+    (profile.bloom === 511 ? "Segui la luce." : "Cambia strada. Prova a saltare, scivolare o scattare.") +
+    "</small></div>"
+  );
+}
+
 function album7() {
   let out = "";
   for (let i = 0; i < 8; i++) {
@@ -7236,7 +8537,7 @@ function worldArt7(t) {
     for (let i = 0; i < 48; i++)
       box((i * 97 + 483 - ((t * 6) % 480)) % 480, y + ((i * 73) % (ground - 60)), 3, 3, "#f9d6ff");
   }
-  if (id >= 17) {
+  if (id >= 17 && id < 47) {
     const col = worlds[id - 17][2];
     box(0, y, 480, ground, col + "16");
     if (id === 25) {
@@ -7740,6 +9041,28 @@ function flowHUD() {
     if (s.bossWin > 0) objective = bosses7[s.boss] + " superato!";
     if (s.respawn > 0) objective = "Protezione · " + Math.ceil(s.respawn) + " s";
   }
+  if (v8()) {
+    if (s.event >= 47 && time7() < 3)
+      objective = eventList[s.event][2] + " · " + ["I", "II", "III"][s.grade - 1];
+    if (s.huntAt) objective = "Nemesi · " + Math.ceil(s.huntAt - s.dist) + " m";
+    if (s.newFlow8 && !s.shown8) {
+      s.shown8 = s.t;
+    }
+    if (s.shown8 && s.t - s.shown8 < 1.6) objective = "Nuovo record Flow!";
+    if (s.fever > 0) objective = "Fever · " + Math.ceil(s.fever) + " s";
+    if (s.recovery > s.t && s.lost8) objective = "Recupera Flow · " + Math.ceil(s.recovery - s.t) + " s";
+    if (s.choices.length) objective = "Scegli · " + Math.ceil(s.until8 - s.t) + " s";
+    if (s.event >= 47 && time7() > 3 && [51, 62, 67, 71, 72].includes(s.event))
+      objective = s.bits + " / " + ([67, 72].includes(s.event) ? 5 : 3);
+    if (s.lane === 2.5) objective = "Cornicione ×2,5";
+    const passed = s.rivals?.findLast((v) => v.points >= (s.prev8 ?? scoreNow) && v.points < scoreNow);
+    if (passed) {
+      s.overtake = passed.name.slice(0, 16);
+      s.passedAt = s.t;
+    }
+    s.prev8 = scoreNow;
+    if (s.t - s.passedAt < 1.6 && s.event < 0) objective = "Superato " + s.overtake;
+  }
   const race = $("#race");
   if (race.textContent !== objective) race.textContent = objective;
 }
@@ -7759,6 +9082,8 @@ function endArt() {
     const im = sprite(win && kf > 5 ? "jump" : "front", outfit());
     g.save();
     g.translate(150, 78 - kf);
+    if (!win && profile.coat >= 118 && !reduce)
+      g.rotate(-Math.min(t, 1) * (0.35 + (profile.coat % 5) * 0.11));
     g.scale(1, win ? 1 : 1 - 0.24 * Math.max(0, Math.sin(t * 4)) * Math.max(0, 1 - t));
     g.imageSmoothingEnabled = false;
     g.drawImage(im, -26, -68, 52, 68);
@@ -7790,7 +9115,8 @@ function collectionPanel() {
   const entries = profile.events || [];
   return [
     "Ricordi",
-    album7() +
+    keepsake8() +
+      album7() +
       entries
         .map((i) => {
           const [title, , desc, color] = eventList[i];
@@ -7933,6 +9259,7 @@ function shopHTML() {
     " / " +
     catalogue.length +
     " posseduti</small></div>" +
+    button("showcase8", "Atelier · Napoli", "heroes") +
     '<div class="dailyshop">' +
     button("filter-sale", "Vetrina · −20%", "daily", filter === "sale" ? "active" : "") +
     button("sets", "Completi", "star") +
@@ -8107,22 +9434,22 @@ const engine = new Function(`
  ${body}
  function verify(run,keys,ticks,p){
  if(!Number.isSafeInteger(ticks)||ticks<1||!Array.isArray(keys)||keys.length>16*ticks||ticks>120*((Date.now()-run.time)/1000+2))throw Error();
- course=run.seed;daily=run.daily;lv=p.lv.slice();state='play';reset();s.v7=!!run.v7;s.match=!!run.duel;s.extreme=run.extreme;s.modern=!!run.modern;s.rematch=run.rematch;lv=run.levels.slice();planNight(false);let i=0;
+ course=run.seed;daily=run.daily;lv=p.lv.slice();state='play';reset();s.v7=!!run.v7;s.match=!!run.duel;s.extreme=run.extreme;s.modern=!!run.modern;s.rematch=run.rematch;lv=run.levels.slice();setup8(run.meta);planNight(false);const width=run.meta?16:8;let i=0;
  while(s.tick<ticks&&state==='play'){
  let moves=0;
- while(i<keys.length&&Number.isSafeInteger(keys[i])&&Math.floor(keys[i]/8)===s.tick){
- if(++moves>16||keys[i]%8>(s.v7?5:4))throw Error();
- command(keys[i++]%8)}
+ while(i<keys.length&&Number.isSafeInteger(keys[i])&&Math.floor(keys[i]/width)===s.tick){
+ if(++moves>16||keys[i]%width>(run.meta?14:s.v7?5:4)||keys[i]%width===6)throw Error();
+ command(keys[i++]%width)}
  update(1/120)
- if(state==='over'&&s.tick<ticks&&keys[i]===s.tick*8+6){
+ if(state==='over'&&s.tick<ticks&&keys[i]===s.tick*width+6){
  if(!canRise()||wallet(p)<200)throw Error();
  rise();state='play';i++;p.spent+=200;run.revived=true
  }
  }
  if(i!==keys.length||state!=='over'||s.tick!==ticks)throw Error();
- run.may=maggio||s.mayEver;completeRun(p,score(),run.date);return score()
+ run.distance=Math.floor(s.dist);run.flow=s.bestFlow;run.trace=s.trace;run.may=maggio||s.mayEver;completeRun(p,score(),run.date);return score()
  }
- return {purchase,fresh,rotate,monday,dateKey,verify}
+ return {purchase,fresh,rotate,monday,dateKey,verify,context8,season8,unlock8}
 `);
 const rules = engine(),
   db = new DatabaseSync(ROSE_DB || "rose.sqlite");
@@ -8131,6 +9458,8 @@ db.exec(`PRAGMA journal_mode=WAL;
  CREATE TABLE IF NOT EXISTS run_parts(nonce TEXT,part INTEGER,moves TEXT,PRIMARY KEY(nonce,part));
  CREATE TABLE IF NOT EXISTS challenge_levels(code TEXT PRIMARY KEY,levels TEXT);
  CREATE TABLE IF NOT EXISTS players(id TEXT PRIMARY KEY,name TEXT,data TEXT);
+ CREATE TABLE IF NOT EXISTS results8(code TEXT PRIMARY KEY,day TEXT,season INTEGER,distance INTEGER,flow INTEGER,meta TEXT,trace TEXT);
+ CREATE INDEX IF NOT EXISTS cal8 ON results8(day,season);
  CREATE TABLE IF NOT EXISTS revivals(code TEXT PRIMARY KEY);
  CREATE TABLE IF NOT EXISTS may_scores(edition TEXT,id TEXT,points INTEGER,PRIMARY KEY(edition,id));
  CREATE TABLE IF NOT EXISTS scores(code TEXT PRIMARY KEY,id TEXT,points INTEGER,week TEXT,room TEXT,seed TEXT,at INTEGER);
@@ -8177,6 +9506,19 @@ function action(b) {
   p.league ??= p.record || 0;
   p.events ??= p.night ? [0] : [];
   rules.rotate(p, date);
+  const prior = new Date(date + "T12:00Z");
+  prior.setUTCDate(0);
+  const month = prior.toISOString().slice(0, 7);
+  if (b.op === "hello" && p.podiumMonth !== month) {
+    const rows = db
+      .prepare(
+        "SELECT id,MAX(points) AS peak FROM scores JOIN results8 USING(code) WHERE day LIKE ? GROUP BY id ORDER BY peak DESC,id LIMIT 3",
+      )
+      .all(month + "%");
+    const pos = rows.findIndex((o) => o.id === id);
+    if (pos >= 0) rules.unlock8(p, [31, 32, 33][pos]);
+    p.podiumMonth = month;
+  }
   const persist = () =>
     db.prepare("INSERT OR REPLACE INTO players VALUES(?,?,?)").run(id, name, JSON.stringify(p));
   const link = "https://t.me/" + BOT_NAME + (APP_NAME ? "/" + APP_NAME : "") + "?startapp=";
@@ -8204,8 +9546,19 @@ function action(b) {
         ? date
         : challenge
           ? duel.seed
-          : (b.edition === 70 ? "r70-" : b.edition === 62 ? "r62-" : "") + random();
-    const v7 = rematch ? !!p.replay.v7 : challenge ? seed.startsWith("r70-") : b.edition === 70;
+          : (b.edition === 80 ? "r80-" : b.edition === 70 ? "r70-" : b.edition === 62 ? "r62-" : "") +
+            random();
+    const race8 = challenge ? db.prepare("SELECT meta,trace FROM results8 WHERE code=?").get(start) : null;
+    const meta = rematch
+      ? p.replay.meta
+      : challenge
+        ? race8?.meta
+          ? JSON.parse(race8.meta)
+          : null
+        : b.edition === 80
+          ? rules.context8(p)
+          : null;
+    const v7 = !!meta || (rematch ? !!p.replay.v7 : challenge ? seed.startsWith("r70-") : b.edition === 70);
     const modern =
       v7 || (rematch ? !!p.replay.modern : challenge ? seed.startsWith("r62-") : b.edition === 62);
     const original = challenge
@@ -8214,6 +9567,7 @@ function action(b) {
     const levels = rematch ? p.replay.levels : original ? JSON.parse(original.levels) : p.lv.slice();
     const run = {
       modern,
+      meta,
       v7,
       rematch,
       levels,
@@ -8233,7 +9587,7 @@ function action(b) {
       )
       .all(id, p.league)
       .sort((a, b) => a.points - b.points);
-    return { nonce: run.nonce, seed, date, p, rivals, levels, modern, v7 };
+    return { nonce: run.nonce, seed, date, p, rivals, levels, modern, v7, meta, trace: race8?.trace };
   }
   if (b.op === "finish" || b.op === "part") {
     if (typeof b.nonce !== "string") throw Error();
@@ -8298,6 +9652,16 @@ function action(b) {
         db.exec("COMMIT");
         return { p, code: "" };
       }
+      if (!run.daily && !run.extreme)
+        db.prepare("INSERT INTO results8 VALUES(?,?,?,?,?,?,?)").run(
+          code,
+          run.date,
+          rules.season8(run.date),
+          run.distance,
+          run.flow,
+          JSON.stringify(run.meta || null),
+          run.may ? "" : run.trace,
+        );
       if (run.revived) db.prepare("INSERT INTO revivals VALUES(?)").run(code);
       if (run.may)
         db.prepare(
@@ -8333,26 +9697,24 @@ function action(b) {
   }
   if (b.op === "rank") {
     if (["group", "groupweek"].includes(b.tab) && !room) return { rows: [] };
-    const where =
-      b.tab === "groupweek"
-        ? "WHERE room=? AND week=?"
-        : b.tab === "group"
-          ? "WHERE room=?"
-          : b.tab === "week"
-            ? "WHERE week=?"
-            : "";
-    const args =
-      b.tab === "groupweek"
-        ? [room, rules.monday(date)]
-        : b.tab === "group"
-          ? [room]
-          : b.tab === "week"
-            ? [rules.monday(date)]
-            : [];
+    const options = new Map([
+      ["groupweek", ["room=? AND week=?", room, rules.monday(date)]],
+      ["group", ["room=?", room]],
+      ["week", ["week=?", rules.monday(date)]],
+      ["day", ["day=?", date]],
+      ["month", ["day LIKE ?", date.slice(0, 7) + "%"]],
+      ["season", ["season=?", rules.season8(date)]],
+      ["distance", ["distance IS NOT NULL"]],
+      ["flow", ["flow IS NOT NULL"]],
+    ]);
+    const [filter, ...args] = options.get(b.tab) || ["1"];
+    const metric = b.tab === "distance" ? "distance" : b.tab === "flow" ? "flow" : "points";
     const rows = db
       .prepare(
-        "SELECT name,MAX(points) AS points,id=? AS me,code IN (SELECT code FROM revivals) AS revived FROM scores JOIN players USING(id) " +
-          where +
+        "SELECT name,MAX(" +
+          metric +
+          ") AS points,id=? AS me,code IN (SELECT code FROM revivals) AS revived,json_extract(data,'$.record') AS best,json_extract(data,'$.far') AS meters,json_extract(data,'$.highFlow') AS flow,json_extract(data,'$.runs') AS runs,json_extract(data,'$.prestige') AS prestige,json_extract(data,'$.coat') AS coat,json_array_length(json_extract(data,'$.trophies')) AS trophies FROM scores JOIN players USING(id) LEFT JOIN results8 USING(code) WHERE " +
+          filter +
           " GROUP BY id ORDER BY points DESC,id LIMIT 50",
       )
       .all(id, ...args);
