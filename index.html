@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-LA CORSA DELLE ROSE   /   6.1 · Napoli Arcade
+LA CORSA DELLE ROSE   /   7.0 · Napoli Arcade
 Uso locale
 Apri il file nel browser. Il profilo locale resta separato da quello online.
 Per conservare i dati locali usa lo stesso browser e la stessa origine.
@@ -502,7 +502,7 @@ aside{scroll-padding-bottom:72px}
 .dailyshop{display:grid;grid-template-columns:1.15fr 1fr;gap:8px}
 .dailyshop button{font-size:14px;padding:4px;gap:5px}
 .dailyshop button:first-child{background:linear-gradient(130deg,#ac365f,#63304e)}
-#category{font:inherit;font-size:13px;border:1px solid #64577b;background:#241b3e;color:#ffe8ce;padding:9px 5px;border-radius:10px;min-width:0;flex:1}
+#category,#rare62{font:inherit;font-size:13px;border:1px solid #64577b;background:#241b3e;color:#ffe8ce;padding:9px 5px;border-radius:10px;min-width:0;flex:1}
 .products .object{position:static;width:54px;height:64px;fill:none;color:var(--item);filter:drop-shadow(0 0 8px var(--item))}
 .products button{min-width:0;padding:9px 5px;font-size:13px}
 .products small s{color:#b4a4b9}
@@ -514,6 +514,28 @@ aside{scroll-padding-bottom:72px}
 .prizes,.nightShop{padding:10px 12px;border:1px solid #ffc47548;background:linear-gradient(115deg,#54304888,#352148aa);border-radius:14px;color:#ffda8b;font-size:13px}
 .prizes small,.nightShop small{display:block;color:#ecdffa;line-height:1.55;font-size:11px}
 .nightShop{display:flex;align-items:center;text-align:left;gap:10px}.nightShop img{image-rendering:pixelated}.nightShop button{margin-left:auto;width:auto;min-width:94px;padding:8px;color:#ffe08b}.nightShop small{max-width:100px}
+.chrono,.course{background:linear-gradient(130deg,#40295e,#21183e);border:1px solid #e8adff38;border-radius:16px;padding:14px}
+.chrono b{display:block;color:#ffcd70;font-size:22px;margin:6px}.chrono progress{margin-top:9px}
+.course{display:flex;align-items:center;text-align:left;gap:10px;height:auto;min-height:68px;flex-shrink:0;width:100%;font-size:14px}.course span{color:#ff92aa}.course b{margin-left:auto;color:#ffd483;font-size:12px;text-align:right}.course small{display:block;font-size:11px;line-height:1.55}.course div{flex:1}
+.chart62{height:94px;display:flex;align-items:flex-end;justify-content:center;gap:5px;margin:14px 0 2px}.chart62 button{width:10%;max-width:38px;min-height:7px;min-width:0;padding:0;border:0;border-radius:5px 5px 2px 2px}
+#search62{display:block;box-sizing:border-box;width:100%;min-height:42px;font:inherit;font-size:16px;background:#1a102f;border:1px solid #dbb4fe52;border-radius:12px;color:#fff;padding:6px 12px}
+#search62::placeholder{color:#cbbfe0}
+#sheet .more62{display:flex;gap:6px;flex-wrap:wrap}#sheet .more62 button{font-size:11px;flex:1 1 27%;height:auto;min-height:38px;padding:6px 3px}
+.chrono strong{display:block;font-size:clamp(28px,9cqw,42px);margin:10px auto;line-height:1.2;overflow-wrap:anywhere}
+.chrono small{display:block}.course b small{white-space:nowrap}
+#rare62{color-scheme:dark}#sheet #rare62,#sheet #category{min-height:40px}
+@container(max-width:355px){.course{padding:10px 8px;gap:7px}.course small{font-size:10px}.course span{font-size:11px}}
+#revival{position:absolute;inset:0;z-index:300;background:linear-gradient(#130e25ad,#140d22ed);place-items:center;padding:18px;text-align:center;color:#fff4ea}
+#revival:not([hidden]){display:grid}
+#revival .panel7{width:min(330px,100%);background:linear-gradient(150deg,#40203c,#18122a 72%);box-shadow:0 20px 70px #08051899;border:1px solid #ffc7cb36;border-radius:26px;padding:24px 18px}
+#revival strong{display:block;font-size:23px;margin:17px auto 8px}
+#revival button{width:100%;margin-top:12px;min-height:48px;border-radius:16px;background:#ff4771;color:white;font-size:16px;font-weight:800}
+#revival button:last-child{background:#ffffff0b;font-size:14px}
+#petalo{margin:auto;display:grid;place-items:center;border-radius:50%;width:92px;height:92px;background:conic-gradient(#ff6687 var(--left,100%),#ffffff14 0)}
+#petalo span{display:grid;place-items:center;border-radius:50%;width:84px;height:84px;background:#23172d;font-size:18px;padding:7px}
+#petalo img{width:36px;image-rendering:pixelated;animation:bloom 1s infinite alternate}
+@keyframes bloom{to{transform:scale(1.13);filter:drop-shadow(0 0 7px #ff445a)}}
+@media(prefers-reduced-motion:reduce){#petalo img{animation:none}} @media(max-height:440px){#revival .panel7{padding:10px}#petalo{display:none}#revival strong{margin:0}}main.quiet7 :is(header,#status,#flow,#pad,#extraHud){opacity:0}
 </style><!--Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -610,7 +632,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
   </head>
   <body>
-    <main><div id="intro"><b>FAN CLUB LIBERATO</b></div><div id="wait" hidden>Caricamento…</div><div id="toast" role="status" hidden></div>
+    <main><div id="intro"><b>FAN CLUB LIBERATO</b></div><div id="revival" role="dialog" aria-modal="true" aria-label="Seconda chance" hidden><div class="panel7"><div id="petalo"><span><img alt=""><b></b></span></div><strong>Seconda chance</strong><small id="credit7"></small><button id="rise7">Rinasci · 200 rose</button><button id="end7">Termina la corsa</button></div></div><div id="wait" hidden>Caricamento…</div><div id="toast" role="status" hidden></div>
       <canvas id="c" width="480" height="800" aria-label="La corsa delle rose"></canvas>
       <header></header>
       <nav aria-label="La corsa delle rose"></nav>
@@ -649,7 +671,866 @@ record = load("rose-record", 0);
 lv = load("rose-missioni", lv);
 /*CORE*/
 let maggio = false;
-const relics = ["Leggenda", "Vetro di mare", "Vento viola", "Fuoco blu", "Crepuscolo", "Corallo", "Sale"];
+const worlds = [
+  ["Napoli sottosopra", "Corri sul soffitto. Salta verso il basso.", "#baa6ff"],
+  ["L’ultimo treno", "Raggiungi il convoglio e salta sul tetto.", "#ffaf55"],
+  ["La nebbia", "Segui le sagome e le frecce.", "#dccbff"],
+  ["Il doppio", "Scatta per staccare la tua ombra.", "#ec829b"],
+  ["Pioggia d’oro", "Prendi i gettoni prima che tocchino terra.", "#ffcb49"],
+  ["Il vento del golfo", "Segui le raffiche e regola i salti.", "#6ceadb"],
+  ["La notte bianca", "Le luci della festa indicano le rose.", "#ffdf95"],
+  ["Il mercato", "Salta le cassette e raccogli i premi.", "#ff9061"],
+  ["L’incubo", "Segui i segnali rossi nel buio.", "#ff3e64"],
+  ["Tempo al contrario", "Le rose e i carrelli risalgono la strada.", "#98eaee"],
+  ["La rosa di cristallo", "Proteggila per 100 metri.", "#a8fff5"],
+  ["Il ponte infinito", "Resta sulle pedane sospese sopra il golfo.", "#7bd9ff"],
+  ["La città sommersa", "Tocca per nuotare verso la superficie.", "#35ccff"],
+  ["La corsa dei mille", "Segui i corridori sui due livelli.", "#ceaffe"],
+  ["Il treno fantasma", "Sali sul vagone per entrare nel passaggio.", "#a2ffd9"],
+  ["Il fiore proibito", "Tocca il fiore viola se accetti la sfida.", "#e293ff"],
+  ["Mezzanotte", "Dodici rintocchi, dodici ostacoli.", "#ffd69b"],
+  ["Senza gravità", "Tieni premuto per salire, rilascia per scendere.", "#b4b1fb"],
+  ["La stanza delle rose", "Raccogli più rose possibile in 15 secondi.", "#ff94c2"],
+  ["L’ultima rosa", "Completa il sentiero e prendi la rosa in cima.", "#ff4e77"],
+  ["13:13", "Segui le lancette attraverso i varchi.", "#dca2ff"],
+  ["Il re di Napoli", "Insegui la corona per 150 metri. Usa lo scatto.", "#ffe489"],
+  ["La rosa bianca", "Raggiungi il fiore bianco.", "#ffffef"],
+  ["Nessuno", "Per un attimo, tutta la città è tua.", "#a1a0bd"],
+  ["Il cielo rosso", "Scappa dalla nube con lo scatto.", "#ff7445"],
+  ["Il portale", "Attraversa otto quartieri in pochi secondi.", "#a3bbff"],
+  ["Il silenzio", "Affidati alla strada.", "#dfddee"],
+  ["L’uomo senza volto", "Supera il rivale che imita le tue mosse.", "#dc9fff"],
+  ["La corsa perfetta", "Supera venti ostacoli senza subire danni.", "#7cece4"],
+  ["9 MAGGIO · Eclissi rossa", "Corri sotto il sole rosso. Punti tripli.", "#ff3159"],
+];
+const groups7 = [
+  [1, 4, 8, 9, 13, 15, 19, 21, 22, 23, 24],
+  [2, 3, 7, 10, 11, 12, 16, 17, 18, 20, 25, 26, 27, 28, 30],
+  [5, 6, 14, 29, 31, 32, 33, 34, 35],
+  [36, 37, 38, 39, 40, 41, 42, 43, 44, 45],
+];
+const bosses7 = [
+  "Pulcinella",
+  "Guardiano del porto",
+  "Re dei vicoli",
+  "L’ombra",
+  "Gigante del Vesuvio",
+  "Sirena del golfo",
+  "Collezionista",
+  "Guardiano del tempo",
+  "Senza nome",
+  "Guardiano delle rose",
+];
+const powers7 = [
+  "Rosa magnetica",
+  "Clessidra",
+  "Specchio",
+  "Mantello",
+  "Molla",
+  "Fulmine",
+  "Cuore",
+  "Corona",
+  "Chiave",
+  "Arcobaleno",
+];
+const signs7 = ["M", "⌛", "×2", "◈", "↑", "ϟ", "♥", "♛", "⚿", "✦"];
+const hue7 = [
+  "#fc86ab",
+  "#98ffff",
+  "#fbe273",
+  "#b499fa",
+  "#7effac",
+  "#ffe039",
+  "#ff527b",
+  "#ffb441",
+  "#ffe688",
+  "#ba9bff",
+];
+const running7 = () => s.v7 && s.trial < 0 && !s.gym;
+const special7 = () => running7() && !daily && !s.extreme;
+const is7 = (id) => running7() && s.event === id;
+const time7 = () => s.t - s.eventStart;
+const guardian7 = () => running7() && s.bossEnd > 0 && s.dist >= s.bossAt - 4;
+const relicSprite = (i) => (i < 7 ? 19 + i : JK.length - 6 + i - 7);
+function rollWorld(level) {
+  const rnd = seeded(-1770 - level),
+    p = rnd() * 100;
+  let pool;
+  if (!level) {
+    if (p >= 62) return -1;
+    if (p < 15) return p < 0.5 ? 46 : 0;
+    pool = groups7[p < 37 ? 0 : p < 51 ? 1 : p < 59 ? 2 : 3];
+  } else {
+    if (p >= [0, 20, 30, 40, 100][level]) return -1;
+    pool = groups7.slice(level === 4 ? 1 : 0).flat();
+  }
+  const choices = pool.filter((n) => !s.visited.includes(n) && !s.queued.includes(n));
+  return choices[Math.floor(rnd() * choices.length)] ?? -1;
+}
+function newWorld(id) {
+  s.event = id;
+  s.eventStart = s.t;
+  s.worldMeter = s.dist;
+  s.encounterEnd = 0;
+  s.eventLimit = id === 35 ? 15 : 16;
+  s.visited.push(id);
+  s.eventSafe = true;
+  s.distanceLead = id === 20 || id === 41 ? 58 : 0;
+  s.goalRose = s.rose;
+  s.worldHits = 0;
+  s.eventStep = 0;
+  s.lead = 0;
+  s.raceDone = false;
+  if (id === 0 || id === 46) {
+    s.mayRate = id === 46 ? 3 : 2;
+    s.mayEver = true;
+    s.beforePoints = baseScore();
+    s.beforeRoses = s.rose;
+    s.eventLimit = 24;
+    s.mayAt = s.dist;
+  }
+  if ([18, 24, 28, 30, 31, 33, 36, 37, 45].includes(id)) s.specialRoute = id;
+  if (id === 27 || id === 38) s.eventLimit = 45;
+  if (id === 39 || id === 32)
+    s.things.push({ type: "token7", item: id === 39 ? "white" : "forbidden", x: 460, y: G - 103, w: 0 });
+  if (id === 46) s.awards.push(7);
+  if ([17, 29, 34].includes(id)) s.safe = Math.max(s.safe, 0.85);
+  s.rivalEcho = [];
+}
+function exitWorld() {
+  const id = s.event;
+  if (maggio) {
+    s.mayBonus = (s.mayRate - 1) * (baseScore() - s.beforePoints);
+    s.mayRoses = s.rose - s.beforeRoses;
+    maggio = false;
+  }
+  if (id === 27 && s.eventSafe && s.dist - s.worldMeter >= 99.99) {
+    s.loot += 30;
+    say("Cristallo intatto · +30 rose");
+  }
+  if ([20, 38, 41, 44].includes(id)) {
+    const win = s.distanceLead > (id === 38 || id === 44 ? 0 : 1);
+    if (win) {
+      s.loot += 20;
+      say("In fuga +" + addPoints(200));
+    } else say("Inseguimento concluso");
+  }
+  if (id === 35) {
+    const chest = Math.floor((s.rose - s.goalRose) / 4);
+    s.loot += chest;
+    say("Stanza completata · +" + chest + " rose");
+  }
+  if (id === 45 && s.eventSafe && s.worldHits >= 20) {
+    s.awards.push(10);
+    say("Percorso perfetto!");
+  }
+  if ([17, 29, 34, 28].includes(id)) s.safe = Math.max(s.safe, 0.75);
+  s.event = -1;
+  s.specialRoute = 0;
+  s.hazardNext = false;
+  s.setPiece = 0;
+  s.intermission = s.t + 8;
+  s.things = s.things.filter((o) => !o.transient);
+  s.transition = 1;
+}
+function progress7(dt, move) {
+  if (!running7()) return;
+  for (let j = 0; j < 10; j++) s.powers[j] = Math.max(0, s.powers[j] - dt);
+  for (const key of [
+    "vertical",
+    "slowNear",
+    "respawn",
+    "x4",
+    "transform",
+    "wallRun",
+    "zip",
+    "recordGlow",
+    "bossWin",
+    "skyway",
+    "surge",
+    "mirrorScene",
+    "boon",
+    "mist",
+    "highJump",
+    "echo",
+    "slopeTime",
+  ])
+    if (s[key] > 0) s[key] -= dt;
+  if (s.dist >= s.noPowerAt + 500) {
+    s.noPowerAt = s.dist;
+    say("A mani nude +" + addPoints(225));
+  }
+  if (s.dist >= 5000 && !s.beyond) {
+    s.beyond = true;
+    s.transition = 1;
+    say("L’altra Napoli");
+  }
+  if (!s.finale && s.beyond && s.letters >= 8 && s.bosses >= 9 && s.bestFlow >= 50) {
+    s.finale = true;
+    s.awards.push(12);
+    s.mirrorScene = 6;
+    s.safe = 6;
+    say("Oltre l’orizzonte");
+  }
+  if (s.quest && s.dist >= s.quest.by) {
+    s.quest = null;
+  }
+  if (s.quest && s[s.quest.k] >= s.quest.target) {
+    s.loot += 10;
+    say("Missione lampo · +10 rose");
+    s.quest = null;
+  }
+  if (!s.quest && s.dist >= s.questAt && !guardian7()) {
+    const [k, n, label] = [
+      ["rose", 8, "rose"],
+      ["perfect", 3, "perfette"],
+      ["rings", 1, "anello"],
+      ["springs", 4, "salti"],
+    ][Math.floor(seeded(-s.questAt)() * 4)];
+    s.quest = { k, label, target: s[k] + n, by: s.dist + 130 };
+    s.questAt += 320;
+  }
+  if (s.cargo && s.dist - s.cargo >= 100) {
+    s.loot += 20;
+    s.cargo = 0;
+    say("Consegna · +20 rose");
+  }
+  if (s.dist >= s.terrace) {
+    s.slopeTime = 5;
+    s.terrace += 275;
+  }
+  if (special7()) {
+    while (s.stage < 4 && s.dist >= [500, 1000, 2000, 5000][s.stage]) {
+      const next = rollWorld(++s.stage);
+      if (next >= 0) s.queued.push(next);
+    }
+    if (
+      s.event < 0 &&
+      s.queued.length &&
+      s.t >= s.intermission &&
+      !s.bossEnd &&
+      !s.tunnel &&
+      s.nextBoss - s.dist > 320 &&
+      s.mirrorScene <= 0
+    ) {
+      s.hidden = s.queued.shift();
+      activate();
+    }
+    if (s.event >= 0) {
+      const t = time7(),
+        meters = s.dist - s.worldMeter,
+        id = s.event;
+      if ([20, 38, 41, 44].includes(id)) {
+        s.distanceLead += move - s.speed * dt * ([38, 44].includes(id) ? 1.045 : 1.021);
+        s.distanceLead = Math.min(250, s.distanceLead);
+        if (id === 44 && s.tick % 8 === 0) {
+          s.rivalEcho.push(s.y);
+          if (s.rivalEcho.length > 9) s.rivalEcho.shift();
+        }
+        if ([20, 41].includes(id) && s.distanceLead < 0) {
+          s.distanceLead = 0;
+          s.combo = 0;
+          safeMark();
+        }
+      }
+      if (id === 21 && s.tick % 48 === 0)
+        s.things.push({
+          type: "token7",
+          item: "coin",
+          x: 315 + seeded(s.tick)() * 150,
+          y: G - 240,
+          vy: 184,
+          w: 0,
+          rain: true,
+          transient: true,
+        });
+      if (id === 35 && s.tick % 12 === 0)
+        s.things.push({
+          type: "rosa",
+          x: 510,
+          y: G - 37 - 98 * (1 + Math.sin(s.t * 6)) * 0.5,
+          w: 0,
+          transient: true,
+        });
+      if (id === 23 && s.tick % 60 === 0)
+        s.things.push({ type: "rosa", x: 500, y: G - 65, w: 0, hot: true, transient: true });
+      if (id === 26 && s.tick % 120 === 0)
+        s.things.push({ type: "rosa", reverse: true, x: 0, y: G - 55, w: 0, transient: true });
+      if (id === 42) s.transition = (t % 1.85) / 1.85;
+      if (
+        id === 27
+          ? meters >= 100
+          : id === 38
+            ? meters >= 150
+            : s.encounterEnd
+              ? s.dist >= s.encounterEnd
+              : t >= s.eventLimit && !s.specialRoute
+      )
+        exitWorld();
+    }
+  }
+  if (guardian7() && s.boss === 3) {
+    s.shadowGap = Math.min(116, s.shadowGap + move - s.speed * 1.028 * dt);
+    if (s.shadowGap < 15) {
+      s.shadowGap = 77;
+      if (s.rush <= 0 && s.safe <= 0) {
+        loseFlow();
+        safeMark();
+        say("L’ombra ti ha raggiunto");
+      }
+    }
+  }
+  if (s.powers[5] > 0) s.cool = 0;
+  if (s.skyway > 0 && s.tick % 23 === 0)
+    s.things.push({ type: "rosa", x: 508, y: G - 152, w: 0, rare: true });
+  for (const o of s.things) {
+    if (o.gone) continue;
+    if (o.reverse) {
+      o.x += move * 1.72;
+      if (o.x > 525) o.gone = true;
+    }
+    if (o.mobile && s.powers[1] > 0 && o.x < 500) o.x += move * 0.2;
+    if (o.type === "guardian" && o.n && o.x < PX + 400 && !o.shown) {
+      o.shown = true;
+      say(bosses7[s.boss]);
+    }
+    if (o.theft && o.x < PX + 85 && s.magnet <= 0) o.y -= 330 * dt;
+    if (o.bell && !o.rang && o.x < PX + s.speed * 0.55) {
+      o.rang = true;
+      tone(490, 0.25, "sine", 250, 0.06);
+      say(o.bell + " / 12");
+    }
+    if (o.temporal && s.powers[1] <= 0) o.x += Math.sin(tickTime(o)) * move * 0.19;
+    if (o.kind === "lift7") o.y = o.base + 32 * Math.sin(s.t * 2.7);
+    if (o.kind === "fruit7" || o.kind === "rock7")
+      o.y = G - Math.min(210, Math.max(0, o.x - PX - 105) ** 2 * 0.004);
+    if (o.kind === "car7") o.x -= move * 0.055;
+    if (o.kind === "ball7") o.y = G - 8 - 32 * Math.abs(Math.sin((o.x - PX) / 54));
+    if (o.kind === "window7") o.w = o.x - PX < 180 ? 42 : 16;
+    if (o.kind === "shutter7") o.y = G - 30 - Math.max(0, Math.min(70, (o.x - PX - 95) * 0.45));
+    if (o.kind === "water7") o.y = G - Math.max(0, Math.sin((o.x - PX) * 0.022) * 14);
+    if (o.kind === "rocket7") o.y = G - 37 - 8 * Math.sin(o.x * 0.025);
+    if (
+      o.type === "rope7" &&
+      o.x < PX + 8 &&
+      o.x + o.w > PX &&
+      s.jumps &&
+      s.y <= o.y + 32 &&
+      s.vy >= 0 &&
+      s.slide <= 0 &&
+      !o.used
+    ) {
+      o.used = true;
+      s.zip = (o.w / Math.max(230, s.speed)) * 0.74;
+      s.zipY = o.y;
+      say("Sul filo");
+    }
+    if (o.type === "wall" && !o.used && Math.abs(o.x - PX) < 40 && s.y < G - 42 && s.y > G - 142 && s.jumps)
+      s.wallRun = 0.19;
+    if (o.kind === "train" && o.specialTrain && o.x + o.w > PX && o.x < PX && s.deck === o && !o.claimed) {
+      o.claimed = true;
+      s.loot += 15;
+      say("Treno preso!");
+      if (o.ghostTrain) {
+        s.portal = s.t + 5;
+        s.safe = 5;
+        s.skyway = 5;
+      }
+    }
+    if (
+      !s.tunnel &&
+      o.type === "token7" &&
+      Math.abs(o.x - PX) < 29 &&
+      Math.abs(o.y - s.y + (s.slide > 0 ? 11 : 24)) < 40
+    ) {
+      o.gone = true;
+      claim7(o);
+    }
+    if (o.type === "door7" && !o.used && Math.abs(o.x - PX) < 19) {
+      o.used = true;
+      const top = s.y < G - 56;
+      const pick = top ? o.top : o.bottom;
+      if (pick === 0) {
+        s.loot += 12;
+        say("+12 rose");
+      }
+      if (pick === 1) say("Varco +" + addPoints(175));
+      if (pick === 2) {
+        s.shield = true;
+        say("Scudo");
+      }
+      if (pick === 3) {
+        s.safe = 5;
+        s.portal = s.t + 5;
+        s.skyway = 5;
+        say("Varco segreto");
+      }
+    }
+    if (
+      s.powers[0] > 0 &&
+      ["scudo", "magnete", "double", "grace", "wings", "power7"].includes(o.type) &&
+      Math.hypot(o.x - PX, o.y - s.y) < 190
+    ) {
+      o.x += (PX - o.x) * 0.18;
+      o.y += (s.y - 25 - o.y) * 0.18;
+    }
+    if (!s.tunnel && o.type === "power7" && Math.hypot(o.x - PX, o.y - s.y + 23) < 35) {
+      o.gone = true;
+      grant7(o.id);
+    }
+  }
+}
+function tickTime(o) {
+  return s.t * 3 + o.base * 0.01;
+}
+function safeMark() {
+  s.eventSafe = false;
+  s.cleanBoss = 0;
+  s.bossHurt = true;
+  s.cargo = 0;
+}
+function grant7(id) {
+  s.noPowerAt = s.dist;
+  if (id === 9) {
+    const start = Math.floor(seeded(-s.tick)() * 6);
+    for (let i = 0; i < 3; i++) grant7((start + i * 2) % 8);
+  } else if (id === 8) s.key = true;
+  else {
+    s.powers[id] = [9, 7, 8, 4, 8, 5, 999999, 10][id];
+    if (id === 0) s.magnet = 9;
+  }
+  say(powers7[id]);
+  burst(PX, s.y - 28, hue7[id], 10);
+}
+function claim7(o) {
+  const item = o.item;
+  if (item === "coin") {
+    s.loot += 2;
+    say("+2 rose");
+  }
+  if (item === "white") {
+    s.awards.push(8);
+    say("Perla sbloccata");
+  }
+  if (item === "last") {
+    s.awards.push(9);
+    say("L’ultima rosa");
+  }
+  if (item === "forbidden" || item === "curse") {
+    s.surge = 7;
+    s.curseType = item;
+    s.cursed = s.dist;
+    say("Resisti per 7 secondi");
+  }
+  if (item === "cargo") {
+    s.cargo = s.dist;
+    say("Proteggi la rosa");
+  }
+  if (item === "letter" && s.letters < 8) {
+    s.letters++;
+    say("LIBERATO".slice(0, s.letters));
+    if (s.letters === 8) {
+      s.loot += 60;
+      say("LIBERATO · +60 rose");
+    }
+  }
+  if (item === "piece") {
+    s.pieces |= 1 << o.id;
+    say("Frammento · " + ZONE[o.id]);
+  }
+  if (item === "stranger") {
+    s.strangers |= 1 << o.id;
+    say("Incontro · " + ZONE[o.id]);
+    s.loot += 4;
+  }
+  if (item === "lock" && s.key) {
+    s.key = false;
+    s.portal = s.t + 6;
+    s.safe = 6;
+    s.skyway = 6;
+    say("Porta aperta");
+  }
+  burst(PX, s.y - 32, "#ffd899", 10);
+}
+function canRise() {
+  return special7() && !s.rematch && !s.match && !s.revived && s.dist >= 150 && seeded(-77777)() < 0.3;
+}
+function rise() {
+  if (!canRise()) throw Error();
+  s.revived = true;
+  s.flow = Math.floor((s.fallenFlow ?? s.flow) / 2);
+  s.fallenFlow = null;
+  s.safe = 3;
+  s.respawn = 3;
+  s.triple = 0;
+  s.x4 = 0;
+  s.y = G;
+  s.vy = 0;
+  s.apex = G;
+  s.jumps = 0;
+  s.air = 0;
+  s.buf = 0;
+  s.slide = 0;
+  s.dash = 0;
+  s.boost = 1;
+  s.cool = 0;
+  s.deck = null;
+  s.lane = 1;
+  s.cause = "";
+  s.zip = 0;
+  s.tunnel = null;
+  s.holdSlide = false;
+  s.holding = false;
+  s.things = s.things
+    .filter((o) => !o.underground)
+    .filter((o) => o.type === "guardian" || o.x > PX + 320 || o.x + o.w < PX - 28);
+  s.next = Math.max(s.next, PX + 321);
+  burst(PX, G - 32, "#ff4479", 26);
+  say("Seconda chance");
+}
+function route7(a, speed, z, meters) {
+  const id = s.specialRoute;
+  s.specialRoute = 0;
+  const put = (type, dx, y, w, extra = {}) =>
+    s.things.push({ type, x: a + dx, y, base: y, w, district: z, ...extra });
+  const span = Math.max(266, speed * 0.95);
+  let len;
+  if ([18, 28, 30, 31, 36, 37].includes(id)) {
+    const rail = [18, 31].includes(id),
+      count = rail ? 4 : id === 28 ? 10 : 6;
+    const width = rail ? 226 : 151;
+    len = count * (width + 56);
+    for (let j = 0; j < count; j++) {
+      const dx = (width + 56) * j,
+        y = G - (rail ? 79 : 72 + (j % 3) * 32);
+      put("deck", dx, y, width, {
+        lane: 1.5,
+        fall: 0,
+        kind: rail ? "train" : id === 37 ? "lift7" : "sky7",
+        specialTrain: rail,
+        ghostTrain: id === 31,
+        express: rail,
+      });
+      if (id === 28 && j > 0) put("buca", dx - 55, G, 72);
+      if (id === 30) put("deck", dx + 36, y - 84, 114, { lane: 2, fall: 0, kind: "sky7" });
+      if (id === 37) put("gate", dx + 38, y, 34);
+      for (let i = 0; i < 4; i++) put("rosa", dx + 20 + 32 * i, y - 28, 0, { rare: true });
+      if (j % 2 === 1 && id !== 28) put("spine", dx + 22, G, 37);
+      if (id === 36 && j === count - 1) put("token7", dx + 60, y - 38, 0, { item: "last" });
+    }
+  } else {
+    const count = id === 33 ? 12 : id === 45 ? 20 : 5;
+    len = count * span;
+    for (let j = 0; j < count; j++) {
+      const high = j % 3 === 1;
+      put(high ? "trave" : "spine", j * span, high ? G - 30 : G, 40, {
+        kind: high ? "laundry" : id === 24 ? "fruit7" : "flame",
+        bell: id === 33 ? j + 1 : 0,
+        sequence: id === 45,
+        fragile: id === 24,
+      });
+      put("rosa", j * span + 20, G - (high ? 14 : 110), 0, { rare: true });
+      if (id === 24) put("token7", j * span + 135, G - 60, 0, { item: "coin" });
+    }
+  }
+  s.encounterEnd = meters + len / 35;
+  return len;
+}
+function decorate7(index, a, len, z, meters) {
+  if (!running7()) return;
+  const rnd = seeded(-410000 - s.n),
+    items = s.things.slice(index);
+  if (items.some((o) => o.boss || o.type === "guardian") || s.encounterEnd > s.dist) return;
+  const put = (type, dx, y, w, extra = {}) =>
+    s.things.push({ type, x: a + dx, y, base: y, w, district: z, ...extra });
+  if (items.some((o) => o.type === "fork")) {
+    put("rope7", 115, G - 156, 335);
+    for (let k = 0; k < 6; k++) put("rosa", 150 + 50 * k, G - 176, 0, { risk: true });
+    for (const o of items) if (o.lane && o.segment === 1 && o.lane === 1.5) o.kind = "awning7";
+    if (rnd() < 0.5) put("screen7", 524, G - 179, 35, { kind: "window7" });
+    if (s.n % 2) put("token7", 710, G - 205, 0, { item: "stranger", id: z });
+  } else if (meters > 40) {
+    for (const o of items) {
+      if (o.type === "trave" || o.type === "corvo") {
+        if (rnd() < 0.65) {
+          o.kind = rnd() < 0.5 ? "shutter7" : "rocket7";
+          o.mobile = true;
+          o.type = "trave";
+          o.base = G - 30;
+        }
+      }
+      if (o.type === "buca" && rnd() < 0.7) {
+        o.cracking = true;
+        o.maxW = o.w;
+        o.w *= 0.66;
+      }
+      if (o.type === "spine" && o.w < 70 && rnd() < 0.84) {
+        o.kind = ["fruit7", "ball7", "table7", "water7", "car7", "cart7"][Math.floor(rnd() * 6)];
+        o.mobile = true;
+        o.fragile = ["fruit7", "table7", "cart7"].includes(o.kind);
+        if (o.kind === "car7") {
+          o.w = 68;
+          o.y = G - 36;
+          o.base = o.y;
+          o.type = "deck";
+          o.lane = 1.5;
+          o.fall = 0;
+        }
+        if (o.kind === "cart7") put("spine", -55, G, 25, { kind: "fruit7", fragile: true });
+      }
+      if (o.type === "rosa" && o.y < G - 85 && rnd() < 0.45) o.risk = true;
+    }
+    if (s.n % 7 === 1) put("deck", 45, G - 92, 122, { lane: 1.5, kind: "lift7", fall: 0 });
+  }
+  if (is7(26) && s.n % 2 === 0)
+    put("decor", -430, G - 60, 46, { kind: "cart7", reverse: true, transient: true });
+  if (s.n % 5 === 1) put("power7", len + 92, G - 82, 0, { id: Math.floor(rnd() * 10) });
+  else if (s.key) put("token7", len + 88, G - 28, 0, { item: "lock" });
+  else if (s.n % 8 === 4 && s.letters < 8) put("token7", len + 119, G - 78, 0, { item: "letter" });
+  else if (s.n % 9 === 3) put("token7", len + 96, G - 117, 0, { item: "piece", id: z });
+  else if (s.n % 10 === 7) put("token7", len + 89, G - 95, 0, { item: "cargo" });
+  else if (s.n % 11 === 8) put("token7", len + 114, G - 129, 0, { item: "curse" });
+  else if (s.n % 13 === 10) {
+    const top = Math.floor(rnd() * 4);
+    put("door7", len + 110, G, 54, {
+      top,
+      bottom: (top + 1 + Math.floor(rnd() * 3)) % 4,
+      mystery: rnd() < 0.45,
+    });
+  }
+}
+function boss7(a, speed, meters) {
+  const n = s.nextBoss / 500,
+    b = (s.boss = (n - 1) % 10);
+  const count = 5 + Math.min(5, n),
+    gap = speed * Math.max(0.92, 1.14 - n * 0.018);
+  const first = a + Math.max(0, s.nextBoss - meters) * 35;
+  const order = [
+    "101001",
+    "001010",
+    "110010",
+    "010011",
+    "000100",
+    "101010",
+    "010100",
+    "100110",
+    "011001",
+    "11010010",
+  ][b];
+  s.bossHurt = false;
+  s.foe = 0;
+  s.shadowGap = 92;
+  s.things.push({ type: "guardian", x: first, w: gap * count, y: G, n, b });
+  for (let j = 0; j < count; j++) {
+    const v = b === 9 ? j % 9 : b,
+      high = order[j % order.length] === "1";
+    const y = high ? G - 30 : G,
+      x = first + gap * j + (v === 0 ? Math.sin(j * 2) * speed * 0.075 : 0);
+    const kind = (
+      high
+        ? ["mask7", "bolt", "shutter7", "laundry", "rocket7", "bolt", "bolt", "rocket7", "mask7"]
+        : ["mask7", "wave", "table7", "flame", "rock7", "wave", "fruit7", "flame", "ball7"]
+    )[v];
+    s.things.push({
+      type: high ? "trave" : "spine",
+      kind,
+      x,
+      y,
+      base: y,
+      w: high ? 43 : 48,
+      district: 0,
+      boss: true,
+      temporal: v === 7,
+      flavor: v,
+      mobile: v === 4 || v === 5,
+    });
+    s.things.push({ type: "rosa", x: x + 14, y: G - (high ? 14 : 105), w: 0, rare: true, theft: v === 6 });
+    if (v === 2) s.things.push({ type: "screen7", kind: "window7", x: x + 22, y: G - 164, w: 27 });
+    if (v === 6)
+      for (let k = 1; k <= 2; k++)
+        s.things.push({ type: "rosa", x: x + 14 + k * 32, y: G - 97, w: 0, theft: true });
+    if (v === 8)
+      s.things.push({
+        type: "deck",
+        kind: "sky7",
+        x: x + 32,
+        y: G - 156,
+        base: G - 156,
+        w: 104,
+        lane: 2,
+        fall: 0,
+      });
+  }
+  s.bossAt = s.nextBoss;
+  s.bossEnd = meters + (first - a + gap * count) / 35;
+  s.nextBoss += 500;
+  return first - a + gap * count;
+}
+
+const circuits = [
+  ["Via del sole", "Salta le spine", 100, "spine", 0, 250],
+  ["Sottopasso", "Scivola sotto le travi", 115, "trave", 1, 270],
+  ["Pietra lavica", "Supera i massi", 130, "lava", 2, 290],
+  ["Ponti sospesi", "Salta dal bordo", 145, "buca", 3, 300],
+  ["Costa d’argento", "Alterna salto e scivolata", 160, "pair", 4, 320],
+  ["Piazza del vento", "Abbassati sotto i corvi", 175, "corvo", 5, 340],
+  ["Le terrazze", "Scegli la tua altezza", 190, "fork", 6, 360],
+  ["Notte di pioggia", "Evita onde e travi", 205, "storm", 7, 380],
+  ["Ultimo traghetto", "Cambia ritmo tra buche e massi", 220, "stone", 0, 410],
+  ["Giro di Napoli", "Supera tutte le sequenze", 250, "mix", 2, 440],
+];
+function circuitSpawn() {
+  const [, , , pattern, z, speed] = circuits[s.trial],
+    a = s.next,
+    i = s.n++;
+  const seq = {
+    pair: ["spine", "trave"],
+    storm: ["trave", "spine", "spine"],
+    stone: ["lava", "buca", "spine"],
+    mix: ["trave", "lava", "buca", "corvo", "spine", "fork", "trave", "buca"],
+  };
+  const kind = seq[pattern]?.[i % seq[pattern].length] || pattern;
+  const y = G - (kind === "trave" ? 30 : kind === "corvo" ? 42 : 0);
+  let width = kind === "buca" ? 88 : kind === "fork" ? 950 : 44;
+  if (kind === "fork") fork(a, z);
+  else {
+    s.things.push({
+      type: kind,
+      x: a,
+      w: width,
+      y,
+      base: y,
+      district: z,
+      kind: pattern === "storm" && kind === "spine" ? "wave" : undefined,
+    });
+    for (let j = 0; j < 3; j++)
+      s.things.push({ type: "rosa", x: a + j * 26, y: G - (y < G ? 14 : 108), w: 0 });
+  }
+  const gap = width + speed * (1.15 - 0.022 * s.trial + (i % 3) * 0.06);
+  s.next += gap;
+  s.generated += gap;
+}
+const hoopTypes = [
+  ["Salto", "#ffcc72", 115],
+  ["Scivolata", "#63e5d4", 17],
+  ["Scatto", "#ff8ba6", 28],
+  ["Doppio salto", "#bfacff", 184],
+];
+function setHoop(a, len, index) {
+  if (
+    !s.modern ||
+    s.trial >= 0 ||
+    s.n % 3 !== 2 ||
+    s.things.slice(index).some((o) => o.boss || o.type === "fork" || o.type === "gate")
+  )
+    return;
+  const first = s.things[index];
+  if (
+    !first ||
+    !["trave", "corvo", "spine", "lava", "ghost", "special", "buca", "ponte"].includes(first.type)
+  )
+    return;
+  const high = first.type === "trave" || first.type === "corvo";
+  const k = high
+    ? 1
+    : s.n < 6
+      ? 0
+      : seeded(700000 + s.n)() < 0.34
+        ? 2
+        : seeded(400000 + s.n)() < 0.37
+          ? 3
+          : 0;
+  const x = k === 2 ? a + len + 104 : a + first.w * 0.5;
+  s.things.push({ type: "hoop", x, y: G - hoopTypes[k][2], w: 0, k, anchor: k === 2 ? null : first });
+}
+function hoopStep(o, tall) {
+  if (o.anchor && !o.anchor.gone) o.x = o.anchor.x + o.anchor.w * 0.5;
+  if (o.x < PX - 21) {
+    o.gone = true;
+    s.string = 0;
+    return;
+  }
+  if (Math.abs(o.x - PX) > 20) return;
+  const diff = Math.abs(s.y - tall / 2 - o.y);
+  if (diff > 52 || ![s.jumps > 0, s.slide > 0, s.dash > 0, s.jumps === 2][o.k]) return;
+  o.gone = true;
+  s.rings++;
+  s.string++;
+  s.maxString = Math.max(s.maxString, s.string);
+  const center = diff <= 12;
+  if (center) s.centers++;
+  if (s.string % 3 === 0) {
+    s.magnet = Math.max(s.magnet, 3);
+    s.cool = 0;
+  }
+  if (s.string % 5 === 0) s.charm = true;
+  if (s.string % 7 === 0) s.rose += 5;
+  const pts = addPoints((20 + 10 * o.k + (center ? 15 : 0)) * Math.min(s.string, 4));
+  burst(PX, o.y, hoopTypes[o.k][1], 12);
+  say(
+    (s.string % 7 === 0
+      ? "+5 rose"
+      : s.string % 5 === 0
+        ? "Salva Flow"
+        : s.string % 3 === 0
+          ? "Calamita e scatto"
+          : center
+            ? "Centro!"
+            : "Anello") +
+      " +" +
+      pts,
+  );
+}
+const extraWeeks = [
+  ["Attraversa 12 anelli", "rings", 12, 20],
+  ["Centra 5 anelli", "centers", 5, 25],
+  ["Raggiungi 3 volte i tetti", "roofVisits", 3, 15],
+  ["Esegui 8 scatti in aria", "airDash", 8, 15],
+  ["Scopri 3 passaggi sotterranei", "undergrounds", 3, 25],
+  ["Alterna 15 mosse perfette", "variedHits", 15, 30],
+  ["Supera 2 guardiani", "weeklyGuards", 2, 45],
+  ["Apri 6 forzieri", "weeklyBoxes", 6, 20],
+];
+function accumulate(p, run, laterWeek) {
+  const totals = {
+    rings: run.rings,
+    centers: run.centers,
+    roofVisits: run.roofVisits,
+    airDash: run.airDash,
+    undergrounds: run.undergrounds,
+    variedHits: run.variedHits,
+    weeklyGuards: run.bosses,
+    weeklyBoxes: run.chests,
+    springs: run.springs,
+    slides: run.slides,
+    dashes: run.dashes,
+    rebounds: run.rebounds,
+  };
+  for (const [key, n] of Object.entries(totals)) p[key] = (p[key] || 0) + n;
+  p.maxString = Math.max(p.maxString || 0, run.maxString);
+  if (!laterWeek)
+    for (const [, k, target, bonus] of extraWeeks) {
+      const before = p.weekly[k] || 0;
+      p.weekly[k] = before + totals[k];
+      if (before < target && p.weekly[k] >= target) p.rewards += bonus;
+    }
+}
+
+const relics = [
+  "Leggenda",
+  "Vetro di mare",
+  "Vento viola",
+  "Fuoco blu",
+  "Crepuscolo",
+  "Corallo",
+  "Sale",
+  "Eclissi",
+  "Perla",
+  "Ultima rosa",
+  "Perfezione",
+  "Infinito",
+  "Orizzonte",
+];
 function loseFlow() {
   if (!s.flow) return;
   if (s.charm) {
@@ -658,6 +1539,8 @@ function loseFlow() {
     return;
   }
   s.flow = 0;
+  s.x4 = 0;
+  s.transform = 0;
   s.triple = 0;
   s.previous = -1;
 }
@@ -718,6 +1601,12 @@ function specialStep(dt, move) {
   if (s.dist >= s.bossEnd && s.bossEnd > 0) {
     s.bossEnd = 0;
     s.bosses++;
+    if (running7()) {
+      s.bossWin = 1.2;
+      s.cleanBoss = s.bossHurt ? 0 : s.cleanBoss + 1;
+      s.loot += s.boss + 2;
+      addPoints(35 * s.boss);
+    }
     say("Guardiano superato +" + addPoints(250));
     s.loot += 8;
   }
@@ -879,6 +1768,12 @@ function enrich(index, a, z, len, pressure, meters) {
 function saveExtras(p) {
   p.fragments ??= [0, 0, 0];
   p.relics ??= [];
+  for (const id of s.awards) if (!p.relics.includes(id)) p.relics.push(id);
+  p.pieces = (p.pieces || 0) | s.pieces;
+  p.strangers = (p.strangers || 0) | s.strangers;
+  p.letters = Math.max(p.letters || 0, s.letters);
+  p.events ??= [];
+  for (const id of s.visited) if (!p.events.includes(id)) p.events.push(id);
   p.chests = (p.chests || 0) + s.chests;
   p.bosses = (p.bosses || 0) + s.bosses;
   p.rewards += s.loot;
@@ -922,15 +1817,16 @@ const eventList = [
   ["Stelle cadenti", 2, "Raccogli le stelle prima che svaniscano.", "#ffe398"],
   ["Senza nome", 1, "Supera lo sconosciuto usando lo scatto.", "#e7e2ff"],
 ];
+eventList.push(...worlds.map(([name, desc, col]) => [name, 0, desc, col]));
 const gates = [0, 5, 10, 15, 20, 30, 40, 50, 100],
   flowNames = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 const flowLevel = () => gates.filter((n) => s.flow >= n).length - 1;
-const flowFactor = () => (s.triple > 0 ? 3 : [1, 1, 1.25, 1.5, 1.5, 2, 2, 2, 2][flowLevel()]);
-const multiplier = () => flowFactor() * s.lane;
+const flowFactor = () => (s.x4 > 0 ? 4 : s.triple > 0 ? 3 : [1, 1, 1.25, 1.5, 1.5, 2, 2, 2, 2][flowLevel()]);
+const multiplier = () => flowFactor() * s.lane * (s.cleanBoss >= 3 ? 1.25 : 1);
 function addPoints(n) {
   const before = Math.floor(s.bonus);
   s.bonus += n * multiplier();
-  return (Math.floor(s.bonus) - before) * (maggio ? 2 : 1);
+  return (Math.floor(s.bonus) - before) * (maggio ? s.mayRate : 1);
 }
 function planNight(duel = false) {
   const roll = seeded(-9);
@@ -938,6 +1834,11 @@ function planNight(duel = false) {
   s.weather = Math.floor(seeded(-78)() * 4);
   s.palette = Math.floor(seeded(-12)() * 4);
   if (daily || duel || s.extreme) return;
+  if (s.v7) {
+    s.hidden = rollWorld(0);
+    if (s.hidden >= 0) s.nightTick = 480 + Math.floor(roll() * 601);
+    return;
+  }
   for (let i = 0; i < eventList.length; i++) {
     chance -= eventList[i][1];
     if (chance < 0) {
@@ -948,11 +1849,16 @@ function planNight(duel = false) {
   }
 }
 function activate() {
-  s.event = s.hidden;
-  s.eventStart = s.t;
-  s.beforePoints = baseScore();
-  s.beforeRoses = s.rose;
-  maggio = s.event === 0;
+  if (s.v7) {
+    newWorld(s.hidden);
+    maggio = s.hidden === 0 || s.hidden === 46;
+  } else {
+    s.event = s.hidden;
+    s.eventStart = s.t;
+    s.beforePoints = baseScore();
+    s.beforeRoses = s.rose;
+    maggio = s.event === 0;
+  }
   if (s.event === 6) s.things.push({ type: "rosa", black: true, x: 470, y: G - 61, w: 0 });
   if (s.event === 3) s.magnet = 13;
   if (s.event === 4 || s.event === 5) s.hazardNext = true;
@@ -961,7 +1867,19 @@ function activate() {
   burst(PX, s.y - 28, eventList[s.event][3], 16);
 }
 function command(key) {
-  if (key === 1) jump();
+  if (key === 5 && running7() && s.vertical <= 0) {
+    s.vertical = 5;
+    s.holding = false;
+    s.slide = 0;
+    s.motion = 5;
+    s.jumps = 1;
+    s.deck = null;
+    s.vy = -1040;
+    s.zip = 0;
+    s.lastMove = s.t;
+    s.tricks |= 4;
+    burst(PX, s.y, "#65e6fc", 10);
+  } else if (key === 1) jump();
   else if (key === 0) duck();
   else if (key === 2 && s.cool <= 0) {
     s.motion = 2;
@@ -969,12 +1887,16 @@ function command(key) {
       s.vy = Math.min(s.vy, 0);
       s.glide = 0.14;
     }
+    if (s.jumps) s.tricks |= 2;
+    s.dashes++;
+    if (s.jumps) s.airDash++;
     s.dash = 0.23;
     s.cool = 3.5;
     s.safe = Math.max(s.safe, 0.32);
     s.lastMove = s.t;
     burst(PX, s.y - 19, "#95fff4", 10);
   } else if (key === 4) s.holdSlide = false;
+  else if (key === 3 && is7(34)) s.holding = false;
   else if (key === 3 && s.holding && s.vy < 0) {
     s.vy *= 0.84 + 0.16 * Math.min(1, (s.t - s.pressed) / 0.23);
     s.holding = false;
@@ -990,16 +1912,30 @@ function perfect(o, ok) {
   const prev = flowLevel();
   s.flow++;
   s.perfect++;
+  if (running7()) {
+    if (s.flow === 150) s.transform = 14;
+    if (s.flow === 200) s.x4 = 10;
+    if (s.flow === 300) {
+      s.skyway = 12;
+      s.portal = s.t + 12;
+      s.safe = 12;
+    }
+    if (s.flow === 500) s.awards.push(11);
+    if (o.close) s.slowNear = 0.42;
+  }
   s.bestFlow = Math.max(s.bestFlow, s.flow);
   s.cool = Math.max(0, s.cool - 0.48);
   if (s.flow === 25 && !s.earned) {
     s.extraLife = true;
     s.earned = true;
   }
-  if (s.flow % 50 === 0) s.triple = 12;
+  if (s.flow % 50 === 0 && s.x4 <= 0) s.triple = 12;
   const varied = s.previous !== -1 && s.motion !== s.previous;
+  if (varied) s.variedHits++;
   s.previous = s.motion;
-  const bonus = addPoints(15 + (varied ? 10 : 0) + (o.close ? 12 : 0) + (s.flow % 5 === 0 ? 25 : 0));
+  const bonus = addPoints(
+    (s.powers[7] > 0 ? 2 : 1) * (15 + (varied ? 10 : 0) + (o.close ? 12 : 0) + (s.flow % 5 === 0 ? 25 : 0)),
+  );
   say(
     (s.flow === 100
       ? "Leggenda"
@@ -1040,6 +1976,7 @@ function fork(a, z) {
   for (const dx of [285, 681]) s.things.push({ type: "spine", x: a + dx, y: G, w: 45, district: z });
 }
 function trackStep(move, dt) {
+  progress7(dt, move);
   specialStep(dt, move);
   s.dash -= dt;
   s.cool -= dt;
@@ -1082,7 +2019,9 @@ function trackStep(move, dt) {
       s.jumps > 0
     ) {
       o.used = true;
+      s.wallRun = 0;
       s.vy = -820;
+      s.rebounds++;
       s.rebound = 0.28;
       s.jumps = 1;
       s.slide = 0;
@@ -1091,6 +2030,7 @@ function trackStep(move, dt) {
     }
     if (o.type === "fork" && !o.entered && o.x < PX + 12 && o.x > PX - 40 && s.slide > 0 && s.y === G) {
       o.entered = true;
+      s.undergrounds++;
       s.tunnel = o;
       s.things.push({
         type: "deck",
@@ -1152,21 +2092,22 @@ function completeRun(p, points, date) {
     p.rematchBest = Math.max(p.rematchBest || 0, points);
     return;
   }
-  if (!daily && !s.extreme) p.replay = { seed: course, levels: lv.slice(), points };
+  if (!daily && !s.extreme)
+    p.replay = { seed: course, levels: lv.slice(), points, modern: s.modern, v7: s.v7 };
 
   if (s.extreme) {
     p.extremeBest = Math.max(p.extremeBest || 0, points);
     const old = p.record;
     reward(p, s, points, date, false);
     p.record = old;
-  } else if (maggio) awardMay(p, s, points, date);
+  } else if (maggio || s.mayEver) awardMay(p, s, points, date);
   else reward(p, s, points, date, daily);
 }
 function awardMay(p, run, points, date) {
   reward(p, run, points, date, false);
   const ed = (p.night ??= { best: 0, roses: 0, runs: 0 });
   ed.best = Math.max(ed.best, points);
-  ed.roses += run.rose - run.beforeRoses;
+  ed.roses += run.mayEver && !maggio ? run.mayRoses : run.rose - run.beforeRoses;
   ed.runs++;
   if (ed.roses >= 9) p.mayHood = true;
 }
@@ -1201,6 +2142,10 @@ const collections = [
   ["Smeraldo", "#45e6a3", "#107078", "#ceffbe"],
   ["Stardust", "#cc96ff", "#64459c", "#fcd6ff"],
   ["Ghiaccio", "#c8ebf9", "#5679af", "#ffffff"],
+  ["Chiaia", "#fc91c6", "#932369", "#ffdeef"],
+  ["Tufo", "#eec98b", "#803727", "#fff4bc"],
+  ["Posillipo", "#4389f1", "#173877", "#92f4ff"],
+  ["Vicolo", "#b3eb55", "#365545", "#f4ffbf"],
 ];
 const kinds = ["coat", "shoes", "landing", "jumpFX", "frame", "victory", "defeat"];
 const labels = {
@@ -1229,10 +2174,28 @@ collections.forEach(([name, color], set) =>
     ]);
   }),
 );
-const isTrail = (i) => i < 3 || (i >= 9 && i < 12);
+const newTrails = [
+  ["Equalizzatore", "#60eab1"],
+  ["Marea", "#42ccff"],
+  ["Gradini", "#ff885f"],
+  ["Fari", "#ffda82"],
+  ["Binari", "#c9b8ff"],
+  ["Fiamme", "#ff6046"],
+  ["Tridente", "#9af5ff"],
+  ["Pioggia neon", "#70ff6a"],
+  ["Bolle", "#63b8ff"],
+  ["Scintille", "#fc96dc"],
+  ["Vela", "#f4e3bf"],
+  ["Ali di luce", "#fff7b2"],
+];
+newTrails.forEach(([name, col], j) =>
+  catalogue.push([name, 40 + j * 10, themes[Math.floor(j / 2)], col, "trail", j]),
+);
+const isTrail = (i) => i >= 82 || i < 3 || (i >= 9 && i < 12);
 const category = (i) => catalogue[i]?.[4] || (isTrail(i) ? "trail" : "coat");
 const slot = (i) => (i >= 12 ? i : !isTrail(i) && i >= 6 ? i + 1 : i);
-const garment = (i) => (i >= 12 ? 12 + catalogue[i][5] : i + 2);
+const setSprite = (n) => (n < 6 ? n + 12 : n + 20);
+const garment = (i) => (i >= 12 ? setSprite(catalogue[i][5]) : i + 2);
 function rotation(date) {
   const start = (Math.floor(Date.parse(date + "T12:00Z") / 86400000) * 5) % catalogue.length;
   return [start, (start + 17) % catalogue.length, (start + 34) % catalogue.length];
@@ -1336,12 +2299,25 @@ const trophies = [
   ["Fuoco vivo", "rush", 25, "Attiva 25 corse magiche"],
   ["Oltre le nuvole", "far", 1000, "Corri per 1 km senza cadere"],
   ["Veterano", "runs", 100, "Concludi 100 corse"],
+  ["Primo cerchio", "rings", 1, "Attraversa un anello"],
+  ["Bersaglio", "centers", 10, "Colpisci 10 anelli al centro"],
+  ["Sette su sette", "maxString", 7, "Prendi 7 anelli consecutivi"],
+  ["Sopra i vicoli", "roofVisits", 12, "Raggiungi i tetti 12 volte"],
+  ["A mezz’aria", "airDash", 25, "Scatta in aria 25 volte"],
+  ["Nel sottosuolo", "undergrounds", 8, "Trova 8 passaggi segreti"],
+  ["Imprevedibile", "variedHits", 40, "Alterna 40 mosse perfette"],
+  ["Oplà", "springs", 250, "Salta 250 volte"],
+  ["Sotto il filo", "slides", 100, "Scivola 100 volte"],
+  ["Saetta", "dashes", 60, "Scatta 60 volte"],
+  ["Di rimbalzo", "rebounds", 15, "Rimbalza 15 volte sulle pareti"],
+  ["Sfidante", "bosses", 5, "Supera 5 guardiani"],
 ];
 function reward(p, s, points, date, isDaily) {
   const later = p.tasks?.date > date,
     laterWeek = p.week > monday(date);
   if (!later) rotate(p, date);
   saveExtras(p);
+  accumulate(p, s, laterWeek);
   p.highFlow = Math.max(p.highFlow || 0, s.bestFlow);
   if (s.event >= 0) {
     p.events ??= [];
@@ -1386,16 +2362,49 @@ function reward(p, s, points, date, isDaily) {
       p.rewards += 10;
     }
   });
-  p.history.unshift([date, points, m, s.rose, xp, s.best, s.perfect, Math.floor(s.t), s.zone % 8]);
-  p.history.length = Math.min(8, p.history.length);
+  p.history.unshift([
+    date,
+    points,
+    m,
+    s.rose,
+    xp,
+    s.best,
+    s.perfect,
+    Math.floor(s.t),
+    s.zone % 8,
+    s.bestFlow,
+    s.rings,
+    maggio || s.mayEver ? "9 MAGGIO" : s.extreme ? "Estrema" : isDaily ? "Giornaliera" : "Classica",
+  ]);
+  p.history.length = Math.min(12, p.history.length);
 }
 function purchase(p, key, date) {
-  if (/^relic[0-6]$/.test(key)) return relicBuy(p, key);
+  const slots = [...kinds, "trail", "crown", "hero"];
+  if (/^savefit[12]$/.test(key)) {
+    p.fits ??= {};
+    p.fits[key.at(-1)] = Object.fromEntries(slots.map((k) => [k, p[k] ?? -1]));
+    return true;
+  }
+  if (/^wearfit[12]$/.test(key) && p.fits?.[key.at(-1)]) {
+    for (const k of slots) p[k] = p.fits[key.at(-1)][k];
+    return true;
+  }
+  if (key === "unwear") {
+    for (const k of slots) if (k !== "hero") p[k] = -1;
+    return true;
+  }
+  if (/^full[0-9]$/.test(key) && finishedSet(p, +key[4])) {
+    const n = +key[4];
+    kinds.forEach((k, j) => (p[k] = 12 + 7 * n + j));
+    p.crown = n;
+    return true;
+  }
+  if (/^relic(?:[0-9]|1[0-2])$/.test(key)) return relicBuy(p, key);
   if (key === "obsidian" && p.obsidian) {
     p.coat = p.coat === 10 ? -1 : 10;
     return true;
   }
-  if (key.startsWith("set") && /^set[0-5]$/.test(key) && finishedSet(p, +key[3])) {
+  if (key.startsWith("set") && /^set[0-9]$/.test(key) && finishedSet(p, +key[3])) {
     const n = +key[3];
     p.crown = p.crown === n ? -1 : n;
     return true;
@@ -1446,6 +2455,62 @@ function reset() {
   maggio = false;
   s = {
     cause: "",
+    modern: true,
+    v7: true,
+    match: false,
+    revived: false,
+    respawn: 0,
+    vertical: 0,
+    slowNear: 0,
+    wallRun: 0,
+    zip: 0,
+    skyway: 0,
+    transform: 0,
+    highJump: 0,
+    x4: 0,
+    streakLand: 0,
+    tricks: 0,
+    mayRate: 2,
+    mayBonus: 0,
+    mayEver: false,
+    mayRoses: 0,
+    intermission: 0,
+    visited: [],
+    stage: 0,
+    queued: [],
+    specialRoute: 0,
+    powers: Array(10).fill(0),
+    surge: 0,
+    letters: 0,
+    awards: [],
+    pieces: 0,
+    strangers: 0,
+    cargo: 0,
+    key: false,
+    terrace: 110,
+    slopeTime: 0,
+    cleanBoss: 0,
+    boss: -1,
+    bossWin: 0,
+    questAt: 170,
+    noPowerAt: 0,
+    recordGlow: 0,
+    mirrorScene: 0,
+    echo: 0,
+    worldHits: 0,
+    trial: -1,
+    rings: 0,
+    string: 0,
+    maxString: 0,
+    centers: 0,
+    roofVisits: 0,
+    airDash: 0,
+    undergrounds: 0,
+    variedHits: 0,
+    springs: 0,
+    slides: 0,
+    dashes: 0,
+    rebounds: 0,
     doubleTime: 0,
     wings: false,
     comboGrace: false,
@@ -1565,6 +2630,7 @@ function districtAt(m) {
   return s.offset + (m < 2000 ? i : i * 8 + Math.floor(seeded(81800 + i)() * 8));
 }
 function spawn() {
+  if (s.trial >= 0) return circuitSpawn();
   const R = seeded(s.n);
   const meters = Math.max(0, (s.generated - PX) / 35);
   const pressure = intensity(meters);
@@ -1581,7 +2647,9 @@ function spawn() {
   };
   let len = 40;
   if (meters >= s.nextBoss - 14) {
-    len = guardWave(a, speed, meters);
+    len = running7() ? boss7(a, speed, meters) : guardWave(a, speed, meters);
+  } else if (s.specialRoute > 0) {
+    len = route7(a, speed, district, meters);
   } else if (s.setPiece) {
     const event = s.setPiece;
     s.setPiece = 0;
@@ -1655,7 +2723,9 @@ function spawn() {
     row(6, 45, G - 128);
     if (R() < 0.5) add("rosa", 240, G - 161);
   }
+  setHoop(a, len, index);
   enrich(index, a, district, len, pressure, meters);
+  decorate7(index, a, len, district, meters);
   if (s.n % 11 === 0) s.things.push({ type: "rosa", x: a + 35, y: G - 182, gold: true, w: 0 });
   if (s.n % 4 === 0 || R() < 0.13)
     add(["scudo", "magnete", "wings", "double", "grace"][Math.floor(R() * 5)], len + 88, G - 46);
@@ -1690,6 +2760,12 @@ function jump() {
     ((s.deck && Math.abs(s.deck.x + s.deck.w - PX) < 20) ||
       s.things.some((o) => o.type === "buca" && Math.abs(o.x - PX) < 16));
   const charged = s.slide > 0 && s.y === G;
+  s.zip = 0;
+  s.wallRun = 0;
+  if (is7(29) || is7(34)) {
+    s.jumps = 0;
+    s.slide = 0;
+  }
   if (s.jumps === 0 && s.air > 0.12) s.jumps = 1;
   if (s.jumps >= 2) s.buf = 0.12;
   if (s.jumps < 2) {
@@ -1700,11 +2776,20 @@ function jump() {
     s.holdSlide = false;
     s.roll = 0;
     s.vy = s.jumps ? -710 : edge ? -930 : charged ? -902 : -840;
+    if (running7()) {
+      if (s.jumps) s.tricks |= 1;
+      if (s.highJump > 0) {
+        s.vy = -1060;
+        s.highJump = 0;
+      } else if (is7(29)) s.vy = -590;
+      else if (s.powers[4] > 0) s.vy *= 1.16;
+    }
     if (edge) {
       say("Stacco perfetto +" + addPoints(12));
       burst(PX, s.y, "#fce291", 9);
     }
     if (charged) s.glide = 0.21;
+    s.springs++;
     s.jumps++;
     s.lastMove = s.t;
     if (s.jumps === 2) s.leap = 0.28;
@@ -1716,10 +2801,14 @@ function jump() {
 function duck() {
   if (state !== "play" || paused) return jump();
   s.lastMove = s.t;
+  s.zip = 0;
+  s.wallRun = 0;
+  if (s.jumps) s.tricks |= 8;
   s.motion = 0;
   s.downAt = s.t;
   s.holdSlide = true;
   if (s.y < G) s.lastDrop = s.t;
+  if (s.slide <= 0) s.slides++;
   s.slide = s.weather === 1 || s.zone % 8 === 7 || activeEvent(13, 15) ? 0.84 : 0.65;
   burst(PX - 9, s.y - 4, "#ffe7c0", 7);
   audio();
@@ -1728,8 +2817,9 @@ function duck() {
 }
 const activeEvent = (id, duration) => s.event === id && s.t - s.eventStart < duration;
 const baseScore = () => Math.floor(s.weighted) + Math.floor(s.bonus);
-const score = () => (maggio ? 2 * baseScore() - s.beforePoints : baseScore());
+const score = () => baseScore() + (maggio ? (s.mayRate - 1) * (baseScore() - s.beforePoints) : s.mayBonus);
 function update(dt) {
+  s.fallenFlow = null;
   s.tick++;
   s.transition = Math.max(0, (s.transition || 0) - dt * 1.35);
   if (s.tick === s.nightTick) activate();
@@ -1758,13 +2848,35 @@ function update(dt) {
     tone(n, 0.14, "triangle", n, 0.07);
     if (s.beat % 2) tone(70, 0.08, "sine", 40, 0.12);
   }
-  s.speed = pace(s.dist);
+  s.speed = s.trial >= 0 ? circuits[s.trial][5] : pace(s.dist);
   const boost = s.dash > 0 ? 1.85 : s.rush > 0 ? 1.5 : 1;
   s.boost += (boost - s.boost) * Math.min(1, dt * (s.dash > 0 ? 42 : 16));
   const slowTime = activeEvent(10, 10)
     ? 1 - 0.24 * Math.min(1, (s.t - s.eventStart) * 3, (10 - s.t + s.eventStart) * 3)
     : 1;
-  const move = s.speed * s.boost * dt * slowTime * (s.glide > 0 ? 1.19 : 1);
+  const slope = s.slopeTime > 0 ? Math.sin(s.slopeTime * 1.257) : 0;
+  const warp =
+    guardian7() && (s.boss === 7 || s.boss === 9)
+      ? 1 + 0.14 * Math.sin(s.t * 3)
+      : is7(22)
+        ? 1 + 0.12 * Math.sin(s.t * 3.5)
+        : 1;
+  const move =
+    s.speed *
+    s.boost *
+    dt *
+    slowTime *
+    (s.glide > 0 ? 1.19 : 1) *
+    (s.respawn > 0 ? 1 - (0.44 * s.respawn) / 3 : 1) *
+    (s.slowNear > 0 ? 0.76 : 1) *
+    (s.surge > 0 ? 1.16 : 1) *
+    warp *
+    (1 + 0.08 * slope);
+  if (s.cursed && s.surge <= 0) {
+    s.cursed = 0;
+    s.loot += s.curseType === "forbidden" ? 60 : 42;
+    say("Sfida vinta +" + addPoints(400));
+  }
   s.weighted += (move / 35) * multiplier();
   s.dist += move / 35;
   s.safe -= dt;
@@ -1792,7 +2904,7 @@ function update(dt) {
       if (pit) s.rush = 0.05;
       else {
         s.rush = 0;
-        s.safe = 1;
+        s.safe = s.v7 ? Math.max(s.safe, 1) : 1;
       }
     }
   }
@@ -1800,8 +2912,23 @@ function update(dt) {
     s.y = s.deck.y;
   const prev = s.y;
   const flightDt = dt * (s.vy > 0 ? slowTime : Math.sqrt(slowTime));
-  s.vy += (s.vy > 0 ? 3200 : 2600) * flightDt * (activeEvent(2, 15) ? 0.79 : 1);
+  for (const o of s.things) if (o.cracking && o.x < PX + 65) o.w = Math.min(o.maxW, o.w + dt * 110);
+  if (s.wallRun > 0) s.vy = -90;
+  if (s.zip > 0) {
+    s.y = s.zipY;
+    s.vy = 0;
+  }
+  if (is7(34)) s.vy = s.slide > 0 ? 840 : s.holding ? -360 : 245;
+  else
+    s.vy +=
+      (s.vy > 0 ? 3200 : 2600) *
+      flightDt *
+      (activeEvent(2, 15) ? 0.79 : is7(29) ? 0.54 : is7(22) ? 0.94 + 0.12 * Math.sin(s.t * 3) : 1);
   s.y += s.vy * flightDt;
+  if (running7() && s.y < G - 305) {
+    s.y = G - 305;
+    s.vy = Math.max(0, s.vy);
+  }
   s.air += dt;
   s.buf -= dt;
   const land = (h, o = null) => {
@@ -1810,6 +2937,26 @@ function update(dt) {
       s.lastDrop = -9;
       s.glide = 0.16;
       say("Atterraggio perfetto +" + addPoints(20));
+    }
+    if (running7() && s.air > 0.105) {
+      const precise = o && Math.abs(o.x + o.w / 2 - PX) < 26;
+      if (precise) {
+        s.streakLand++;
+        say("Centro +" + addPoints(25));
+        if (s.streakLand >= 3) {
+          s.streakLand = 0;
+          s.highJump = 9;
+          say("Super salto!");
+        }
+      } else if (s.t - s.lastDrop < 0.105) {
+        s.streakLand++;
+        if (s.streakLand >= 3) {
+          s.streakLand = 0;
+          s.highJump = 9;
+        }
+      } else s.streakLand = 0;
+      if ([1, 2, 4, 8].filter((k) => s.tricks & k).length >= 3) say("Acrobazia +" + addPoints(45));
+      s.tricks = 0;
     }
     s.apex = h;
     s.chain = 0;
@@ -1829,7 +2976,13 @@ function update(dt) {
       jump();
     }
   };
-  if (prev <= G && s.y >= G && (!pit || s.rush > 0 || s.dash > 0)) land(G);
+  if (
+    prev <= G &&
+    s.y >= G &&
+    (!pit || s.rush > 0 || s.dash > 0 || s.respawn > 0 || s.mirrorScene > 0 || (running7() && s.portal > s.t))
+  )
+    land(G);
+  if (s.respawn > 0) s.safe = Math.max(s.safe, s.respawn);
   const tall = s.slide > 0 ? 20 : 46;
   for (const o of s.things) {
     const hit = PX + 11 > o.x && PX - 11 < o.x + o.w;
@@ -1854,11 +3007,35 @@ function update(dt) {
                 ? "Tetti ×2"
                 : "Balconi ×1,5",
         );
+      if (running7() && o.type === "crumble" && s.slide > 0 && s.apex < o.y - 65) {
+        o.gone = true;
+        say("Sfondamento +" + addPoints(30));
+        continue;
+      }
+      if (o.kind === "awning7" && s.air > 0.1) {
+        s.y = o.y;
+        s.vy = -930;
+        s.jumps = 1;
+        say("Trampolino");
+        continue;
+      }
+      if (o.lane === 2 && s.lane !== 2) s.roofVisits++;
       land(o.y, o);
       if (o.type === "crumble" && !o.fall) o.fall = 0.001;
     }
     if (o.type === "ponte" && hit && s.vy > 0 && prev <= o.y && s.y >= o.y) land(o.y);
+    if (o.type === "hoop") {
+      hoopStep(o, tall);
+      continue;
+    }
     let bad = false;
+    if (o.type === "screen7") bad = hit && s.y > o.y - 15 && s.y - tall < o.y + 32;
+    if (o.fragile && o.type === "spine" && hit && s.slide > 0 && s.y >= G - 12) {
+      o.gone = true;
+      say("Sfondamento +" + addPoints(22));
+      burst(PX, G - 8, "#ff9953", 8);
+      continue;
+    }
     if (o.type === "lava") bad = hit && s.y > G - 31;
     if (o.type === "special") bad = hit && s.y > o.y - 32 && s.y - tall < o.y;
     if (o.type === "spine") bad = hit && s.y > o.y - 20;
@@ -1882,6 +3059,13 @@ function update(dt) {
         say((s.chain > 1 ? "Rimbalzo ×" + Math.min(6, s.chain) + " " : "") + "+" + points);
       } else bad = true;
     }
+    if (o.kind === "fruit7" || o.kind === "rock7") bad = hit && s.y > o.y - 22 && s.y - tall < o.y;
+    if (o.kind === "ball7") bad = hit && s.y > o.y - 10 && s.y - tall < o.y + 10;
+    if (s.powers[3] > 0) bad = false;
+    if (o.sequence && !o.counted && o.x + o.w < PX - 11) {
+      o.counted = true;
+      s.worldHits++;
+    }
     if (o.type === "spine" && s.lane > 1) continue;
     if (["special", "spine", "lava", "trave", "corvo", "ghost", "buca"].includes(o.type)) {
       if (!o.checked && hit) {
@@ -1897,6 +3081,7 @@ function update(dt) {
         o.close = true;
       if (hit && !bad && s.flow && s.t - s.lastMove > 0.24) s.lateUntil = s.t + 0.22;
       if (bad && s.rush <= 0 && s.safe <= 0 && !o.judged) {
+        s.fallenFlow = s.flow;
         loseFlow();
         o.judged = true;
       }
@@ -1904,7 +3089,15 @@ function update(dt) {
         perfect(o, !s.tunnel && (o.timed || o.gone) && s.y <= G);
     }
     if (bad && s.rush <= 0 && s.safe <= 0) {
-      if (!s.shield && s.extraLife) {
+      if (running7()) {
+        safeMark();
+        s.cursed = 0;
+      }
+      if (s.powers[6] > 0 && !s.shield && !s.extraLife) {
+        s.powers[6] = 0;
+        s.safe = 1.5;
+        say("Cuore");
+      } else if (!s.shield && s.extraLife) {
         s.extraLife = false;
         s.safe = 1.5;
         say("Seconda vita");
@@ -1929,6 +3122,7 @@ function update(dt) {
     ) {
       o.gone = 1;
       burst(o.x, o.y, o.type === "rosa" ? "#ff4d72" : "#7fe0ff", 7);
+      if (o.type !== "rosa") s.noPowerAt = s.dist;
       if (o.type === "double") {
         s.doubleTime = 6;
         say("Valore rose ×2 · 6 s");
@@ -1946,7 +3140,8 @@ function update(dt) {
         say("Calamita!");
       } else {
         const value = activeEvent(9, 12) ? 3 : o.star ? 3 : o.hot ? 2 : 1;
-        s.rose += value;
+        s.rose += value * (s.powers[2] > 0 ? 2 : 1);
+        if (o.risk) addPoints(20);
         if (o.star) addPoints(35);
         s.pick = 0.22;
         if (o.black) {
@@ -1985,7 +3180,23 @@ function update(dt) {
   s.next -= move;
   while (s.next < 700) spawn();
   s.things = s.things.filter((o) => !o.gone && o.x + Math.max(o.w, 20) > -20);
+  if (s.trial >= 0 && s.dist >= circuits[s.trial][2] && s.y <= G) {
+    s.won = true;
+    return die();
+  }
   if (s.y > 620) {
+    if (running7()) {
+      safeMark();
+      s.fallenFlow = s.flow;
+      if (s.powers[6] > 0 && !s.extraLife) {
+        s.powers[6] = 0;
+        s.y = G;
+        s.vy = -820;
+        s.jumps = 1;
+        s.safe = 2;
+        return;
+      }
+    }
     if (s.extraLife) {
       s.extraLife = false;
       s.safe = 1.5;
@@ -2047,10 +3258,63 @@ function say(m) {
   s.mt = 1.8;
   [523, 659, 784].forEach((f, i) => tone(f, 0.12, "triangle", f, 0.08, i * 0.07));
 }
+function offer7() {
+  state = "fallen";
+  s.offered = true;
+  for (const p of touches.values()) clearTimeout(p.timer);
+  touches.clear();
+  const el = $("#revival"),
+    until = performance.now() + 10000;
+  $("#petalo img").src = ROSE.src;
+  $("#credit7").textContent = "Hai " + balance() + " rose · Dopo la rinascita " + (balance() - 200);
+  el.hidden = false;
+  head.inert = pad.inert = true;
+  $("#end7").focus({ preventScroll: true });
+  buzz("heavy");
+  function close(yes) {
+    if (state !== "fallen") return;
+    el.hidden = true;
+    head.inert = pad.inert = false;
+    clearInterval(timer);
+    state = "play";
+    if (!yes || performance.now() >= until || balance() < 200 || reserved7()) return die();
+    keys.push(8 * s.tick + 6);
+    rise();
+    if (!online) {
+      profile.spent += 200;
+      apply(profile);
+    }
+    paused = false;
+    last = performance.now();
+    remainder = 0;
+    renderUI();
+    buzz("medium");
+  }
+  el.onclick = (e) => {
+    e.stopPropagation();
+    if (e.target.id === "rise7" || e.target.id === "end7") close(e.target.id === "rise7");
+  };
+  const tick = () => {
+    const left = until - performance.now();
+    if (left <= 0) return close(false);
+    $("#petalo").style.setProperty("--left", left / 100 + "%");
+    $("#petalo b").textContent = Math.ceil(left / 1000);
+  };
+  const timer = setInterval(tick, 55);
+  tick();
+}
 function die() {
   if (state !== "play") return;
+  if (!s.offered && canRise() && balance() >= 200 && !reserved7()) return offer7();
   state = "over";
   s.end = performance.now();
+  if (s.won) {
+    lapFinish();
+    buzz("medium");
+    burst(PX, s.y - 28, "#ffcc7c", 18);
+    finishRun();
+    return;
+  }
   buzz("heavy");
   s.shake = 0.3;
   burst(PX, s.y - 20, "#ff6b85", 30);
@@ -2356,7 +3620,7 @@ const JK = [
   ["#ffe456", "#b77427", "#fffac3"],
   ["#34315f", "#16152e", "#9594ff"],
 ];
-for (const [, color, shadow, shine] of collections) JK.push([color, shadow, shine]);
+for (const [, color, shadow, shine] of collections.slice(0, 6)) JK.push([color, shadow, shine]);
 JK.push(["#160e29", "#09091a", "#a46aff"]);
 JK.push(
   ["#ffec9d", "#e26721", "#fff8e0"],
@@ -2366,6 +3630,15 @@ JK.push(
   ["#f5678b", "#512556", "#ffbd88"],
   ["#ff6144", "#83134d", "#ffd887"],
   ["#eaf6ff", "#558eb9", "#ffffff"],
+);
+for (const [, color, shadow, shine] of collections.slice(6)) JK.push([color, shadow, shine]);
+JK.push(
+  ["#ca2149", "#400521", "#ffbe4a"],
+  ["#ffffff", "#ab91cf", "#e3ffff"],
+  ["#f82692", "#692960", "#ffdfde"],
+  ["#5af0fc", "#1a2060", "#fdfdd8"],
+  ["#391568", "#19133d", "#ffe391"],
+  ["#ffbd50", "#a44150", "#fffae8"],
 );
 const cache = {};
 function sprite(n, j) {
@@ -2407,7 +3680,20 @@ function hero(front) {
         : s.jumps
           ? "jump"
           : "run" + (Math.floor(s.t * (14 + flowLevel() * 0.75)) % 4),
-    im = sprite(n, maggio ? 8 : s.flow >= 40 ? 24 : s.flow >= 30 ? 17 : s.rush > 0 ? 4 : outfit());
+    im = sprite(
+      n,
+      s.transform > 0
+        ? relicSprite(11)
+        : maggio
+          ? 8
+          : s.flow >= 40
+            ? 24
+            : s.flow >= 30
+              ? 17
+              : s.rush > 0
+                ? 4
+                : outfit(),
+    );
   const W = Math.round(im.width * 1.2),
     H = Math.round(im.height * 1.2),
     a = Math.round(PX - W / 2),
@@ -2424,12 +3710,22 @@ function hero(front) {
       b,
       W,
       H,
-      maggio ? 8 : s.flow >= 40 ? 24 : s.flow >= 30 ? 17 : s.rush > 0 ? 4 : outfit(),
+      s.transform > 0
+        ? relicSprite(11)
+        : maggio
+          ? 8
+          : s.flow >= 40
+            ? 24
+            : s.flow >= 30
+              ? 17
+              : s.rush > 0
+                ? 4
+                : outfit(),
       reduce ? 0 : s.t,
       apparelColor("shoes"),
       !reduce,
     );
-  if (profile.crown >= 0)
+  if (!options.clean62 && profile.crown >= 0)
     glints(x, "jumpFX", PX, b + 14, reduce ? 0 : s.t, collections[profile.crown][1], profile.crown);
   x.shadowBlur = 0;
   if (outfit() === 3 && n !== "slide") {
@@ -2864,6 +4160,7 @@ function resume() {
   renderUI();
 }
 function back() {
+  if (state === "fallen") return;
   if (busy) return;
   if (view) {
     view = parents.pop() || "";
@@ -2970,7 +4267,7 @@ function renderUI() {
           line(
             "trophy",
             n + (profile.trophies.includes(i) ? " · Ottenuto" : ""),
-            h + " · " + Math.min(profile[k], t) + "/" + t,
+            h + " · " + Math.min(profile[k] || 0, t) + "/" + t,
           ),
         )
         .join("");
@@ -3010,12 +4307,17 @@ function renderUI() {
       line(
         "jump",
         "Bivi",
-        "Salta sui balconi per ×1,5 o usa il doppio salto per i tetti ×2. Le pareti turchesi ti fanno rimbalzare. Le pedane crepate cedono.",
+        "Scorri verso l’alto o premi W per lo scatto verticale. Scivola per rompere le cassette. Salta sui balconi per ×1,5 o usa il doppio salto per i tetti ×2. Le pareti turchesi ti fanno rimbalzare. Le pedane crepate cedono.",
       ) +
       line(
         "star",
         "Flow",
         "Schiva al momento giusto. A 5, 10, 15, 20 e 30 ostacoli perfetti sblocchi scia, ×1,25, ×1,5, aura e ×2. Ogni 50 perfette ottieni ×3 per 12 secondi. Alterna le mosse per guadagnare più punti.",
+      ) +
+      line(
+        "star",
+        "Anelli",
+        "Segui la freccia con un salto, doppio salto, scivolata o scatto. Centra il cerchio per più punti. Tre di fila ricaricano lo scatto e attivano la calamita.",
       ) +
       "<p>PC · ↑ o spazio per saltare, ↓ per scivolare, → per scattare, Esc per la pausa.</p>";
   } else if (view === "daily") {
@@ -3041,6 +4343,7 @@ function renderUI() {
     title = "Guardaroba";
     html =
       loadout() +
+      button("styles", "Look salvati", "heroes") +
       button("shop", "Bottega · " + balance() + " rose", "shop") +
       treasureCloset() +
       (profile.obsidian
@@ -3082,6 +4385,10 @@ function renderUI() {
       button("settings", "Impostazioni", "settings") +
       button("quit", "Abbandona la corsa");
     close = "";
+  } else if (state === "over" && training && s.trial >= 0) {
+    title = s.won ? "Traguardo!" : "Prova interrotta";
+    html = lapResults();
+    close = "";
   } else if (state === "over" && training) {
     title = "Fine allenamento";
     html =
@@ -3099,7 +4406,9 @@ function renderUI() {
       s.beforePoints +
       " pt iniziali + " +
       (baseScore() - s.beforePoints) +
-      " pt ×2</p><p>" +
+      " pt ×" +
+      s.mayRate +
+      "</p><p>" +
       Math.floor(s.dist) +
       " m · " +
       (s.rose - s.beforeRoses) +
@@ -3187,9 +4496,10 @@ main.onclick = (e) => {
   }
   buzz();
   if (key === "rematch") return start(false, false, false, true);
-  if (/^relic[0-6]$/.test(key)) return buy(key);
+  if (/^relic(?:[0-9]|1[0-2])$/.test(key)) return buy(key);
   if (key === "extreme") return start(false, false, true);
-  if (key === "obsidian" || /^set[0-5]$/.test(key)) return buy(key);
+  if (/^(savefit[12]|wearfit[12]|unwear|full[0-9])$/.test(key)) return buy(key);
+  if (key === "obsidian" || /^set[0-9]$/.test(key)) return buy(key);
   if (handleExtra(key)) return;
   if (key === "mayRank" && discovered()) {
     parents.push(view);
@@ -3246,6 +4556,12 @@ main.addEventListener("pointermove", (e) => {
   if (!p || p.swipe) return;
   const dx = e.clientX - p.x,
     dy = e.clientY - p.y;
+  if (dy < -27 && -dy > Math.abs(dx) && running7()) {
+    p.swipe = true;
+    clearTimeout(p.timer);
+    input(5);
+    return;
+  }
   if (!p.done && (dx > 7 || dy > 7)) clearTimeout(p.timer);
   if ((dx > 24 && dx > Math.abs(dy) * 1.2) || (dy > 27 && dy > Math.abs(dx) * 1.1)) {
     p.swipe = true;
@@ -3265,13 +4581,21 @@ for (const evt of ["pointerup", "pointercancel", "lostpointercapture"])
     if (!p.v || p.swipe) input(4);
   });
 addEventListener("keydown", (e) => {
+  if (state === "fallen") {
+    if (e.code === "Escape") $("#end7").click();
+    return;
+  }
   if (e.repeat || busy) return;
+  if (e.code === "KeyW" && state === "play" && running7()) {
+    input(5);
+    return;
+  }
   if (e.code === "Escape") return back();
   if (!["Space", "ArrowUp", "ArrowDown", "ArrowRight"].includes(e.code) || view || paused) return;
   if (e.code === "Space" && document.activeElement.tagName === "BUTTON" && state !== "play") return;
   e.preventDefault();
   if (state === "play") input(e.code === "ArrowRight" ? 2 : e.code === "ArrowDown" ? 0 : 1);
-  else if (training && state === "over") practiceRun(practiceIndex);
+  else if (training && state === "over") runAgain();
   else if (state === "start" || performance.now() - s.end > 350)
     start(state === "over" && daily, state === "over" && versus, state === "over" && s.extreme);
 });
@@ -3301,7 +4625,12 @@ function stageSky(mode) {
 }
 function draw(dt) {
   const home = state === "start",
-    mode = home ? -1 : s.zone % 8;
+    mode = home ? -1 : is7(42) ? Math.floor(time7() / 1.85) % 8 : s.zone % 8;
+  main.classList.toggle("quiet7", state === "play" && is7(43) && !paused && time7() > 2);
+  if (state === "play" && record > 0 && !training && !s.recordHit && score() > record) {
+    s.recordGlow = 1.6;
+    s.recordHit = true;
+  }
   if (!sky || sky.mode !== mode || sky.may !== maggio || sky.palette !== s.palette) {
     prevSky = sky;
     cross = !reduce && sky && sky.mode >= 0 && mode >= 0 ? 1 : 0;
@@ -3359,10 +4688,19 @@ function draw(dt) {
     return;
   }
   x.save();
+  if (is7(17)) {
+    x.translate(0, H);
+    x.scale(1, -1);
+  }
   skyLife(reduce ? 0 : s.t, ground, false);
   x.translate(0, ground - G);
+  if (s.slopeTime > 0 && !reduce) {
+    x.translate(PX, G);
+    x.transform(1, Math.sin(s.slopeTime * 1.257) * 0.042, 0, 1, 0, 0);
+    x.translate(-PX, -G);
+  }
   if (s.shake > 0 && !reduce) x.translate(Math.random() * 6 - 3, Math.random() * 6 - 3);
-  if (s.event !== 4) {
+  if (s.event !== 4 && !is7(40) && !is7(25)) {
     neighborhood(mode, reduce ? 0 : s.t, s.dist);
     localLife(mode, reduce ? 0 : s.t);
   }
@@ -3389,6 +4727,7 @@ function draw(dt) {
   }
   eventArt(reduce ? 0 : s.t);
   scenery6(reduce ? 0 : s.t);
+  if (running7()) worldArt7(reduce ? 0 : s.t);
   if (maggio) {
     box(0, G - ground, 480, ground, "#07072038");
     petals();
@@ -3406,7 +4745,8 @@ function draw(dt) {
     if (o.gone) continue;
     if ((s.tunnel && !(o.underground || o.rain || o.black)) || (!s.tunnel && o.underground)) continue;
     if (o.w && o.type !== "fork" && o.type !== "buca") box(o.x + 4, G + 2, Math.min(o.w, 84), 5, "#10092173");
-    if (objects6(o)) continue;
+    if (o.type === "hoop") continue;
+    if ((running7() && object7(o)) || objects6(o)) continue;
     routeObject(o);
     if (o.black) {
       glow("#b791ff", 18);
@@ -3428,6 +4768,7 @@ function draw(dt) {
     if (o.type !== "rosa") localObstacle(o);
     glow("#000", 0);
   }
+  if (!s.tunnel) for (const o of s.things) if (!o.gone && o.type === "hoop") drawRing(o);
   extraEffects();
   effects();
   runnerEffects();
@@ -3443,8 +4784,22 @@ function draw(dt) {
     x.rotate((1 - s.roll / 0.32) * Math.PI * 2);
     x.translate(-PX, -G + 23);
   }
+  if (state === "fallen") {
+    x.translate(PX, Math.min(s.y, G));
+    x.rotate(-1.3);
+    x.translate(-PX, -s.y);
+  }
   hero();
   x.restore();
+  if (running7()) actor7();
+  if (s.trial >= 0) {
+    const a = PX + (circuits[s.trial][2] - s.dist) * 35;
+    if (a < 490) {
+      for (let i = 0; i < 14; i++)
+        for (let j = 0; j < 2; j++)
+          box(a + j * 10, G - 140 + 10 * i, 10, 10, (i + j) % 2 ? "#211630" : "#ffefcc");
+    }
+  }
   if (s.shield) {
     x.strokeStyle = "#7fe0ff";
     x.lineWidth = 3;
@@ -3467,11 +4822,11 @@ function draw(dt) {
   };
   hudExtra();
   flowHUD();
-  set("#pts", score());
+  set("#pts", s.trial >= 0 ? (Math.floor(s.t * 10) / 10).toFixed(1).replace(".", ",") + " s" : score());
   set("#count", s.rose);
   set(
     "#status span",
-    (maggio ? "9 MAGGIO ×2" : s.extreme ? "Estrema" : ZONE[mode]) +
+    (maggio ? "9 MAGGIO ×" + s.mayRate : s.extreme ? "Estrema" : ZONE[mode]) +
       " · " +
       (s.rush > 0 ? "Corsa magica" : s.charge + "/10 rose") +
       (s.combo >= 5 ? " · ×" + Math.min(5, 1 + Math.floor(s.combo / 5)) : "") +
@@ -3623,13 +4978,16 @@ const outfit = () =>
   maggio
     ? 8
     : profile.coat >= 100
-      ? 19 + profile.coat - 100
+      ? relicSprite(profile.coat - 100)
       : profile.coat === 10
         ? 18
         : profile.coat < 0
           ? sel
           : garment(profile.coat);
-const balance = () => wallet(profile);
+function reserved7() {
+  return [...pendingScores.values()].some((e) => e.keys?.some((v) => v % 8 === 6));
+}
+const balance = () => wallet(profile) - (reserved7() ? 200 : 0);
 function apply(p) {
   p.league ??= p.record || 0;
   p.events ??= p.night ? [0] : [];
@@ -3864,13 +5222,16 @@ async function start(d, match = false, extreme = false, rematch = false) {
   shareFile = null;
   try {
     if (online) {
-      ticket = await api("start", { daily: d, duel: match, extreme, rematch });
+      ticket = await api("start", { daily: d, duel: match, extreme, rematch, edition: 70 });
       apply(ticket.p);
     }
     course = ticket?.seed || (rematch ? profile.replay.seed : d ? dateKey() : String(Math.random()));
     begin(d);
     s.extreme = extreme;
     s.rematch = rematch;
+    s.match = match;
+    s.v7 = ticket ? !!ticket.v7 : !rematch || !!profile.replay.v7;
+    s.modern = ticket ? ticket.modern === true : !rematch || !!profile.replay.modern;
     if (ticket?.levels) lv = ticket.levels.slice();
     else if (rematch) lv = profile.replay.levels.slice();
     planNight(false);
@@ -3917,7 +5278,7 @@ async function finishRun() {
       }
       const diff = point - profile.replay.points;
       notice = "Rivincita · " + (diff > 0 ? "+" : "") + diff + " pt rispetto alla prima corsa";
-    } else if (maggio) {
+    } else if (maggio || s.mayEver) {
       const won = profile.mayHood;
       if (online) {
         const r = await submitScore();
@@ -4013,6 +5374,11 @@ function retryLegacy() {
   legacy().catch(() => {});
 }
 async function buy(key) {
+  if (reserved7()) {
+    const copy = JSON.parse(JSON.stringify(profile));
+    if (purchase(copy, key, dateKey()) && copy.spent > profile.spent)
+      return toast("Attendi il salvataggio della corsa");
+  }
   if (busy) return;
   const pos = aside.scrollTop;
   wait(true);
@@ -4022,6 +5388,8 @@ async function buy(key) {
     else return toast("Rose insufficienti");
     renderUI();
     aside.scrollTop = pos;
+    if (key.startsWith("savefit")) toast("Look salvato");
+    if (key.startsWith("full")) toast("Completo indossato");
     if (key === "gift")
       toast("Giorno " + (profile.streak || 1) + " · +" + giftFor(profile, profile.bonusDay).amount + " rose");
   } catch {
@@ -4075,19 +5443,22 @@ function rankHTML() {
       : "") +
     divisionCard() +
     "<small>Top 50 · Migliori punteggi</small>" +
+    (rows?.some((r) => r.revived) ? "<small>↻ Seconda chance</small>" : "") +
+    "" +
     (errorText ||
       (!rows
         ? "Caricamento…"
         : rows.length
           ? rows
               .map(
-                ({ name, points, me }, i) =>
+                ({ name, points, me, revived }, i) =>
                   '<article class="' +
                   (me ? "active" : "") +
                   '"><b>' +
                   (i + 1) +
                   "</b><span>" +
                   esc(name) +
+                  (revived ? " ↻" : "") +
                   '</span><b class="push">' +
                   points +
                   "</b></article>",
@@ -4173,6 +5544,7 @@ function profileHTML() {
     "</div>" +
     divisionCard() +
     (profile.events?.length || discovered() ? button("discoveries", "Ricordi", "star") : "") +
+    button("journal", "Diario delle corse", "missions") +
     button("trophies", "Trofei · " + p.trophies.length + "/" + trophies.length, "trophy") +
     button("help", "Come si gioca", "help") +
     historyHTML()
@@ -4183,11 +5555,12 @@ function weeklyHTML() {
   return (
     "<h2>Questa settimana</h2><small>Premi automatici · Nuovi obiettivi lunedì</small>" +
     weekGoals
+      .concat(extraWeeks)
       .map(([n, k, t, r]) =>
         line(
           "star",
           n,
-          Math.min(profile.weekly[k], t) +
+          Math.min(profile.weekly[k] || 0, t) +
             " / " +
             t +
             " · " +
@@ -4199,6 +5572,9 @@ function weeklyHTML() {
 }
 const options = Object.assign(
   {
+    ringHelp: true,
+    clock62: false,
+    clean62: false,
     ghost: true,
     swap: false,
     large: false,
@@ -4212,6 +5588,10 @@ const options = Object.assign(
   load("rose-controls", {}),
 );
 reduce = options.reduce;
+let search62 = "",
+  rarity62 = "",
+  budget62 = false,
+  missing62 = false;
 let shopPage = 0,
   parents = [],
   training = false,
@@ -4286,6 +5666,9 @@ function settingsPanel() {
   return (
     button("volume", "Volume · " + options.volume + "%", "sound") +
     [
+      ["ringHelp", "Etichette degli anelli"],
+      ["clock62", "Tempo di corsa"],
+      ["clean62", "Nascondi effetti estetici in corsa"],
       ["ghost", "Fantasma personale"],
       ["swap", "Inverti i lati"],
       ["large", "Pulsanti grandi"],
@@ -4313,6 +5696,7 @@ function practiceRun(i) {
   countdown = 0;
   course = "gym-" + i;
   begin(false);
+  s.gym = true;
   s.offset = i;
   s.zone = i;
   s.slow = slow;
@@ -4320,6 +5704,7 @@ function practiceRun(i) {
 }
 function practiceMenu() {
   return (
+    button("circuits", "Cronometro", "train", "primary") +
     (profile.far >= 300
       ? button("extreme", "Estrema", "star", "primary")
       : "<article>" +
@@ -4346,7 +5731,7 @@ function practiceMenu() {
   );
 }
 function relicCard(id, owned) {
-  const img = sprite("front", 19 + id).toDataURL();
+  const img = sprite("front", relicSprite(id)).toDataURL();
   return (
     '<article><img height="52" alt="" src="' +
     img +
@@ -4508,6 +5893,10 @@ function animatePreview() {
               b = (big ? (fit === 2 ? 65 : 91) : 28) + Math.sin(t + j * 0.5) * (i >= 9 ? 10 : 4);
             g.globalAlpha = 1 - j / 21;
             g.fillStyle = col;
+            if (i >= 82) {
+              trailBit(g, i, a, big ? 91 : 28, t * 0.2, j, col);
+              continue;
+            }
             g.fillRect(a, b, 6, i === 11 ? 3 : 5);
             if (i === 9) g.fillRect(a + 2, b - 2, 2, 9);
             if (i === 11) g.fillRect(a, b - 18 * Math.sin(t + j * 0.5), 5, 3);
@@ -4536,7 +5925,309 @@ main.addEventListener("change", (e) => {
     renderUI();
   }
 });
+const timeKey = () => "rose-circuit-" + (online ? scoreOwner : "local");
+const times = () => load(timeKey(), {});
+const seconds = (ticks) => (ticks / 120).toFixed(2).replace(".", ",") + " s";
+const targets62 = [12, 12.9, 13.7, 14.9, 15.2, 14.95, 14.85, 16.63, 16.72, 16.15];
+function medal(i, ticks) {
+  const ideal = targets62[i] * 120;
+  return ticks <= Math.round(ideal * 0.948)
+    ? "Oro"
+    : ticks <= Math.round(ideal * 0.985)
+      ? "Argento"
+      : "Bronzo";
+}
+function circuitPanel() {
+  const saved = times();
+  return [
+    "Cronometro",
+    '<div class="chrono"><b>' +
+      Object.keys(saved).length +
+      " / 10</b> percorsi completati" +
+      progress(Object.keys(saved).length, 10) +
+      "</div><small>Arriva al traguardo nel minor tempo possibile. Usa gli scatti e cerca le rose.</small>" +
+      circuits
+        .map(
+          ([name, desc, m, kind, z], i) =>
+            '<button class="course" data-do="lap' +
+            i +
+            '"><span>' +
+            String(i + 1).padStart(2, "0") +
+            "</span><div>" +
+            name +
+            "<small>" +
+            desc +
+            " · " +
+            m +
+            " m</small><small>Oro entro " +
+            seconds(Math.round(targets62[i] * 120 * 0.948)) +
+            "</small></div><b>" +
+            (saved[i] ? medal(i, saved[i]) + "<small>" + seconds(saved[i]) + "</small>" : icon("play")) +
+            "</b></button>",
+        )
+        .join(""),
+  ];
+}
+function startCircuit(i) {
+  if (!circuits[i]) return;
+  practiceRun(circuits[i][4]);
+  s.trial = i;
+  s.slow = false;
+  s.pb = times()[i];
+  course = "lap62-" + i;
+  countdown = options.countdown ? 3 : 0;
+  renderUI();
+}
+function runAgain() {
+  s.trial >= 0 ? startCircuit(s.trial) : practiceRun(practiceIndex);
+}
+function lapFinish() {
+  const i = s.trial,
+    table = times(),
+    old = table[i];
+  s.improved = !old || s.tick < old;
+  if (s.improved) {
+    table[i] = s.tick;
+    save(timeKey(), table);
+  }
+}
+function lapResults() {
+  const i = s.trial;
+  return (
+    "<p>" +
+    circuits[i][0] +
+    " · " +
+    Math.min(Math.floor(s.dist), circuits[i][2]) +
+    " m</p>" +
+    (s.won
+      ? '<div class="chrono">' +
+        medal(i, s.tick) +
+        "<strong>" +
+        seconds(s.tick) +
+        "</strong><small>" +
+        (s.improved ? "Nuovo primato" : "Record · " + seconds(s.pb)) +
+        (s.pb ? " · " + (s.tick < s.pb ? "−" : "+") + seconds(Math.abs(s.tick - s.pb)) : "") +
+        "</small></div>"
+      : summary()) +
+    button("again", "Riprova", "play", "primary") +
+    (s.won && i < 9 ? button("lap" + (i + 1), "Prossima prova", "train") : "") +
+    button("circuits", "Percorsi", "missions") +
+    button("home", "Menu principale", "back")
+  );
+}
+function drawRing(o) {
+  const [name, col] = hoopTypes[o.k],
+    a = o.x,
+    b = o.y;
+  if (a > 520 || a < 0) return;
+  x.save();
+  x.strokeStyle = col;
+  x.lineWidth = 4;
+  glow(col, reduce ? 0 : 10);
+  x.beginPath();
+  x.ellipse(a, b, 17, 26, 0, 0, 7);
+  x.stroke();
+  glow("#000", 0);
+  x.fillStyle = "#160f30de";
+  x.fillRect(a - 13, b - 10, 26, 20);
+  x.save();
+  x.translate(a, b);
+  x.rotate([0, Math.PI, Math.PI / 2, 0][o.k]);
+  x.strokeStyle = col;
+  x.lineWidth = 2.8;
+  x.lineJoin = "round";
+  for (const offset of o.k === 3 ? [-4, 3] : [0]) {
+    x.beginPath();
+    x.moveTo(-7, offset + 3);
+    x.lineTo(0, offset - 3);
+    x.lineTo(7, offset + 3);
+    x.stroke();
+  }
+  x.restore();
+  if (options.ringHelp && a > PX + 110) {
+    const w = name.length * 7 + 14;
+    box(a - w / 2, b - 54, w, 20, "#170f32ee");
+    text(name, a, b - 40, 12, "center", col);
+  }
+  x.restore();
+}
+function trailBit(g, i, a, b, t, j, col) {
+  const n = i - 82,
+    phase = t * (5 + n * 0.45) + j * 0.66;
+  const y = b + Math.sin(phase) * (5 + (n % 4) * 2);
+  const rect = (dx, dy, w, h) => g.fillRect(a + dx, b + dy, w, h);
+  g.fillStyle = col;
+  switch (n) {
+    case 0:
+      rect(0, 0, 3, 3 + 9 * Math.abs(Math.sin(phase)));
+      break;
+    case 1:
+      rect(0, y - b, 6, 2);
+      rect(0, b - y, 6, 2);
+      break;
+    case 2:
+      rect(0, (-j % 5) * 2, 4, 4);
+      break;
+    case 3:
+      rect(0, Math.cos(phase) * 5, 3, 3);
+      rect(0, -9, 4, 2);
+      break;
+    case 4:
+      rect(0, 0, 8, 2);
+      rect(0, j % 2 ? 7 : -7, 4, 2);
+      break;
+    case 5:
+      rect(0, -Math.abs(Math.sin(phase)) * 14, 5, 7);
+      break;
+    case 6:
+      rect(0, y - b, 3, 3);
+      rect(0, 0, 2, 2);
+      rect(0, b - y, 3, 3);
+      break;
+    case 7:
+      rect(0, (j % 3) * 5 - 6, 9, 3);
+      break;
+    case 8:
+      g.beginPath();
+      g.arc(a, y, 2 + (j % 3), 0, 7);
+      g.fill();
+      break;
+    case 9:
+      rect(0, y - b, 8, 2);
+      rect(3, y - b - 3, 2, 8);
+      break;
+    case 10:
+      rect(0, Math.sin(phase) * j * 0.65, 6, 4);
+      break;
+    case 11:
+      for (let k = -2; k < 3; k++) rect(k * 2, y - b + Math.abs(k) * 2, 2, 3);
+  }
+}
+function careerPanel() {
+  const data = profile.history || [],
+    max = Math.max(1, ...data.map((v) => v[1]));
+  const labels62 = [
+    "Anelli",
+    "Centri",
+    "Serie di anelli",
+    "Salti",
+    "Scivolate",
+    "Scatti",
+    "Scatti in aria",
+    "Tetti raggiunti",
+    "Sotterranei",
+    "Rimbalzi",
+    "Mosse alternate",
+  ];
+  const keys62 = [
+    "rings",
+    "centers",
+    "maxString",
+    "springs",
+    "slides",
+    "dashes",
+    "airDash",
+    "roofVisits",
+    "undergrounds",
+    "rebounds",
+    "variedHits",
+  ];
+  const avg = data.length ? Math.round(data.reduce((a, v) => a + v[1], 0) / data.length) : 0;
+  return [
+    "Diario",
+    '<div class="chrono">' +
+      (data.length === 1
+        ? "Ultima corsa"
+        : data.length
+          ? "Media delle ultime " + data.length + " corse"
+          : "Nessuna corsa") +
+      "<b>" +
+      avg +
+      ' pt</b><div class="chart62">' +
+      data
+        .slice()
+        .reverse()
+        .map(
+          (v, j) =>
+            '<button data-do="raceinfo' +
+            (data.length - 1 - j) +
+            '" aria-label="' +
+            v[1] +
+            ' punti" style="height:' +
+            Math.max(12, (100 * v[1]) / max) +
+            "%;background:" +
+            (v[1] === max ? "#ffcd70" : "#f35985") +
+            '"></button>',
+        )
+        .join("") +
+      "</div></div>" +
+      (data.length ? "<small>Tocca una barra per rivedere la corsa.</small>" : "") +
+      '<div class="grid">' +
+      keys62
+        .map(
+          (k, j) =>
+            "<article><div><small>" + labels62[j] + "</small>" + (profile[k] || 0) + "</div></article>",
+        )
+        .join("") +
+      "</div>",
+  ];
+}
+let selectedRun = 0;
+function reviewRun() {
+  const [date, points, meters, flowers, xp, combo, perfect, duration, z, flow, rings, mode] =
+    profile.history[selectedRun] || [];
+  if (!date) return careerPanel();
+  const prev = profile.history[selectedRun + 1];
+  return [
+    mode || "Corsa",
+    '<div class="chrono">' +
+      date.split("-").reverse().join("/") +
+      " · " +
+      ZONE[z] +
+      "<strong>" +
+      points +
+      "</strong>" +
+      (prev
+        ? "<small>" + (points >= prev[1] ? "+" : "") + (points - prev[1]) + " pt sulla precedente</small>"
+        : "") +
+      '</div><div class="grid">' +
+      [
+        ["Metri", meters],
+        ["Rose", flowers],
+        ["XP", xp],
+        ["Combo", combo],
+        ["Secondi", duration],
+        ["Flow", flow],
+        ["Anelli", rings],
+        ["Perfette", perfect],
+      ]
+        .filter((v) => v[1] != null)
+        .map(([k, v]) => "<article><div><small>" + k + "</small>" + v + "</div></article>")
+        .join("") +
+      "</div>",
+  ];
+}
+
 const extraViews = {
+  styles: () => [
+    "Look salvati",
+    loadout() +
+      [1, 2]
+        .map(
+          (n) =>
+            "<h2>Look " +
+            n +
+            '</h2><div class="line">' +
+            button("savefit" + n, profile.fits?.[n] ? "Sostituisci" : "Salva look", "star") +
+            (profile.fits?.[n] ? button("wearfit" + n, "Indossa", "heroes") : "") +
+            "</div>",
+        )
+        .join("") +
+      button("unwear", "Torna al look base", "back"),
+  ],
+  circuits: circuitPanel,
+  journal: careerPanel,
+  raceinfo: reviewRun,
   sets: setPanel,
   discoveries: collectionPanel,
   settings: () => ["Impostazioni", settingsPanel()],
@@ -4544,9 +6235,20 @@ const extraViews = {
   detail: detailPanel,
 };
 function handleExtra(k) {
+  if (/^lap[0-9]$/.test(k)) {
+    startCircuit(+k.slice(3));
+    return true;
+  }
+  if (/^raceinfo[0-9]+$/.test(k)) {
+    selectedRun = +k.slice(8);
+    parents.push(view);
+    view = "raceinfo";
+    renderUI();
+    return true;
+  }
   const pos = aside.scrollTop;
   if (k === "again") {
-    practiceRun(practiceIndex);
+    runAgain();
     return true;
   }
   if (/^gym[0-7]$/.test(k)) {
@@ -4562,6 +6264,7 @@ function handleExtra(k) {
     return true;
   }
   if (k.startsWith("filter-") || k.startsWith("line")) {
+    if (k.startsWith("line") || k === "filter-equipped" || k === "filter-mine") resetFilters();
     filter = k.startsWith("line") ? k : k.slice(7);
     if (view === "sets") view = parents.pop() || "shop";
     shopPage = 0;
@@ -4574,6 +6277,7 @@ function handleExtra(k) {
     return true;
   }
   if (k === "shop") {
+    resetFilters();
     filter = "all";
     shopPage = 0;
   }
@@ -4586,7 +6290,16 @@ function handleExtra(k) {
     else favorites.splice(i, 1);
     save("rose-favorites", favorites);
   } else if (k === "pose") fit = (fit + 1) % 3;
-  else if (k === "sort") sortPrice = !sortPrice;
+  else if (k === "sort") {
+    sortPrice = (Number(sortPrice) + 1) % 3;
+    shopPage = 0;
+  } else if (k === "budget") {
+    budget62 = !budget62;
+    shopPage = 0;
+  } else if (k === "missing") {
+    missing62 = !missing62;
+    shopPage = 0;
+  } else if (k === "clear62") resetFilters();
   else if (k === "slow") slow = !slow;
   else if (k === "volume")
     options.volume =
@@ -4604,7 +6317,16 @@ function handleExtra(k) {
 function hudExtra() {
   const meters = Math.floor(s.dist);
   const powers = [
-    training ? "Allenamento" : "",
+    s.trial >= 0
+      ? s.pb
+        ? "Record " + seconds(s.pb)
+        : "Cronometro"
+      : training
+        ? "Allenamento"
+        : options.clock62
+          ? Math.floor(s.t / 60) + ":" + String(Math.floor(s.t) % 60).padStart(2, "0")
+          : "",
+    s.string ? "◎ " + s.string : "",
     s.charm ? "Salva Flow" : "",
     s.extraLife ? "Vita +1" : "",
     s.shield ? "Scudo" : "",
@@ -4906,9 +6628,9 @@ function effects() {
     x.ellipse(PX, s.y + 8, 35 - s.leap * 80, 6, 0, 0, 7);
     x.stroke();
   }
-  if (s.slide > 0 && s.y === G && !reduce)
+  if (!options.clean62 && s.slide > 0 && s.y === G && !reduce)
     for (let i = 0; i < 9; i++) box(PX - 18 - ((s.tick + i * 7) % 52), G - 3 - (i % 4) * 2, 4, 2, "#ffd7af");
-  if (profile.trail >= 0 || s.rush > 0) {
+  if ((!options.clean62 && profile.trail >= 0) || s.rush > 0) {
     const col = s.rush > 0 ? "#ffe774" : catalogue[profile.trail][3];
     glow(col, 10);
     for (let j = 1; j <= 12; j++) {
@@ -4917,6 +6639,7 @@ function effects() {
         const a = PX - 14 - j * 6,
           b = s.y - 15,
           phase = s.t * 9 + j * 0.63;
+        if (profile.trail >= 82) trailBit(x, profile.trail, a, b, reduce ? 0 : s.t, j, col);
         if (profile.trail === 9) {
           box(a, b + Math.sin(phase) * 8, 3, 7, col);
           box(a - 2, b + 2 + Math.sin(phase) * 8, 7, 3, col);
@@ -5106,9 +6829,9 @@ function runnerEffects() {
   }
   if (s.dash > 0) for (let k = 0; k < 7; k++) box(PX - 75 + k * 3, s.y - k * 7, 48, 2, "#99f7ffcc");
   if (s.rebound > 0) for (let k = 0; k < 5; k++) box(PX + 19 + k * 4, s.y + 3 + k * 4, 5, 3, "#9afdf7");
-  if (s.landed > 0 && apparelColor("landing"))
+  if (!options.clean62 && s.landed > 0 && apparelColor("landing"))
     glints(x, "landing", PX, G - (G - s.y), t, apparelColor("landing"), catalogue[profile.landing][5]);
-  if (s.leap > 0 && apparelColor("jumpFX"))
+  if (!options.clean62 && s.leap > 0 && apparelColor("jumpFX"))
     glints(x, "jumpFX", PX, s.y - 11, t, apparelColor("jumpFX"), catalogue[profile.jumpFX][5]);
   if (s.pick > 0) {
     const pct = 1 - s.pick / 0.22;
@@ -5339,6 +7062,279 @@ function localLife(z, t) {
     }
   }
 }
+function album7() {
+  let out = "";
+  for (let i = 0; i < 8; i++) {
+    const piece = profile.pieces & (1 << i),
+      npc = profile.strangers & (1 << i);
+    if (!piece && !npc) continue;
+    const cv = document.createElement("canvas");
+    cv.width = 128;
+    cv.height = 48;
+    const g = cv.getContext("2d"),
+      color = hue7[i];
+    g.fillStyle = "#322445";
+    g.fillRect(0, 0, 128, 48);
+    g.fillStyle = color;
+    g.beginPath();
+    g.arc(20 + i * 11, 17, 10, 0, 7);
+    g.fill();
+    for (let j = 0; j < 20; j++) {
+      const h = 6 + ((j * 13 + i * 11) % 18);
+      g.fillStyle = "#191934";
+      g.fillRect(j * 7, 40 - h, 7, h);
+      g.fillStyle = color;
+      g.fillRect(j * 7 + 2, 43 - h, 2, 2);
+      g.fillRect(j * 7, 41 + (j % 4), 5, 1);
+    }
+    if (npc) g.drawImage(sprite("front", i), 84, 6, 30, 38);
+    out +=
+      '<article><img style="image-rendering:pixelated;width:45%" alt="" src="' +
+      cv.toDataURL() +
+      '"><div>' +
+      ZONE[i] +
+      "<small>" +
+      [piece ? "Cartolina" : "", npc ? "Incontro" : ""].filter(Boolean).join(" · ") +
+      "</small></div></article>";
+  }
+  return out;
+}
+function object7(o) {
+  const a = o.x,
+    b = o.y,
+    w = o.w,
+    k = o.kind || o.type,
+    c = "#ffe09b",
+    d = "#291c40",
+    r = "#ff5072",
+    u = "#66efee";
+  if (a > 525 || a + w < -34) return true;
+  if (
+    (is7(19) || is7(25)) &&
+    ["trave", "spine", "buca", "lava", "corvo", "special"].includes(o.type) &&
+    a > PX + 42
+  )
+    text(o.type === "trave" || o.type === "corvo" ? "↓" : "↑", a + 12, G - 97, 23, "center", "#fff5cd");
+  if (o.risk) circle(a, b, 13, "#ff833d");
+  if (k === "rope7") {
+    box(a, b - 50, w, 3, u);
+    for (let i = 0; i < w; i += 55) box(a + i, b - 52, 4, 8, c);
+    return true;
+  }
+  if (k === "door7") {
+    for (let j = 0; j < 2; j++) {
+      const id = j ? o.bottom : o.top,
+        y = G - 130 + j * 65,
+        col = [r, c, u, "#b58aff"][id];
+      box(a, y, w, 62, col + "44");
+      box(a, y, w, 4, col);
+      box(a, y, 4, 62, col);
+      box(a + w - 4, y, 4, 62, col);
+      text(o.mystery ? "?" : ["+12", "+175", "◈", "✦"][id], a + w / 2, y + 36, 15, "center", col);
+    }
+    return true;
+  }
+  if (k === "token7" || k === "power7") {
+    const mark = {
+      coin: "+",
+      lock: "⚿",
+      piece: "◆",
+      letter: "LIBERATO"[s.letters],
+      curse: "!",
+      cargo: "✿",
+      stranger: "?",
+      white: "✿",
+      last: "✿",
+      forbidden: "✿",
+    };
+    const col =
+      k === "power7"
+        ? hue7[o.id]
+        : { white: "#fff", last: r, forbidden: "#cf82ff", curse: r, cargo: r, piece: u }[o.item] || c;
+    if (o.item === "stranger") x.drawImage(sprite("front", o.id), a - 16, b - 1, 32, 39);
+    if (o.item === "curse") {
+      box(a - 18, b - 13, 36, 26, c);
+      box(a - 16, b - 11, 32, 22, d);
+    } else {
+      circle(a, b, 16, col);
+      circle(a, b, 13, d);
+    }
+    text(k === "power7" ? signs7[o.id] : mark[o.item] || "✦", a, b + 6, 17, "center", col);
+    return true;
+  }
+  if (!k.endsWith("7")) return false;
+  if (k === "lift7" || k === "sky7" || k === "awning7") {
+    box(a, b, w, 13, d);
+    box(a, b, w, 4, k === "awning7" ? r : u);
+    for (let i = 5; i < w - 6; i += 13) box(a + i, b + 4, 7, 6, k === "awning7" ? c : "#6f789b");
+    if (k === "lift7") text("↕", a + w / 2, b + 23, 15);
+    return true;
+  }
+  if (k === "car7") {
+    box(a, b + 10, w, 21, r);
+    box(a + 14, b, w - 25, 13, r);
+    box(a + 17, b + 3, w - 32, 8, u);
+    box(a, b + 14, 9, 6, c);
+    for (const j of [13, w - 13]) circle(a + j, b + 29, 7, d);
+    return true;
+  }
+  if (k === "window7" || k === "shutter7") {
+    const y = k === "window7" ? b : b - 41;
+    box(a, y, w, 37, d);
+    for (let j = 0; j < 5; j++) box(a + 2, y + j * 7, w - 4, 5, "#877594");
+    box(a, y + 35, w, 5, r);
+    return true;
+  }
+  if (k === "rocket7") {
+    box(a, b - 27, w, 16, r);
+    circle(a, b - 19, 9, c);
+    box(a + w, b - 22, 15, 7, "#ff9022");
+    box(a + w + 14, b - 20, 12, 4, c);
+    return true;
+  }
+  if (k === "water7") {
+    for (let j = 0; j < w; j += 6) {
+      box(a + j, b - 16, 6, G - b + 16, "#347edf");
+      box(a + j, b - 18 + 3 * Math.sin(j), 6, 4, u);
+    }
+    return true;
+  }
+  if (k === "mask7" || k === "ball7" || k === "rock7") {
+    const y = k === "ball7" ? b : b - (o.type === "trave" ? 18 : 11);
+    circle(a + w / 2, y, 14, d);
+    circle(a + w / 2, y, 12, k === "rock7" ? r : c);
+    if (k === "mask7") {
+      box(a + w / 2 - 9, y - 5, 18, 6, d);
+      box(a + w / 2 - 3, y + 5, 6, 3, d);
+    } else box(a + w / 2 - 5, y - 5, 10, 10, d);
+    return true;
+  }
+  box(a, b - 20, w, 6, c);
+  for (let j of [3, w - 7]) box(a + j, b - 14, 4, 14, "#d97c57");
+  if (k !== "table7") {
+    box(a, b - 14, w, 12, "#914152");
+    for (let j = 5; j < w; j += 10) circle(a + j, b - 22, 5, j % 3 ? r : c);
+  }
+  if (k === "cart7") {
+    circle(a + 5, b, 5, d);
+    circle(a + w - 5, b, 5, d);
+  }
+  return true;
+}
+function worldArt7(t) {
+  const id = s.event,
+    y = G - ground;
+  if (s.slopeTime > 0 && !reduce) {
+    const slope = Math.sin(s.slopeTime * 1.257);
+    for (let i = 0; i < 480; i += 12) {
+      const h = G + 15 + Math.round((i - PX) * slope * 0.045);
+      box(i, h, 12, 4, "#ecab84");
+    }
+  }
+  if (s.beyond) {
+    box(0, y, 480, ground, "#450b6945");
+    for (let i = 0; i < 48; i++)
+      box((i * 97 + 483 - ((t * 6) % 480)) % 480, y + ((i * 73) % (ground - 60)), 3, 3, "#f9d6ff");
+  }
+  if (id >= 17) {
+    const col = worlds[id - 17][2];
+    box(0, y, 480, ground, col + "16");
+    if (id === 25) {
+      x.save();
+      x.globalCompositeOperation = "color";
+      box(0, y, 480, ground, "#cf2244");
+      x.restore();
+    }
+    if (id === 25 || id === 40 || id === 46) box(0, y, 480, ground, id === 40 ? "#19162cb8" : "#430022bd");
+    if (id === 46) {
+      circle(340, G - 325, 65, "#ff243b");
+      circle(336, G - 329, 59, "#230e24");
+    }
+    if (id === 19) for (let i = 0; i < 6; i++) box(0, G - 370 + i * 54, 480, 94, "#ddddee55");
+    if (id === 23 || id === 22 || id === 29 || id === 41 || id === 34) {
+      for (let i = 0; i < 32; i++) {
+        const a = (i * 89 + 480 - ((t * 99) % 480)) % 480,
+          b = G - ((i * 61 + t * 24) % 320);
+        if (id === 22) box(a, b, 34, 2, col);
+        else circle(a, b, 2 + (i % 4), col + "a8");
+      }
+      if (id === 29) box(0, y, 480, ground, "#007bd044");
+    }
+    if (id === 33 || id === 37) {
+      circle(344, G - 272, 49, "#241c42");
+      text(id === 37 ? "13:13" : "00:00", 344, G - 266, 21, "center", col);
+    }
+    if (id === 30)
+      for (let j = 0; j < 8; j++)
+        x.drawImage(sprite("front", j), ((j * 126 + t * 53) % 530) - 32, G - 38 - (j % 2) * 85, 30, 38);
+  }
+  if ([20, 38, 41, 44].includes(id) || (guardian7() && s.boss === 3)) {
+    const a =
+      PX - 18 + (guardian7() ? -s.shadowGap : [38, 44].includes(id) ? 105 - s.distanceLead : -s.distanceLead);
+    if (id === 41) {
+      for (let j = 0; j < 12; j++) circle(a - 29 + 12 * Math.sin(j + t), G - j * 25, 40, "#ab3745");
+    } else {
+      x.save();
+      x.globalAlpha = 0.72;
+      x.drawImage(sprite("front", id === 38 ? 3 : 18), a, (s.rivalEcho?.[0] ?? G) - 52, 40, 52);
+      x.restore();
+      if (id === 38) text("♛", a + 20, G - 53, 21);
+    }
+  }
+  if (guardian7() && s.boss === 8) {
+    x.save();
+    x.globalAlpha = 0.64;
+    x.drawImage(sprite("front", 18), 308, s.y - 50, 38, 50);
+    x.restore();
+  }
+  if (s.mirrorScene > 0 && !reduce) {
+    const f = Math.min(1, s.mirrorScene, 6 - s.mirrorScene);
+    box(0, y, 480, ground, "#21143970");
+    for (let j = 0; j < 20; j++) {
+      const h = j * 0.314 + t * 0.35;
+      circle(240 + Math.cos(h) * f * 136, G - 270 + Math.sin(h) * f * 84, 3, "#ffda82");
+    }
+  }
+  if (s.bossWin > 0 && !reduce) {
+    x.save();
+    x.globalAlpha = Math.min(1, s.bossWin);
+    for (let j = 0; j < 20; j++) {
+      const v = 145 * (1.2 - s.bossWin);
+      box(365 + Math.sin(j) * v, G - 230 + Math.cos(j) * v, 6, 6, hue7[j % 10]);
+    }
+    x.restore();
+  }
+  if (s.mirrorScene > 0 || s.recordGlow > 0) {
+    box(0, y, 480, 34, "#180e28");
+    box(0, G + 35, 480, H - ground, "#180e28");
+    if (s.mirrorScene > 0) {
+      circle(240, G - 273, 55, "#ffd693");
+      x.drawImage(sprite("front", relicSprite(12)), 215, G - 310, 52, 68);
+    }
+    text(s.mirrorScene > 0 ? "OLTRE L’ORIZZONTE" : "NUOVO RECORD", 240, G - 190, 22, "center", "#ffe4ac");
+  }
+}
+function actor7() {
+  const t = reduce ? 0 : s.t;
+  if (s.flow >= 75 || s.respawn > 0 || s.powers[3] > 0)
+    for (let j = 0; j < 14; j++) {
+      const h = t * 4 + j * 0.45;
+      box(PX + Math.cos(h) * 33, s.y - 25 + Math.sin(h) * 39, 3, 7, s.respawn > 0 ? "#fa8dba" : "#72faff");
+    }
+  if (s.wallRun > 0) for (let i = 0; i < 6; i++) box(PX + 14, s.y - i * 7, 8, 2, "#8ff5ff");
+  if (s.zip > 0) box(PX, s.y - 50, 3, 15, "#fe9678");
+  if (s.cargo || (is7(27) && s.eventSafe)) circle(PX - 18, s.y - 49, 7, s.cargo ? "#fa386d" : "#a6ffff");
+  let col = 0;
+  for (let i = 0; i < 9; i++)
+    if (s.powers[i] > 0 || (i === 8 && s.key)) {
+      const a = 26 + col++ * 39;
+      circle(a, G + 31, 15, "#23132f");
+      text(signs7[i], a, G + 37, 16, "center", hue7[i]);
+    }
+  if (s.letters) text("LIBERATO".slice(0, s.letters), 455, G + 34, 15, "right", "#ffdc97");
+  if (s.vertical > 0) box(PX - 16, s.y - 61, 32 * (1 - s.vertical / 5), 3, "#9df9ff");
+}
+
 function scenery6(t) {
   const top = G - ground;
   x.save();
@@ -5450,14 +7446,23 @@ function objects6(o) {
   const kind = o.kind || o.type;
   if (s.rematch && ["cache", "merchant"].includes(o.type)) return true;
   if (o.type === "guardian") {
-    const v = 367 + Math.sin(t * 3) * 15,
+    const v =
+        367 +
+        Math.sin(t * 3) * 15 +
+        (o.b != null && !reduce ? Math.max(0, (a - 215) * 0.46) - Math.max(0, 95 - a - o.w) : 0),
       y = G - 242 + 10 * Math.sin(t * 4);
     x.save();
     glow("#fc517d", 22);
-    x.drawImage(sprite("front", 18), v - 42, y - 51, 84, 102);
+    x.drawImage(
+      sprite("front", o.b != null ? [25, 21, 19, 18, 22, 23, 20, 24, 17, 8][o.b] : 18),
+      v - 42,
+      y - 51,
+      84,
+      102,
+    );
     glow("#000", 0);
     for (let i = 0; i < 5; i++) box(v - 22 + i * 10, y - 9, 6, 3, "#ff634e");
-    text("GUARDIANO " + o.n, v, y - 64, 13);
+    text(o.b != null ? bosses7[o.b] : "GUARDIANO " + o.n, v, y - 64, 13);
     box(v - 54, y + 57, 108, 5, "#331737");
     box(v - 54, y + 57, 108 * Math.min(1, Math.max(0, (a + o.w - PX) / o.w)), 5, "#ffb760");
     x.restore();
@@ -5710,6 +7715,31 @@ function flowHUD() {
   if (s.triple > 0) objective = "Flow ×3 · " + Math.ceil(s.triple) + " s";
   if (s.tunnel) objective = s.lane > 1 ? "Vagoni ×1,5" : "Napoli sotterranea";
   if (s.event >= 0 && s.t - s.eventStart < 3) objective = eventList[s.event][2];
+  if (s.trial >= 0)
+    objective = circuits[s.trial][0] + " · " + Math.max(0, Math.ceil(circuits[s.trial][2] - s.dist)) + " m";
+  if (running7() && (s.event < 0 || time7() > 3)) {
+    if (s.quest && !guardian7() && !versus && !training) {
+      const qty = s.quest.target - s[s.quest.k];
+      objective =
+        qty +
+        " " +
+        (s.quest.k === "rings"
+          ? "anello"
+          : qty === 1
+            ? { rose: "rosa", perfect: "perfetta", springs: "salto" }[s.quest.k]
+            : s.quest.label) +
+        " in " +
+        Math.ceil(s.quest.by - s.dist) +
+        " m";
+    }
+    if (s.cargo) objective = "Consegna · " + Math.ceil(s.cargo + 100 - s.dist) + " m";
+    if (s.surge > 0) objective = "Resisti · " + Math.ceil(s.surge) + " s";
+    if (is7(45)) objective = s.worldHits + " / 20";
+    if (is7(27) || is7(38)) objective = Math.ceil(s.worldMeter + (is7(27) ? 100 : 150) - s.dist) + " m";
+    if (s.x4 > 0) objective = "Flow ×4 · " + Math.ceil(s.x4) + " s";
+    if (s.bossWin > 0) objective = bosses7[s.boss] + " superato!";
+    if (s.respawn > 0) objective = "Protezione · " + Math.ceil(s.respawn) + " s";
+  }
   const race = $("#race");
   if (race.textContent !== objective) race.textContent = objective;
 }
@@ -5760,24 +7790,25 @@ function collectionPanel() {
   const entries = profile.events || [];
   return [
     "Ricordi",
-    entries
-      .map((i) => {
-        const [title, , desc, color] = eventList[i];
-        return (
-          '<article style="border-color:' +
-          color +
-          '66"><b style="color:' +
-          color +
-          '">' +
-          icon("star") +
-          "</b><div>" +
-          title +
-          "<small>" +
-          desc +
-          "</small></div></article>"
-        );
-      })
-      .join("") +
+    album7() +
+      entries
+        .map((i) => {
+          const [title, , desc, color] = eventList[i];
+          return (
+            '<article style="border-color:' +
+            color +
+            '66"><b style="color:' +
+            color +
+            '">' +
+            icon("star") +
+            "</b><div>" +
+            title +
+            "<small>" +
+            desc +
+            "</small></div></article>"
+          );
+        })
+        .join("") +
       (discovered()
         ? button("mayRank", online ? "Classifica 9 MAGGIO" : "Risultati 9 MAGGIO", "trophy")
         : ""),
@@ -5795,7 +7826,7 @@ function setPanel() {
             '<div class="ensemble" style="--item:' +
             color +
             '"><div class="wallet"><img height="56" alt="" src="' +
-            sprite("front", 12 + n).toDataURL() +
+            sprite("front", setSprite(n)).toDataURL() +
             '"><div>' +
             name +
             "<small>" +
@@ -5803,7 +7834,8 @@ function setPanel() {
             " / 7 articoli</small></div></div>" +
             progress(owned, 7) +
             (owned === 7
-              ? button("set" + n, profile.crown === n ? "Rimuovi aura" : "Attiva aura", "star")
+              ? button("full" + n, "Indossa il completo", "heroes") +
+                button("set" + n, profile.crown === n ? "Rimuovi aura" : "Attiva aura", "star")
               : button("line" + n, "Vedi set", "shop")) +
             "</div>"
           );
@@ -5836,8 +7868,37 @@ function itemPic(i) {
     '"/></svg>'
   );
 }
+function resetFilters() {
+  search62 = "";
+  rarity62 = "";
+  budget62 = false;
+  missing62 = false;
+  shopPage = 0;
+  filter = "all";
+  sortPrice = false;
+}
+main.addEventListener("input", (e) => {
+  if (e.target.id !== "search62") return;
+  search62 = e.target.value;
+  const cursor = e.target.selectionStart;
+  shopPage = 0;
+  const top = aside.scrollTop;
+  renderUI();
+  const el = $("#search62");
+  el.focus({ preventScroll: true });
+  el.setSelectionRange(cursor, cursor);
+  aside.scrollTop = top;
+});
+main.addEventListener("change", (e) => {
+  if (e.target.id === "rare62") {
+    rarity62 = e.target.value;
+    shopPage = 0;
+    renderUI();
+  }
+});
 function shopHTML() {
-  const featured = rotation(dateKey());
+  const today = dateKey(),
+    featured = rotation(today);
   const items = catalogue
     .map((_, i) => i)
     .filter(
@@ -5847,9 +7908,17 @@ function shopHTML() {
         (filter === "mine" && profile.owned.includes(i)) ||
         (filter === "love" && favorites.includes(i)) ||
         (filter === "sale" && featured.includes(i)) ||
-        (filter === "line" + catalogue[i][5] && i >= 12),
+        (filter === "equipped" && equipped(i)) ||
+        (filter === "line" + catalogue[i][5] && i >= 12 && i < 82),
+    )
+    .filter(
+      (i) =>
+        (!budget62 || (!profile.owned.includes(i) && price(i, today) <= balance())) &&
+        (!missing62 || !profile.owned.includes(i)) &&
+        (!rarity62 || catalogue[i][2] === rarity62) &&
+        catalogue[i][0].toLowerCase().includes(search62.trim().toLowerCase()),
     );
-  if (sortPrice) items.sort((a, b) => price(a, dateKey()) - price(b, dateKey()));
+  if (sortPrice) items.sort((a, b) => (sortPrice === 2 ? -1 : 1) * (price(a, today) - price(b, today)));
   shopPage = Math.max(0, Math.min(shopPage, Math.ceil(items.length / 8) - 1));
   const pageItems = items.slice(shopPage * 8, shopPage * 8 + 8);
   const pageCount = Math.ceil(items.length / 8);
@@ -5877,6 +7946,17 @@ function shopHTML() {
       .map(([k, v]) => button("filter-" + k, v, "", filter === k ? "active" : ""))
       .join("") +
     "</div>" +
+    '<input type="search" maxlength="40" id="search62" placeholder="Cerca nella bottega" aria-label="Cerca" value="' +
+    esc(search62) +
+    '"><div class="more62">' +
+    button("budget", "Acquistabili", "", budget62 ? "active" : "") +
+    button("missing", "Mancanti", "", missing62 ? "active" : "") +
+    button("filter-equipped", "Indossati", "", filter === "equipped" ? "active" : "") +
+    '</div><div class="wallet"><select aria-label="Rarità" id="rare62"><option value="">Ogni rarità</option>' +
+    themes.map((v) => "<option " + (v === rarity62 ? "selected" : "") + ">" + v + "</option>").join("") +
+    "</select>" +
+    button("clear62", "Azzera filtri") +
+    "</div>" +
     '<div class="wallet"><select aria-label="Categoria" id="category"><option value="all">Tutte le categorie</option>' +
     Object.entries(labels)
       .map(
@@ -5884,8 +7964,11 @@ function shopHTML() {
       )
       .join("") +
     "</select>" +
-    button("sort", sortPrice ? "Prezzo ↑" : "Ordina per prezzo") +
+    button("sort", sortPrice === 2 ? "Prezzo ↓" : sortPrice ? "Prezzo ↑" : "Prezzo") +
     "</div>" +
+    "<small>" +
+    items.length +
+    " articoli</small>" +
     (filter.startsWith("line") ? "<h2>" + collections[+filter.slice(4)][0] + "</h2>" : "") +
     '<div class="grid products">' +
     pageItems
@@ -5923,7 +8006,7 @@ function shopHTML() {
       : "<p>" +
         (filter === "love"
           ? "Salva con il cuore gli articoli che preferisci."
-          : "Qui troverai i tuoi acquisti.") +
+          : "Nessun articolo con questi filtri.") +
         "</p>") +
     (pageCount > 1
       ? '<div class="wallet pages">' +
@@ -5965,6 +8048,11 @@ function frame(now) {
     while (remainder >= 1 / 120 && state === "play") {
       const wasNight = maggio;
       update(1 / 120);
+      if (wasNight && !maggio) {
+        main.classList.remove("may");
+        const im = head.querySelector(".pill img");
+        if (im) im.src = ROSE.src;
+      }
       if (!wasNight && maggio && state === "play") {
         main.classList.add("may");
         const flower = head.querySelector(".pill img");
@@ -6019,16 +8107,20 @@ const engine = new Function(`
  ${body}
  function verify(run,keys,ticks,p){
  if(!Number.isSafeInteger(ticks)||ticks<1||!Array.isArray(keys)||keys.length>16*ticks||ticks>120*((Date.now()-run.time)/1000+2))throw Error();
- course=run.seed;daily=run.daily;lv=p.lv.slice();state='play';reset();s.extreme=run.extreme;s.rematch=run.rematch;lv=run.levels.slice();planNight(false);let i=0;
+ course=run.seed;daily=run.daily;lv=p.lv.slice();state='play';reset();s.v7=!!run.v7;s.match=!!run.duel;s.extreme=run.extreme;s.modern=!!run.modern;s.rematch=run.rematch;lv=run.levels.slice();planNight(false);let i=0;
  while(s.tick<ticks&&state==='play'){
  let moves=0;
  while(i<keys.length&&Number.isSafeInteger(keys[i])&&Math.floor(keys[i]/8)===s.tick){
- if(++moves>16||keys[i]%8>4)throw Error();
+ if(++moves>16||keys[i]%8>(s.v7?5:4))throw Error();
  command(keys[i++]%8)}
  update(1/120)
+ if(state==='over'&&s.tick<ticks&&keys[i]===s.tick*8+6){
+ if(!canRise()||wallet(p)<200)throw Error();
+ rise();state='play';i++;p.spent+=200;run.revived=true
+ }
  }
  if(i!==keys.length||state!=='over'||s.tick!==ticks)throw Error();
- run.may=maggio;completeRun(p,score(),run.date);return score()
+ run.may=maggio||s.mayEver;completeRun(p,score(),run.date);return score()
  }
  return {purchase,fresh,rotate,monday,dateKey,verify}
 `);
@@ -6039,6 +8131,7 @@ db.exec(`PRAGMA journal_mode=WAL;
  CREATE TABLE IF NOT EXISTS run_parts(nonce TEXT,part INTEGER,moves TEXT,PRIMARY KEY(nonce,part));
  CREATE TABLE IF NOT EXISTS challenge_levels(code TEXT PRIMARY KEY,levels TEXT);
  CREATE TABLE IF NOT EXISTS players(id TEXT PRIMARY KEY,name TEXT,data TEXT);
+ CREATE TABLE IF NOT EXISTS revivals(code TEXT PRIMARY KEY);
  CREATE TABLE IF NOT EXISTS may_scores(edition TEXT,id TEXT,points INTEGER,PRIMARY KEY(edition,id));
  CREATE TABLE IF NOT EXISTS scores(code TEXT PRIMARY KEY,id TEXT,points INTEGER,week TEXT,room TEXT,seed TEXT,at INTEGER);
  CREATE INDEX IF NOT EXISTS best ON scores(id,points);
@@ -6105,12 +8198,23 @@ function action(b) {
       challenge = !!(b.duel && duel && !daily);
     const rematch = !!b.rematch;
     if (rematch && (!p.replay || daily || b.extreme || b.duel)) throw Error();
-    const seed = rematch ? p.replay.seed : daily ? date : challenge ? duel.seed : random();
+    const seed = rematch
+      ? p.replay.seed
+      : daily
+        ? date
+        : challenge
+          ? duel.seed
+          : (b.edition === 70 ? "r70-" : b.edition === 62 ? "r62-" : "") + random();
+    const v7 = rematch ? !!p.replay.v7 : challenge ? seed.startsWith("r70-") : b.edition === 70;
+    const modern =
+      v7 || (rematch ? !!p.replay.modern : challenge ? seed.startsWith("r62-") : b.edition === 62);
     const original = challenge
       ? db.prepare("SELECT levels FROM challenge_levels WHERE code=?").get(start)
       : null;
     const levels = rematch ? p.replay.levels : original ? JSON.parse(original.levels) : p.lv.slice();
     const run = {
+      modern,
+      v7,
       rematch,
       levels,
       extreme: !!b.extreme,
@@ -6129,7 +8233,7 @@ function action(b) {
       )
       .all(id, p.league)
       .sort((a, b) => a.points - b.points);
-    return { nonce: run.nonce, seed, date, p, rivals, levels };
+    return { nonce: run.nonce, seed, date, p, rivals, levels, modern, v7 };
   }
   if (b.op === "finish" || b.op === "part") {
     if (typeof b.nonce !== "string") throw Error();
@@ -6194,6 +8298,7 @@ function action(b) {
         db.exec("COMMIT");
         return { p, code: "" };
       }
+      if (run.revived) db.prepare("INSERT INTO revivals VALUES(?)").run(code);
       if (run.may)
         db.prepare(
           "INSERT INTO may_scores VALUES(?,?,?) ON CONFLICT(edition,id) DO UPDATE SET points=MAX(points,excluded.points)",
@@ -6246,7 +8351,7 @@ function action(b) {
             : [];
     const rows = db
       .prepare(
-        "SELECT name,MAX(points) AS points,id=? AS me FROM scores JOIN players USING(id) " +
+        "SELECT name,MAX(points) AS points,id=? AS me,code IN (SELECT code FROM revivals) AS revived FROM scores JOIN players USING(id) " +
           where +
           " GROUP BY id ORDER BY points DESC,id LIMIT 50",
       )
